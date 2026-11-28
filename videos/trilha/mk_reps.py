@@ -62,6 +62,7 @@ for k, x in HXs.items():
     lx = round(540 + (x + WIDE[2] - WIDE[0]) * WIDE[1])
     h, n = re.subn(r'(<div id="lab-%s" class="lab" style="left: )\d+px' % k, lambda m: m.group(1) + '%dpx' % lx, h); assert n == 1
 h = h.replace('n">0 M<', 'n">0<')
+h = h.replace('    </style>', '      .lab .n { display: none !important; }   /* sem números embaixo */\n    </style>', 1)
 for a_, b_ in [('1 · DISCIPLINA', '2 · DISCIPLINA'), ('2 · OBSESSÃO', '4 · OBSESSÃO'), ('3 · MOTIVAÇÃO', '1 · MOTIVAÇÃO'), ('4 · EGO', '3 · EGO')]:
     assert h.count('>' + a_ + '<') == 1, a_; h = h.replace('>' + a_ + '<', '>' + b_ + '<')
 open(HF + '/' + P + '/index.html', 'w').write(h)
