@@ -158,8 +158,14 @@
   }
   const breath = (t, ph) => 2.2 * Math.sin(t * 2.4 + ph);
   // quedas: solta a barra, cai, aterrissa (o chão racha), senta
-  const DROP = { motiv: 2.25, ego: 3.95, disc: 5.6 };
-  const LAND = { motiv: DROP.motiv + 0.32, ego: DROP.ego + 0.32, disc: DROP.disc + 0.32 };
+  // todos fazem barra; cada um FALHA uma repetição (sobe até a metade, treme, desce) e só então solta
+  const phOf = (t, t0, P) => (((t - t0) / P) % 1 + 1) % 1;
+  const pullP = (ph) => (ph < 0.4 ? easeInOut(ph / 0.4) : ph < 0.5 ? 1 : 1 - easeInOut((ph - 0.5) / 0.5));
+  const CYC = { motiv: [0.95, 0.34, 3, 0.43, 0.5], ego: [0.95, 0.45, 6, 0.4, 0.42], disc: [0.95, 0.6, 7, 0.5, 0.72], obs: [0.95, 0.55, 9] };   // [início, período, reps até falhar, duração da falha, altura máx. da falha]
+  const FAIL0 = {}, DROP = {}, LAND = {};
+  for (const k of ['motiv', 'ego', 'disc']) { const [t0, P, n, fd] = CYC[k]; FAIL0[k] = +(t0 + P * n).toFixed(3); DROP[k] = +(FAIL0[k] + fd).toFixed(3); LAND[k] = +(DROP[k] + 0.32).toFixed(3); }
+  const failP = (k, t) => { const u = seg(t, FAIL0[k], DROP[k]), pm = CYC[k][4]; return pm * (u < 0.45 ? easeOut(u / 0.45) : u < 0.72 ? 1 - 0.08 * Math.sin((u - 0.45) * 40) : 1 - easeIn((u - 0.72) / 0.28)); };
+  const failTrem = (k, t) => (t > FAIL0[k] + 0.08 ? 3.2 * Math.sin(t * 57) : 0);
   function fallKeys(k, t0, end) {
     const x = X[k];
     return [
@@ -168,29 +174,30 @@
       [t0 + 0.42, end, 0.5],
     ];
   }
-  const motivHang = (t) => { const s = Math.sin(t * 9); return hangF('motiv', 0, { sw: 7 * Math.sin(t * 4.6), kick: [s > 0 ? 70 * s : 0, s < 0 ? -70 * s : 0], tilt: 0.04 * Math.sin(t * 4.6) }); };
-  const egoHang = (t) => hangF('ego', 0, { sw: 3 * Math.sin(t * 2.1 + 1), look: 12 * Math.sin(t * 1.6), dy: breath(t, 1) });
-  const discHang = (t) => hangF('disc', 0, { sw: 1.5 * Math.sin(t * 1.7 + 2), dy: breath(t, 2) });
-  const SLIP_T = 6.8, REGRAB = 7.2, PULL0 = 7.25, PULL1 = 10.95, PP = 0.42;
-  const pain = (t) => (t < 0.95 || t > 11.0 ? 1 : smooth(seg(t, 5.7, 6.4)));
+  const repOf = (k, t) => pullP(phOf(t, CYC[k][0], CYC[k][1]));
+  const motivRep = (t) => { const p = repOf('motiv', t), s = Math.sin(t * 9); return hangF('motiv', p, { sw: 6 * Math.sin(t * 4.6), kick: [s > 0 ? 60 * s : 0, s < 0 ? -60 * s : 0], nod: -5 * p }); };
+  const egoRep = (t) => { const p = repOf('ego', t); return hangF('ego', p, { sw: 3 * Math.sin(t * 2.1 + 1), look: 14 * Math.sin(t * 1.6), nod: -4 * p }); };
+  const discRep = (t) => { const p = repOf('disc', t); return hangF('disc', p, { sw: 1.2 * Math.sin(t * 1.7 + 2), nod: -3 * p }); };
+  const failSt = (k, base) => (t) => { const s = base(t), p = failP(k, t), h = hangF(k, p, { sw: failTrem(k, t), dy: 0.6 * failTrem(k, t), nod: 12 }); h.ankles = s.ankles.map((a, i) => [a[0], hangF(k, p).ankles[i][1]]); return h; };
+  const SLIP_T = 6.8, REGRAB = 7.2, PULL0 = 7.25, PULL1 = 10.95, PP = 0.42, STRUG0 = 5.9;
+  const pain = (t) => (t < 0.95 || t > 11.0 ? 1 : smooth(seg(t, 5.0, 5.8)));
   const shakeAmt = (t) => (t < 0.95 || t > 11.0 ? 1 : 0.25 + 0.75 * smooth(seg(t, 5.8, 6.7)));
   const painHang = (t) => { const a = shakeAmt(t); return hangF('obs', 0, { sw: 3.2 * a * Math.sin(t * 47), dy: 2.4 * a * Math.sin(t * 61) + 1.5 * Math.sin(t * 3), tilt: 0.02 * a * Math.sin(t * 33), nod: 6 * a }); };
-  const pullP = (ph) => (ph < 0.4 ? easeInOut(ph / 0.4) : ph < 0.5 ? 1 : 1 - easeInOut((ph - 0.5) / 0.5));
   const stateOf = {
-    motiv: (t) => seqSt([[0, motivHang], ...fallKeys('motiv', DROP.motiv, () => sitF(X.motiv))], t),
-    ego: (t) => seqSt([[0, egoHang], ...fallKeys('ego', DROP.ego, () => sitF(X.ego))], t),
-    disc: (t) => seqSt([[0, discHang], ...fallKeys('disc', DROP.disc, () => hipsF(X.disc))], t),
+    motiv: (t) => seqSt([[0, motivRep], [FAIL0.motiv, failSt('motiv', motivRep), 0.06], ...fallKeys('motiv', DROP.motiv, () => sitF(X.motiv))], t),
+    ego: (t) => seqSt([[0, egoRep], [FAIL0.ego, failSt('ego', egoRep), 0.06], ...fallKeys('ego', DROP.ego, () => sitF(X.ego))], t),
+    disc: (t) => seqSt([[0, discRep], [FAIL0.disc, failSt('disc', discRep), 0.06], ...fallKeys('disc', DROP.disc, () => hipsF(X.disc))], t),
     obs: (t) => seqSt([
       [0, (tt) => painHang(tt)],
-      [0.95, (tt) => hangF('obs', 0, { sw: 1.5 * Math.sin(tt * 1.9), dy: breath(tt, 3) }), 0.01],
-      [5.7, (tt) => painHang(tt), 0.3],
+      [0.95, (tt) => hangF('obs', repOf('obs', tt), { sw: 1.5 * Math.sin(tt * 1.9), nod: -4 * repOf('obs', tt) }), 0.01],
+      [STRUG0, (tt) => { const u = seg(tt, STRUG0, SLIP_T), a = shakeAmt(tt); const p = 0.78 * (u < 0.6 ? easeOut(u / 0.6) : 1 - easeIn((u - 0.6) / 0.4)); return hangF('obs', p, { sw: 3 * a * Math.sin(tt * 47), dy: 2.4 * a * Math.sin(tt * 61), nod: 10 }); }, 0.05],
       [SLIP_T, (tt) => { const u = seg(tt, SLIP_T, REGRAB); const h = hangF('obs', 0, { tilt: 0.26 * easeOut(u) + 0.05 * Math.sin(tt * 30), sw: 18 * easeOut(u), nod: 10 }); h.hands[0] = [X.obs - 40, BAR_Y + 150 + 10 * Math.sin(tt * 20)]; return h; }, 0.1, easeOut],
       [REGRAB, (tt) => hangF('obs', 0.25, { nod: -4 }), 0.06],
       [PULL0, (tt) => hangF('obs', pullP(phOf(tt, PULL0, PP)), { sw: 2 * Math.sin(tt * 9), nod: -6 * pullP(phOf(tt, PULL0, PP)) }), 0.08],
       [PULL1, (tt) => painHang(tt - DUR), 0.25],
     ], t),
   };
-  const phOf = (t, t0, P) => (((t - t0) / P) % 1 + 1) % 1;
+  const REPS = {}; for (const k of KS) { const [t0, P, n] = CYC[k]; REPS[k] = []; for (let i = 0; i < n; i++) REPS[k].push(+(t0 + P * (i + 0.4)).toFixed(3)); }
   const PULLS = []; for (let n = 0; ; n++) { const ts = PULL0 + PP * (n + 0.4); if (ts >= PULL1) break; PULLS.push(+ts.toFixed(3)); }
 
   // chão rachado onde cada um caiu
@@ -221,7 +228,6 @@
     c.save(); c.globalAlpha = (out ? 0.35 : 1) * clamp(light + 0.2) * (1 - hide); c.font = '700 30px "Space Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,0.85)'; c.strokeText(NAMES[k], X[k], BAR_Y - 74);
     c.fillStyle = red ? '#e0564a' : '#f4f2ee'; c.fillText(NAMES[k], X[k], BAR_Y - 74);
-    if (k === 'disc' && t > 5.25) { const a = smooth(seg(t, 5.25, 5.4)); c.globalAlpha = a; c.font = '700 22px "Space Mono", monospace'; c.fillStyle = '#f4f2ee'; c.fillText('1:00 ✓ META', X.disc, BAR_Y - 40); }
     c.restore();
   }
   // ---------- câmera: cortes secos em close, com leve zoom contínuo e inclinação ----------
@@ -229,12 +235,12 @@
     [0.0, { cx: X.obs, cy: BAR_Y + 120, s: 2.9, r: -0.05 }],
     [0.95, { cx: 600, cy: BAR_Y + 250, s: 1.0, r: 0 }],
     [1.6, { cx: X.motiv + 10, cy: BAR_Y + 170, s: 2.25, r: 0.05 }],
-    [2.38, { cx: X.motiv, cy: FLOOR - 150, s: 1.9, r: -0.03 }],
+    [2.45, { cx: X.motiv, cy: FLOOR - 150, s: 1.9, r: -0.03 }],
     [3.0, { cx: X.ego, cy: BAR_Y + 150, s: 2.4, r: -0.05 }],
-    [4.05, { cx: X.ego, cy: FLOOR - 150, s: 1.9, r: 0.04 }],
+    [4.1, { cx: X.ego, cy: FLOOR - 150, s: 1.9, r: 0.04 }],
     [4.6, { cx: X.disc, cy: BAR_Y + 150, s: 2.4, r: 0.04 }],
-    [5.72, { cx: 640, cy: BAR_Y + 260, s: 1.0, r: 0 }],
-    [6.25, { cx: X.obs, cy: BAR_Y + 140, s: 2.6, r: -0.06 }],
+    [5.75, { cx: 640, cy: BAR_Y + 260, s: 1.0, r: 0 }],
+    [6.3, { cx: X.obs, cy: BAR_Y + 140, s: 2.6, r: -0.06 }],
     [6.8, { cx: X.obs - 10, cy: BAR_Y + 40, s: 3.6, r: 0.07 }],
     [7.2, { cx: X.obs - 30, cy: BAR_Y + 110, s: 2.1, r: -0.03 }],
     [8.35, { cx: 640, cy: BAR_Y + 260, s: 1.0, r: 0 }],
@@ -280,11 +286,11 @@
     for (const k of KS) {
       const st = stateOf[k](t), R = rigF(st), light = lightOf(k, t);
       const o = {};
-      if (k === 'obs') { o.red = pain(t); o.zig = pain(t) * (t > REGRAB || t < 0.95 ? 1 : smooth(seg(t, 6.1, 6.6))); if (t >= SLIP_T && t < REGRAB) o.oneArm = undefined; }
+      if (k === 'obs') { o.red = pain(t); o.zig = 0; if (t >= SLIP_T && t < REGRAB) o.oneArm = undefined; }
       if (k === 'ego') { o.red = smooth(seg(t, 3.45, 3.75)); }
       drawFig(c, R, light, o);
       if (k === 'obs' && o.red > 0.4) {   // tracinhos de dor nos ombros a cada esforço
-        const evs = [0.3, 6.2, 6.5, SLIP_T, ...PULLS, 11.4]; let sd = 9; for (const e of evs) if (t >= e) sd = t - e;
+        const evs = [0.3, ...REPS.obs.filter((x) => x > 5.0), 6.35, SLIP_T, ...PULLS, 11.4]; let sd = 9; for (const e of evs) if (t >= e) sd = t - e;
         if (sd < 0.34) { const u = sd / 0.34; c.save(); c.strokeStyle = rgb(ACC, 1, (1 - u)); c.lineWidth = 6; c.lineCap = 'round';
           for (const [E, a0] of [[R.sh[0], -2.45], [R.sh[1], -0.69]]) for (let i = -1; i <= 1; i++) { const an = a0 + i * 0.42, r0 = 40 + 16 * easeOut(u), r1 = r0 + 18; c.beginPath(); c.moveTo(E[0] + Math.cos(an) * r0, E[1] + Math.sin(an) * r0); c.lineTo(E[0] + Math.cos(an) * r1, E[1] + Math.sin(an) * r1); c.stroke(); }
           c.restore(); }
@@ -313,7 +319,7 @@
   }
 
   const CUTS = SHOTS.map((s) => s[0]).filter((x) => x > 0);
-  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, meta: 5.3, hookPop: 10.55, c1: 7.3, c2: 8.9 };
+  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, fails: FAIL0, reps: REPS, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, hookPop: 10.55, c1: 7.3, c2: 8.9 };
   window.__renderAt = renderAt;
   window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
   renderAt(0);
