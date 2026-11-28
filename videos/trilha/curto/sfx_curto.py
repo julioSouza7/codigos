@@ -53,33 +53,31 @@ for k, t0 in S['drops'].items():
     add(creak(0.18), t0 - 0.05, 0.25); add(whoosh(0.3, False), t0 + 0.02, 0.2)
 for k, t0 in S['lands'].items(): add(crack(), t0, 0.75 if k != 'disc' else 0.5)
 t = 0.0   # batimento: no início (flash-forward) e no fim (loop), e subindo antes do escorregão
-for t0 in list(np.arange(-0.4, 0.95, 0.55)) + list(np.arange(5.75, SIL0 - 0.2, 0.42)) + list(np.arange(11.15, 12.4, 0.55)):
+for t0 in list(np.arange(-0.4, S['tease'], 0.55)) + list(np.arange(S['pain0'] + 1.5, SIL0 - 0.2, 0.42)) + list(np.arange(S['end0'] - 0.05, DUR + 0.4, 0.55)):
     add(beat(), t0 % DUR if t0 < 0 else t0, 0.55, 0.0, wrap=True)
-add(creak(0.4), 0.15, 0.18); add(creak(0.4), 11.55, 0.18)
+add(creak(0.4), 0.15, 0.18); add(creak(0.4), DUR - 0.45, 0.18)
 add(lowpass(highpass(noise(0.12), 2000), 6000) * np.exp(-tt(0.12) * 20), S['slip'], 0.4)   # escorregão da mão
-add(wclip('voz_pensa/dor_02'), S['slip'] + 0.02, 0.32)
-add(wclip('voz_pensa/dor_10'), 6.25, 0.28)
 add(np.concatenate([thump(80, 30, 1.2, 3) * 1.2, np.zeros(1)]) + 0, S['regrab'], 0.9)
 add(clang(480, 1.2), S['regrab'], 0.18); add(lowpass(noise(1.4), 3000) * np.exp(-tt(1.4) * 3), S['regrab'], 0.35)
 for i, p in enumerate(S['pulls']):
     add(exhale(0.18), p - 0.05, 0.4); add(creak(0.14), p - 0.12, 0.12)
-add(wclip('voz_pensa/dor_14'), 8.15, 0.26); add(wclip('voz_pensa/dor_02'), 9.9, 0.24)
+for i, m in enumerate(S['moans']): add(wclip(['voz_pensa/dor_10', 'voz_pensa/dor_14', 'voz_pensa/dor_02', 'voz_pensa/dor_10', 'voz_pensa/dor_14'][i % 5]), m, 0.28)
 for k, evs in S['reps'].items():   # cada repetição: expiração + rangido (mais alto para quem está em foco no corte)
     for e in evs: add(exhale(0.16), e - 0.05, 0.16 if k != 'obs' else 0.2, 0.0); add(creak(0.12), e - 0.12, 0.08)
 FAILV = {'motiv': 'voz_pensa/dor_15', 'ego': 'voz_pensa/dor_02', 'disc': 'voz_pensa/dor_14'}
 for k, t0 in S['fails'].items():   # esforço curto de quem falha (um de cada vez, nunca junto)
     add(wclip(FAILV[k]), t0 + 0.12, 0.2); add(creak(0.35), t0 + 0.05, 0.2)
-for t0 in (S['hookPop'], S['c1'], S['c2']): add(thump(160, 90, 0.12, 30), t0, 0.25)
+for t0 in (S['hookPop'], S['c0'], S['c1'], S['c2']): add(thump(160, 90, 0.12, 30), t0, 0.25)
 # relógio: tique-taque a cada 0,5 s no vídeo todo (alinhado ao loop) — o tempo correndo para quem está pendurado
 def tick(hi=True):
     t = tt(0.05); return highpass(rng.standard_normal(len(t)), 2500 if hi else 1500) * np.exp(-t * 150) + 0.5 * np.sin(2 * np.pi * (3200 if hi else 2400) * t) * np.exp(-t * 110)
 for i in range(int(round(DUR / 0.5))):
-    t0 = i * 0.5; add(tick(i % 2 == 0), t0, 0.36 if (t0 > 5.6 or t0 < 1.0 or t0 > 10.9) else 0.32)
-for t0 in np.arange(1.0, 2.25, 0.33): add(whoosh(0.16), t0, 0.14, -0.2)   # chutes da motivação
-add(creak(0.3), 3.3, 0.16); add(creak(0.3), 4.9, 0.14)                     # o ego e a disciplina mexendo na pegada
+    t0 = i * 0.5; add(tick(i % 2 == 0), t0, 0.36 if (t0 > S['pain0'] or t0 < S['tease'] or t0 > S['end0']) else 0.32)
+for t0 in np.arange(2.6, S['fails']['motiv'], 0.34): add(whoosh(0.16), t0, 0.12, -0.2)   # chutes da motivação
+add(creak(0.3), 6.6, 0.16); add(creak(0.3), 11.0, 0.14)                     # o ego e a disciplina mexendo na pegada
 # grave de tensão (não é música): forte no começo/fim (loop), baixo no meio, sobe antes do escorregão, forte depois da volta
 t = np.arange(N) / SR
-lvl = np.where(t < 1.0, 1.0, np.where(t < 5.5, 0.65, np.where(t < 6.85, 0.65 + 0.35 * (t - 5.5) / 1.35, 1.0)))
+lvl = np.where(t < S['tease'], 1.0, np.where(t < S['pain0'], 0.65, np.where(t < SIL0, 0.65 + 0.35 * (t - S['pain0']) / (SIL0 - S['pain0']), 1.0)))
 add(lowpass(rng.standard_normal(N), 80) * 4.0 * lvl, 0, 0.22)
 mix = np.stack([L, R], 1)
 i0, i1 = int(SIL0 * SR), int(SIL1 * SR); mix[i0:i1] *= 0.02   # silêncio antes da virada

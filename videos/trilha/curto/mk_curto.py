@@ -17,17 +17,18 @@ text = """
   const pop = (t, t0) => (t < t0 ? 0 : 1 + 0.35 * Math.exp(-(t - t0) * 14) * Math.cos((t - t0) * 30));
   function show(el, vis, sc) { if (!el) return; el.style.opacity = String(clamp(vis)); el.style.transform = `translateX(-50%) scale(${sc.toFixed(3)})`; }
   function renderText(t) {
-    const hookOn = t < 1.65 ? 1 - smooth(seg(t, 1.5, 1.65)) : smooth(seg(t, 10.55, 10.62));
-    const hookSc = t < 1.65 ? 1 : pop(t, 10.55);
+    const win = (a, b) => (t >= a && t < b ? smooth(seg(t, a, a + 0.06)) * (1 - smooth(seg(t, b - 0.1, b))) : 0);
+    const hookOn = t < 2.05 ? 1 - smooth(seg(t, 1.9, 2.05)) : smooth(seg(t, 23.4, 23.47));
+    const hookSc = t < 2.05 ? 1 : pop(t, 23.4);
     show($('hook'), hookOn, hookSc || 1); show($('sub'), hookOn, 1);
-    const c1 = t >= 7.3 && t < 8.85 ? smooth(seg(t, 7.3, 7.36)) * (1 - smooth(seg(t, 8.75, 8.85))) : 0;
-    const c2 = t >= 8.9 && t < 10.5 ? smooth(seg(t, 8.9, 8.96)) * (1 - smooth(seg(t, 10.4, 10.5))) : 0;
-    show($('c1'), c1, pop(t, 7.3) || 1); show($('c2'), c2, pop(t, 8.9) || 1); show($('c2s'), c2, 1);
+    const c0 = win(14.0, 15.65), c1 = win(18.9, 20.85), c2 = win(20.9, 23.3);
+    show($('c0'), c0, pop(t, 14.0) || 1); show($('c1'), c1, pop(t, 18.9) || 1); show($('c2'), c2, pop(t, 20.9) || 1); show($('c2s'), c2, 1);
   }
 """
 tail = """
   const CUTS = SHOTS.map((s) => s[0]).filter((x) => x > 0);
-  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, fails: FAIL0, reps: REPS, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, hookPop: 10.55, c1: 7.3, c2: 8.9 };
+  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, fails: FAIL0, reps: REPS, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, hookPop: 23.4, c0: 14.0, c1: 18.9, c2: 20.9, tease: TEASE, end0: END0, pain0: PAIN0, strug: STRUG0,
+    moans: [15.3, STRUG0 + 0.4, SLIP_T + 0.02, 20.3, 22.1] };
   window.__renderAt = renderAt;
   window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
   renderAt(0);
@@ -40,6 +41,6 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets'); shutil.copytree(BASE + '/vendor', OUT + '/assets/vendor'); shutil.copy(BASE + '/hyperframes.json', OUT + '/')
 open(OUT + '/meta.json', 'w').write('{"id":"%s","name":"%s","createdAt":"2026-11-28T00:00:00.000Z"}' % (P, P))
 open(OUT + '/assets/' + P + '.js', 'w').write(js)
-html = open(KIT + '/index.html').read().replace('@@RODADA@@', RODADA).replace('@@SCRIPT@@', 'assets/%s.js' % P)
+html = open(KIT + '/index.html').read().replace('@@DUR@@', '25').replace('@@RODADA@@', RODADA).replace('@@SCRIPT@@', 'assets/%s.js' % P)
 open(OUT + '/index.html', 'w').write(html)
 print('ok', OUT)
