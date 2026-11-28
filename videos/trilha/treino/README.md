@@ -61,14 +61,11 @@ Funções prontas para temas de lado: `leg2`/`legsTo` (pernas por IK até um pon
 - **No máximo 5 hashtags, nunca #fyp**. Base: `#obsessão #disciplina #treino #mentalidade #foco`.
 
 ## Temas já feitos (não repetir)
-barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`), remo (`quatro-remos`), bike (`quatro-bikes`), kb (`quatro-kettlebells`), naval (`quatro-cordas-navais`). Machado e paredes: outros formatos.
+barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`), remo (`quatro-remos`), bike (`quatro-bikes`), kb (`quatro-kettlebells`), naval (`quatro-cordas-navais`), run (`quatro-esteiras`), box (`quatro-caixas`), terra (`quatro-levantamentos`), supino (`quatro-supinos`). Machado e paredes: outros formatos.
 
 ## Ideias para os próximos (escolha 4 por rodada; temas da mesma rodada formam uma série)
+- **Remada curvada / pull-down**, **agachamento búlgaro**, **prancha** (o tempo conta), **polichinelo** (de frente), **corrida de rua com colete**, **luta de sombra**, **arremesso de medicine ball na parede**, **trenó (sled push)**, **pneu (tire flip)**, **escada de agilidade**, **barra paralela (dips)**, **subida na corda vertical**.
 - **Escalada** (parede com agarras, de frente; dói nos braços, ela escorrega e volta; clímax: toca o topo e toca o sino).
-- **Esteira/corrida** (de lado, pernas; ela tropeça e cai da esteira, volta correndo mais rápido; clímax: sprint e a esteira solta fumaça).
 - **Abdominal** (de lado, barriga/tronco; clímax: senta-se e dá um soco no ar).
 - **Burpee** (de frente; clímax: salto altíssimo com palma em cima).
-- **Supino** (de lado, deitada no banco; clímax: a barra enverga ao travar).
-- **Levantamento terra** (de lado; clímax: tira do chão uma barra com mais anilhas que todos).
-- **Subir escada/caixote** (box jump, de lado, pernas; clímax: pula na caixa mais alta).
 - **Natação** (de lado na raia; braços; clímax: toca a borda e a água espirra).

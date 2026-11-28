@@ -96,6 +96,20 @@ def rep_snd():
         return mx(0.9 * click, 0.25 * thump(160, 90, 0.06, 40))
     if THEME == 'halter':  # expiração + tilintar leve do halter
         return mx(0.6 * exhale(0.2, 2600, 14), 0.08 * metal(rng.uniform(2100, 2400), 0.25))
+    if THEME == 'remo':    # ventoinha do remo
+        t = tt(0.4); return lowpass(rng.standard_normal(len(t)), 1400) * np.sin(np.pi * t / 0.4) ** 2
+    if THEME == 'bike':    # giro do volante
+        t = tt(0.16); return 0.6 * lowpass(rng.standard_normal(len(t)), 1800) * np.sin(np.pi * t / 0.16)
+    if THEME == 'kb':      # expiração + vento do kettlebell
+        return mx(0.7 * exhale(0.22, 2600, 12), 0.3 * thump(90, 50, 0.12, 25))
+    if THEME == 'naval':   # corda batendo no chão
+        t = tt(0.08); return mx(0.7 * thump(80, 40, 0.18, 22), 0.6 * lowpass(rng.standard_normal(len(t)), 1500) * np.exp(-t * 50))
+    if THEME == 'run':     # passada na esteira
+        return mx(0.7 * thump(85, 45, 0.12, 30), 0.2 * lowpass(rng.standard_normal(int(SR * 0.04)), 2500))
+    if THEME == 'box':     # aterrissagem na caixa
+        return mx(thump(120, 60, 0.22, 16), 0.5 * gravel(0.08, 3000, 40))
+    if THEME in ('terra', 'supino'):   # expiração + anilhas
+        return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro
     slap = lowpass(rng.standard_normal(len(t)), 1800) * np.exp(-t * 60)
     return mx(thump(105, 52, 0.22, 18), 0.9 * slap)

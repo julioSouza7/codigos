@@ -20,6 +20,10 @@ CFG = {
     'bike': dict(head='MESMA BIKE', hook1='QUATRO BIKES.', hook2=' NÃO TIRA O PÉ.', part='AS PERNAS DELA', quit='O EGO PARA.', final='QUEIMOU? PEDALA.'),
     'kb': dict(head='MESMO KETTLEBELL', hook1='QUATRO KETTLEBELLS.', hook2=' LEVA ATÉ O TOPO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='PESOU? CONTINUA.'),
     'naval': dict(head='MESMA ONDA', hook1='QUATRO CORDAS NAVAIS.', hook2=' FAZ A ONDA CHEGAR.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='ARDEU? BATE MAIS.'),
+    'run': dict(head='MESMA ESTEIRA', hook1='QUATRO ESTEIRAS.', hook2=' CHEGA AO MÁXIMO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='CAIU? CORRE MAIS.'),
+    'box': dict(head='MESMA CAIXA', hook1='QUATRO CAIXAS.', hook2=' SALTA MAIS ALTO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='ERROU? SALTA MAIS.'),
+    'terra': dict(head='MESMA ANILHA', hook1='QUATRO LEVANTAMENTOS.', hook2=' TIRA MAIS DO CHÃO.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='PESOU? PUXA MAIS.'),
+    'supino': dict(head='MESMO BANCO', hook1='QUATRO SUPINOS.', hook2=' EMPURRA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TRAVOU? EMPURRA.'),
 }[TH]
 CAPS = f"""
     {{ s: -1, e: 2.85, lines: [[-1, [['{CFG['hook1']}']]], [0.3, [['SÓ '], ['UM', 'obs'], ['{CFG['hook2']}']]]] }},
@@ -65,6 +69,10 @@ LAB = {   # (centro da câmera aberta, escala, posição x de cada personagem no
     'bike': (690, 0.88, {'motiv': 230, 'disc': 530, 'ego': 830, 'obs': 1130}),
     'kb': (650, 0.9, {'motiv': 190, 'disc': 490, 'ego': 790, 'obs': 1090}),
     'naval': (655, 0.73, {'motiv': 115, 'disc': 475, 'ego': 835, 'obs': 1195}),
+    'run': (665, 0.88, {'motiv': 210, 'disc': 510, 'ego': 810, 'obs': 1110}),
+    'box': (645, 0.92, {'motiv': 210, 'disc': 500, 'ego': 790, 'obs': 1080}),
+    'terra': (615, 0.95, {'motiv': 195, 'disc': 475, 'ego': 755, 'obs': 1035}),
+    'supino': (620, 0.9, {'motiv': 170, 'disc': 470, 'ego': 770, 'obs': 1070}),
 }
 wcx, ws, xs = LAB.get(TH, (660, 0.88, {'motiv': 210, 'disc': 510, 'ego': 810, 'obs': 1110}))
 for k, x in xs.items():
