@@ -25,6 +25,8 @@ bash videos/trilha/treino/treino.sh <tema> 8301          # trilha + efeitos + re
 - O MP4 sai em `$TREINO_WORK/<tema>4/<tema>4.mp4`.
 - Depois, copie para `videos/quatro-<slug>/` o `quatro-<slug>.mp4`, o `index.html` e o `assets/<tema>4.js`, e escreva o `LEGENDA.txt`.
 
+Funções prontas para temas de lado: `leg2`/`legsTo` (pernas por IK até um ponto: pedal, pé no apoio), `armRootP`, `sideCam(...)`, `kneePain`. Os modelos de lado são REMO, BIKE, KB e NAVAL.
+
 ## Como criar um TEMA novo
 1. Em `treino_body.js`, crie `function NOVO() { ... return {...} }` seguindo os modelos `AGACH`, `CORDA`, `HALTER` (de frente) e `SACO` (de lado). Registre em `const TH = { ..., novo: NOVO }`.
    Os campos que o tema devolve:
@@ -59,17 +61,13 @@ bash videos/trilha/treino/treino.sh <tema> 8301          # trilha + efeitos + re
 - **No máximo 5 hashtags, nunca #fyp**. Base: `#obsessão #disciplina #treino #mentalidade #foco`.
 
 ## Temas já feitos (não repetir)
-barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`). Machado e paredes: outros formatos.
+barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`), remo (`quatro-remos`), bike (`quatro-bikes`), kb (`quatro-kettlebells`), naval (`quatro-cordas-navais`). Machado e paredes: outros formatos.
 
 ## Ideias para os próximos (escolha 4 por rodada; temas da mesma rodada formam uma série)
-- **Remo** (máquina de remo, de lado, braços+pernas; clímax: ela puxa tão forte que o monitor estoura no recorde).
-- **Bicicleta ergométrica** (de lado, pernas; clímax: a roda solta faísca e o painel chega a 365 km).
 - **Escalada** (parede com agarras, de frente; dói nos braços, ela escorrega e volta; clímax: toca o topo e toca o sino).
 - **Esteira/corrida** (de lado, pernas; ela tropeça e cai da esteira, volta correndo mais rápido; clímax: sprint e a esteira solta fumaça).
 - **Abdominal** (de lado, barriga/tronco; clímax: senta-se e dá um soco no ar).
 - **Burpee** (de frente; clímax: salto altíssimo com palma em cima).
-- **Kettlebell** (de frente; clímax: o kettlebell sobe acima da cabeça e trava).
-- **Corda naval / battle rope** (de lado, braços; clímax: a onda da corda derruba um cone).
 - **Supino** (de lado, deitada no banco; clímax: a barra enverga ao travar).
 - **Levantamento terra** (de lado; clímax: tira do chão uma barra com mais anilhas que todos).
 - **Subir escada/caixote** (box jump, de lado, pernas; clímax: pula na caixa mais alta).

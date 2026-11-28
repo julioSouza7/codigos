@@ -16,6 +16,10 @@ CFG = {
     'corda': dict(head='MESMA CORDA', hook1='QUATRO CORDAS.', hook2=' ACELERA.', part='AS PERNAS DELA', quit='O EGO PARA.', final='TROPEÇOU? CONTINUA.'),
     'halter': dict(head='MESMO PESO', hook1='QUATRO PESOS.', hook2=' CHEGA AO TOPO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='PESOU? LEVANTA.'),
     'saco': dict(head='MESMO SACO', hook1='QUATRO SACOS.', hook2=' DERRUBA O SACO.', part='OS BRAÇOS DELA', quit='O EGO PARA.', final='DOEU? BATE DE NOVO.'),
+    'remo': dict(head='MESMO REMO', hook1='QUATRO REMOS.', hook2=' BATE O RECORDE.', part='AS PERNAS DELA', quit='O EGO PARA.', final='DOEU? REMA MAIS.'),
+    'bike': dict(head='MESMA BIKE', hook1='QUATRO BIKES.', hook2=' NÃO TIRA O PÉ.', part='AS PERNAS DELA', quit='O EGO PARA.', final='QUEIMOU? PEDALA.'),
+    'kb': dict(head='MESMO KETTLEBELL', hook1='QUATRO KETTLEBELLS.', hook2=' LEVA ATÉ O TOPO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='PESOU? CONTINUA.'),
+    'naval': dict(head='MESMA ONDA', hook1='QUATRO CORDAS NAVAIS.', hook2=' FAZ A ONDA CHEGAR.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='ARDEU? BATE MAIS.'),
 }[TH]
 CAPS = f"""
     {{ s: -1, e: 2.85, lines: [[-1, [['{CFG['hook1']}']]], [0.3, [['SÓ '], ['UM', 'obs'], ['{CFG['hook2']}']]]] }},
@@ -55,8 +59,14 @@ open(OUT + '/meta.json', 'w').write('{"id":"%s","name":"%s","createdAt":"2026-11
 open(OUT + '/assets/' + P + '.js', 'w').write(js)
 h = open(KIT + '/base/index.html').read()
 h = h.replace('MESMA ÁRVORE', CFG['head']).replace('QUATRO MACHADOS.', CFG['hook1']).replace('assets/foco.js', 'assets/%s.js' % P)
-if TH == 'saco': wcx, ws, xs = 650, 0.82, {'motiv': 165, 'disc': 460, 'ego': 755, 'obs': 1050}
-else: wcx, ws, xs = 660, 0.88, {'motiv': 210, 'disc': 510, 'ego': 810, 'obs': 1110}
+LAB = {   # (centro da câmera aberta, escala, posição x de cada personagem no mundo = CX)
+    'saco': (650, 0.82, {'motiv': 165, 'disc': 460, 'ego': 755, 'obs': 1050}),
+    'remo': (690, 0.7, {'motiv': 110, 'disc': 490, 'ego': 870, 'obs': 1250}),
+    'bike': (690, 0.88, {'motiv': 230, 'disc': 530, 'ego': 830, 'obs': 1130}),
+    'kb': (650, 0.9, {'motiv': 190, 'disc': 490, 'ego': 790, 'obs': 1090}),
+    'naval': (655, 0.73, {'motiv': 115, 'disc': 475, 'ego': 835, 'obs': 1195}),
+}
+wcx, ws, xs = LAB.get(TH, (660, 0.88, {'motiv': 210, 'disc': 510, 'ego': 810, 'obs': 1110}))
 for k, x in xs.items():
     lx = round(540 + (x - wcx) * ws)
     h, n = re.subn(r'(<div id="lab-%s" class="lab" style="left: )\d+px' % k, lambda m: m.group(1) + '%dpx' % lx, h); assert n == 1
