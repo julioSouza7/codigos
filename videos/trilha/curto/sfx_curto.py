@@ -64,7 +64,11 @@ add(clang(480, 1.2), S['regrab'], 0.18); add(lowpass(noise(1.4), 3000) * np.exp(
 for i, p in enumerate(S['pulls']):
     add(exhale(0.18), p - 0.05, 0.4); add(creak(0.14), p - 0.12, 0.12)
 add(wclip('voz_pensa/dor_14'), 8.15, 0.26); add(wclip('voz_pensa/dor_02'), 9.9, 0.24)
-add(clang(1568, 0.8) * 0.5, S['meta'], 0.06); add(clang(2093, 0.6) * 0.3, S['meta'] + 0.08, 0.06)
+for k, evs in S['reps'].items():   # cada repetição: expiração + rangido (mais alto para quem está em foco no corte)
+    for e in evs: add(exhale(0.16), e - 0.05, 0.16 if k != 'obs' else 0.2, 0.0); add(creak(0.12), e - 0.12, 0.08)
+FAILV = {'motiv': 'voz_pensa/dor_15', 'ego': 'voz_pensa/dor_02', 'disc': 'voz_pensa/dor_14'}
+for k, t0 in S['fails'].items():   # esforço curto de quem falha (um de cada vez, nunca junto)
+    add(wclip(FAILV[k]), t0 + 0.12, 0.2); add(creak(0.35), t0 + 0.05, 0.2)
 for t0 in (S['hookPop'], S['c1'], S['c2']): add(thump(160, 90, 0.12, 30), t0, 0.25)
 # relógio: tique-taque a cada 0,5 s no vídeo todo (alinhado ao loop) — o tempo correndo para quem está pendurado
 def tick(hi=True):

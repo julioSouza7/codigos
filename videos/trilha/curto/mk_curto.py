@@ -27,7 +27,7 @@ text = """
 """
 tail = """
   const CUTS = SHOTS.map((s) => s[0]).filter((x) => x > 0);
-  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, meta: 5.3, hookPop: 10.55, c1: 7.3, c2: 8.9 };
+  window.__schedule = { dur: DUR, cuts: CUTS, drops: DROP, lands: LAND, fails: FAIL0, reps: REPS, slip: SLIP_T, regrab: REGRAB, pulls: PULLS, pull1: PULL1, hookPop: 10.55, c1: 7.3, c2: 8.9 };
   window.__renderAt = renderAt;
   window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
   renderAt(0);
