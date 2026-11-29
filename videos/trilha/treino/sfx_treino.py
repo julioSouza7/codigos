@@ -144,6 +144,10 @@ def rep_snd():
         t = tt(0.1); return mx(0.5 * lowpass(rng.standard_normal(len(t)), 2600) * np.sin(np.pi * t / 0.1), 0.25 * thump(110, 60, 0.06, 40))
     if THEME in ('flexora', 'trx', 'sumo', 'pendurada'):   # expiração + rangido leve
         return mx(0.7 * exhale(0.23, 2300, 11), 0.06 * metal(rng.uniform(700, 900), 0.3))
+    if THEME in ('arranco', 'remcabo', 'pranchalat'):   # expiração forte + metal leve
+        return mx(0.75 * exhale(0.24, 2200, 11), 0.07 * metal(rng.uniform(700, 900), 0.3))
+    if THEME == 'farmer':  # passo pesado
+        return mx(0.7 * thump(80, 42, 0.14, 26), 0.12 * metal(rng.uniform(500, 650), 0.2))
     if THEME in ('terra', 'supino'):   # expiração + anilhas
         return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro
