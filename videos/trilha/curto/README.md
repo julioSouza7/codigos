@@ -38,11 +38,14 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
 ## Episódios feitos
 - `barra` — "QUEM SOLTA POR ÚLTIMO?" (academia escura; cortes secos, versão antiga) → `videos/curto-quem-solta`
 - `flexao` — flexões num telhado à noite, na chuva; o Ego é o mais forte e há um trovão quando ele levanta → `videos/curto-quem-para`
+- `praia` — agachamento com saco de areia na praia, de madrugada; uma onda quebra quando o Ego levanta → `videos/curto-praia`
+- `naval` — corda naval num galpão velho com goteira; as lâmpadas balançam quando o Ego volta batendo a corda → `videos/curto-galpao`
 
 ## Ideias de próximos episódios (exercício + lugar)
-- Prancha na praia à noite, com ondas ("QUEM CAI POR ÚLTIMO?").
+- Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
+- Prancha com toque no ombro num píer com neblina.
+- Pular corda numa quadra de rua com poste de luz.
 - Corrida na escada de um estádio vazio ("QUEM PARA NO DEGRAU?").
 - Agachamento isométrico na parede de um beco com neon branco ("QUEM SENTA POR ÚLTIMO?").
-- Corda naval num galpão com goteira ("QUEM LARGA PRIMEIRO?").
 - Pendurado numa ponte, como na barra mas ao ar livre e com vento ("QUEM SOLTA POR ÚLTIMO?").
 - Subida de morro com saco nas costas, de madrugada ("QUEM CHEGA NO TOPO?").

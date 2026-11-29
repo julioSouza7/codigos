@@ -59,7 +59,7 @@ for k, t0 in S['fails'].items():   # esforço de quem falha (um de cada vez)
 for k, t0 in S['lands'].items(): add(splash(), t0, 0.7 if k != 'disc' else 0.5)
 add(splash(), COLL, 0.85)
 for k, evs in S['reps'].items():
-    for e in evs: add(exhale(0.16), e - 0.05, 0.16 if k != 'obs' else 0.2); add(slap(), e - 0.3, 0.05)
+    for e in evs: add(exhale(0.16), e - 0.05, 0.16 if k != 'ego' else 0.2); add(slap(), e - 0.3, 0.05)
 for p in S['pushes']: add(exhale(0.18), p - 0.05, 0.38); add(slap(), p - 0.25, 0.07)
 for i, m in enumerate(S['moans']): add(wclip(['voz_pensa/dor_10', 'voz_pensa/dor_14', 'voz_pensa/dor_02', 'voz_pensa/dor_10', 'voz_pensa/dor_14'][i % 5]), m, 0.28)
 for t0 in list(np.arange(-0.4, S['tease'], 0.55)) + list(np.arange(S['pain0'] + 1.6, SIL0 - 0.2, 0.42)) + list(np.arange(S['end0'] + 0.1, DUR + 0.4, 0.55)):
