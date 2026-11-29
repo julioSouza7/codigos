@@ -88,7 +88,8 @@
   const ACCB = [168, 62, 52];
   const KS = ['motiv', 'ego', 'disc', 'obs'];
   const NAMES = { motiv: 'MOTIVAÇÃO', ego: 'EGO', disc: 'DISCIPLINA', obs: 'OBSESSÃO' };
-  const X = { motiv: 190, ego: 500, disc: 810, obs: 1120 };
+  const X = { motiv: 190, disc: 500, obs: 810, ego: 1120 };
+  const HERO = 'ego';   // o mais forte (pedido do usuário em 29/11): vermelho de dor, desaba, levanta e não para
 
   // ---------- boneco de lado ----------
   function drawSide(c, R, light, o = {}) {
@@ -133,28 +134,28 @@
 
   // ---------- tempos ----------
   const pushP = (ph) => (ph < 0.45 ? 1 - easeInOut(ph / 0.45) : ph < 0.52 ? 0 : easeInOut((ph - 0.52) / 0.48));
-  const CYC = { motiv: [TEASE, 0.36, 9, 0.95, 0.5], ego: [TEASE, 0.52, 14, 0.95, 0.42], disc: [TEASE, 0.66, 17, 1.05, 0.62], obs: [TEASE, 0.6, 26] };
+  const CYC = { motiv: [TEASE, 0.36, 9, 0.95, 0.5], disc: [TEASE, 0.52, 14, 0.95, 0.42], obs: [TEASE, 0.66, 17, 1.05, 0.62], ego: [TEASE, 0.6, 26] };
   const FAIL0 = {}, DROP = {}, LAND = {};
-  for (const k of ['motiv', 'ego', 'disc']) { const [t0, P, n, fd] = CYC[k]; FAIL0[k] = +(t0 + P * n).toFixed(3); DROP[k] = +(FAIL0[k] + fd).toFixed(3); LAND[k] = +(DROP[k] + 0.2).toFixed(3); }
+  for (const k of ['motiv', 'disc', 'obs']) { const [t0, P, n, fd] = CYC[k]; FAIL0[k] = +(t0 + P * n).toFixed(3); DROP[k] = +(FAIL0[k] + fd).toFixed(3); LAND[k] = +(DROP[k] + 0.2).toFixed(3); }
   const failP = (k, t) => { const u = seg(t, FAIL0[k], DROP[k]), pm = CYC[k][4]; return u < 0.3 ? 1 - easeInOut(u / 0.3) : u < 0.62 ? pm * easeOut((u - 0.3) / 0.32) : pm - 0.06 * Math.abs(Math.sin((u - 0.62) * 30)); };
   const STRUG0 = +(TEASE + 0.6 * 26).toFixed(3), COLL = 18.2, REGRAB = 18.85, PUSH0 = 19.25, PUSH1 = END0 + 0.15, PP = 0.42, PAIN0 = 12.6;
   const pain = (t) => (t < TEASE || t > END0 ? 1 : smooth(seg(t, PAIN0, PAIN0 + 1.5)));
   const shakeAmt = (t) => (t < TEASE || t > END0 ? 1 : 0.25 + 0.75 * smooth(seg(t, PAIN0 + 1.5, STRUG0 + 0.6)));
-  const painHold = (t) => { const a = shakeAmt(t); return pushSt('obs', 0.15 + 0.03 * Math.sin(t * 2.6), { dy: 2.2 * a * Math.sin(t * 61), sag: 0.012 * a * Math.sin(t * 47), jit: 2 * a * Math.sin(t * 53), head: -0.15 }); };
+  const painHold = (t) => { const a = shakeAmt(t); return pushSt(HERO, 0.15 + 0.03 * Math.sin(t * 2.6), { dy: 2.2 * a * Math.sin(t * 61), sag: 0.012 * a * Math.sin(t * 47), jit: 2 * a * Math.sin(t * 53), head: -0.15 }); };
   const rep = (k, t, o) => pushSt(k, pushP(phOf(t, CYC[k][0], CYC[k][1])), o);
   const failSt = (k) => (t) => pushSt(k, failP(k, t), { dy: t > FAIL0[k] + 0.3 ? 2.6 * Math.sin(t * 57) : 0, head: 0.05 });
   const fallKeys = (k, end) => [[DROP[k], (tt) => flatSt(k), 0.2, easeIn], [LAND[k] + 0.55, end, 0.6]];
   const stateOf = {
     motiv: (t) => seqSt([[0, (tt) => rep('motiv', tt, { head: -0.45 - 0.1 * Math.sin(tt * 7) })], [FAIL0.motiv, failSt('motiv'), 0.06], ...fallKeys('motiv', () => kneelSit('motiv'))], t),
-    ego: (t) => seqSt([[0, (tt) => rep('ego', tt, { head: -0.55 + 0.15 * Math.sin(tt * 1.5) })], [FAIL0.ego, failSt('ego'), 0.06], ...fallKeys('ego', () => kneelSit('ego'))], t),
     disc: (t) => seqSt([[0, (tt) => rep('disc', tt)], [FAIL0.disc, failSt('disc'), 0.06], ...fallKeys('disc', () => kneelUp('disc'))], t),
-    obs: (t) => seqSt([
+    obs: (t) => seqSt([[0, (tt) => rep('obs', tt, { head: -0.4 })], [FAIL0.obs, failSt('obs'), 0.06], ...fallKeys('obs', () => kneelSit('obs'))], t),
+    [HERO]: (t) => seqSt([
       [0, painHold],
-      [TEASE, (tt) => rep('obs', tt), 0.3],
-      [STRUG0, (tt) => { const u = seg(tt, STRUG0, COLL), a = shakeAmt(tt); const p = u < 0.18 ? 1 - easeInOut(u / 0.18) : u < 0.55 ? 0.42 * easeOut((u - 0.18) / 0.37) : 0.42 - 0.07 * Math.abs(Math.sin((u - 0.55) * 26)); return pushSt('obs', p, { dy: 2.6 * a * Math.sin(tt * 57), jit: 2.4 * a * Math.sin(tt * 49), head: 0.05 }); }, 0.06],
-      [COLL, (tt) => flatSt('obs', { head: 0.25 + 0.04 * Math.sin(tt * 5) }), 0.16, easeIn],
-      [REGRAB, () => pushSt('obs', 1, { head: -0.5 }), 0.32, easeOut],
-      [PUSH0, (tt) => pushSt('obs', pushP(phOf(tt, PUSH0, PP)), { head: -0.4 }), 0.06],
+      [TEASE, (tt) => rep(HERO, tt), 0.3],
+      [STRUG0, (tt) => { const u = seg(tt, STRUG0, COLL), a = shakeAmt(tt); const p = u < 0.18 ? 1 - easeInOut(u / 0.18) : u < 0.55 ? 0.42 * easeOut((u - 0.18) / 0.37) : 0.42 - 0.07 * Math.abs(Math.sin((u - 0.55) * 26)); return pushSt(HERO, p, { dy: 2.6 * a * Math.sin(tt * 57), jit: 2.4 * a * Math.sin(tt * 49), head: 0.05 }); }, 0.06],
+      [COLL, (tt) => flatSt(HERO, { head: 0.25 + 0.04 * Math.sin(tt * 5) }), 0.16, easeIn],
+      [REGRAB, () => pushSt(HERO, 1, { head: -0.5 }), 0.32, easeOut],
+      [PUSH0, (tt) => pushSt(HERO, pushP(phOf(tt, PUSH0, PP)), { head: -0.4 }), 0.06],
       [PUSH1, (tt) => painHold(tt - DUR), 0.55],
     ], t),
   };
@@ -162,30 +163,30 @@
   const PUSHES = []; for (let n = 0; ; n++) { const ts = PUSH0 + PP * (n + 0.75); if (ts >= PUSH1) break; PUSHES.push(+ts.toFixed(3)); }
 
   // ---------- câmera: transições suaves, trocas de ângulo (gira para o outro lado), borrão no movimento ----------
-  const F0 = { cx: X.obs + 70, cy: FLOOR - 62, s: 2.9, r: -0.05, fx: 1 };
-  const SH = [
+  const F0 = { cx: X[HERO] + 70, cy: FLOOR - 62, s: 2.9, r: -0.05, fx: 1 };
+  const SH = [   // sem trocar de lado: a variação vem de inclinação, câmera baixa, aproximação e afastamento
     [0.0, F0, 0],
     [TEASE, { cx: 660, cy: FLOOR - 150, s: 0.8, r: 0, fx: 1 }, 0.7],
     [2.7, { cx: X.motiv - 10, cy: FLOOR - 95, s: 2.0, r: 0.04, fx: 1 }, 0.6],
-    [3.7, { cx: X.motiv + 10, cy: FLOOR - 90, s: 2.2, r: -0.03, fx: -1 }, 0.45],
-    [FAIL0.motiv + 0.05, { cx: X.motiv + 60, cy: FLOOR - 66, s: 2.8, r: 0.05, fx: -1 }, 0.45],
-    [LAND.motiv + 0.05, { cx: X.motiv + 10, cy: FLOOR - 70, s: 2.1, r: 0.0, fx: -1 }, 0.3],
-    [6.6, { cx: X.ego, cy: FLOOR - 95, s: 2.1, r: -0.05, fx: -1 }, 0.65],
-    [7.7, { cx: X.ego + 40, cy: FLOOR - 80, s: 2.6, r: 0.07, fx: 1 }, 0.45],
-    [FAIL0.ego + 0.05, { cx: X.ego + 60, cy: FLOOR - 66, s: 2.8, r: -0.04, fx: 1 }, 0.45],
-    [LAND.ego + 0.05, { cx: X.ego, cy: FLOOR - 75, s: 2.0, r: 0.02, fx: 1 }, 0.3],
-    [10.6, { cx: X.disc, cy: FLOOR - 95, s: 2.1, r: 0.04, fx: 1 }, 0.65],
-    [11.7, { cx: X.disc + 30, cy: FLOOR - 90, s: 1.6, r: -0.02, fx: -1 }, 0.45],
-    [FAIL0.disc + 0.05, { cx: X.disc + 60, cy: FLOOR - 66, s: 2.6, r: 0.05, fx: -1 }, 0.45],
-    [LAND.disc + 0.2, { cx: 660, cy: FLOOR - 160, s: 0.82, r: 0, fx: -1 }, 0.75],
-    [15.3, { cx: X.obs, cy: FLOOR - 95, s: 2.2, r: -0.05, fx: -1 }, 0.7],
-    [16.2, { cx: X.obs + 10, cy: FLOOR - 90, s: 1.8, r: 0.03, fx: 1 }, 0.45],
-    [STRUG0, { cx: X.obs + 70, cy: FLOOR - 58, s: 3.2, r: 0.06, fx: 1 }, 0.5],
-    [COLL, { cx: X.obs + 50, cy: FLOOR - 36, s: 3.5, r: 0.08, fx: 1 }, 0.22],
-    [REGRAB, { cx: X.obs + 10, cy: FLOOR - 110, s: 1.9, r: -0.03, fx: 1 }, 0.38],
+    [3.7, { cx: X.motiv + 40, cy: FLOOR - 52, s: 2.5, r: -0.07, fx: 1 }, 0.55],
+    [FAIL0.motiv + 0.05, { cx: X.motiv + 60, cy: FLOOR - 66, s: 2.8, r: 0.05, fx: 1 }, 0.45],
+    [LAND.motiv + 0.05, { cx: X.motiv + 10, cy: FLOOR - 70, s: 2.1, r: 0.0, fx: 1 }, 0.3],
+    [6.6, { cx: X.disc - 20, cy: FLOOR - 100, s: 2.0, r: -0.05, fx: 1 }, 0.65],
+    [7.7, { cx: X.disc + 40, cy: FLOOR - 52, s: 2.6, r: 0.07, fx: 1 }, 0.5],
+    [FAIL0.disc + 0.05, { cx: X.disc + 60, cy: FLOOR - 66, s: 2.8, r: -0.04, fx: 1 }, 0.45],
+    [LAND.disc + 0.05, { cx: X.disc, cy: FLOOR - 75, s: 2.0, r: 0.02, fx: 1 }, 0.3],
+    [10.6, { cx: X.obs, cy: FLOOR - 95, s: 2.1, r: 0.04, fx: 1 }, 0.65],
+    [11.7, { cx: X.obs - 30, cy: FLOOR - 110, s: 1.5, r: -0.04, fx: 1 }, 0.5],
+    [FAIL0.obs + 0.05, { cx: X.obs + 60, cy: FLOOR - 60, s: 2.7, r: 0.06, fx: 1 }, 0.45],
+    [LAND.obs + 0.2, { cx: 660, cy: FLOOR - 160, s: 0.82, r: 0, fx: 1 }, 0.75],
+    [15.3, { cx: X[HERO], cy: FLOOR - 95, s: 2.2, r: -0.05, fx: 1 }, 0.7],
+    [16.2, { cx: X[HERO] + 30, cy: FLOOR - 50, s: 2.4, r: 0.07, fx: 1 }, 0.5],
+    [STRUG0, { cx: X[HERO] + 70, cy: FLOOR - 58, s: 3.2, r: -0.06, fx: 1 }, 0.5],
+    [COLL, { cx: X[HERO] + 50, cy: FLOOR - 36, s: 3.5, r: 0.08, fx: 1 }, 0.22],
+    [REGRAB, { cx: X[HERO] + 10, cy: FLOOR - 110, s: 1.9, r: -0.03, fx: 1 }, 0.38],
     [20.0, { cx: 660, cy: FLOOR - 160, s: 0.82, r: 0, fx: 1 }, 0.75],
-    [21.0, { cx: X.obs, cy: FLOOR - 95, s: 2.3, r: 0.05, fx: -1 }, 0.45],
-    [22.2, { cx: X.obs - 50, cy: FLOOR - 120, s: 1.5, r: -0.02, fx: 1 }, 0.45],
+    [21.0, { cx: X[HERO] + 20, cy: FLOOR - 70, s: 2.4, r: 0.06, fx: 1 }, 0.55],
+    [22.2, { cx: X[HERO] - 50, cy: FLOOR - 120, s: 1.5, r: -0.03, fx: 1 }, 0.55],
     [END0, F0, DUR - END0],
   ];
   const lerpCam = (A, B, e) => {
@@ -203,7 +204,7 @@
     if (i > 0 && d > 0) { const u = seg(t, t0, t0 + d); if (u < 1) return lerpCam(heldCam(i - 1, t0), G, easeInOut(u)); }
     return G;
   }
-  const IMPACTS = [[LAND.motiv, 1], [LAND.ego, 1], [LAND.disc, 0.8], [COLL + 0.16, 0.8], [REGRAB + 0.1, 1.6]];
+  const IMPACTS = [[LAND.motiv, 1], [LAND.disc, 1], [LAND.obs, 0.8], [COLL + 0.16, 0.8], [REGRAB + 0.1, 1.6]];
   function camAt(t) {
     const C = camBase(t); let ox = 0, oy = 0;
     for (const [ti, a] of IMPACTS) { const dd = t - ti; if (dd >= 0 && dd < 0.5) { const k = a * Math.exp(-dd * 9); ox += 15 * k * Math.sin(dd * 70); oy += 12 * k * Math.cos(dd * 83); } }
@@ -255,7 +256,7 @@
     c.fillStyle = g; c.beginPath(); c.moveTo(x - 26, -200); c.lineTo(x + 26, -200); c.lineTo(x + 210, FLOOR); c.lineTo(x - 210, FLOOR); c.closePath(); c.fill(); c.restore();
   }
   function splash(c, k, t) {   // água espirrando quando o peito bate no chão
-    const t0 = k === 'obs' ? COLL + 0.16 : LAND[k]; const a = t - t0; if (a < 0 || a > 0.7) return;
+    const t0 = k === HERO ? COLL + 0.16 : LAND[k]; const a = t - t0; if (a < 0 || a > 0.7) return;
     const x = X[k] + 70, r = mulberry32(900 + X[k]);
     for (let i = 0; i < 14; i++) { const vx = (r() - 0.5) * 420, vy = -(160 + r() * 320), px = x + vx * a, py = FLOOR - 10 + vy * a + 900 * a * a; if (py > FLOOR + 4) continue;
       c.fillStyle = `rgba(214,216,224,${(0.8 * (1 - a / 0.7)).toFixed(3)})`; c.beginPath(); c.ellipse(px, py, 4, 7, Math.atan2(vy + 1800 * a, vx), 0, TAU); c.fill(); }
@@ -267,10 +268,10 @@
     for (const d of RAIN) { const L = 2300, v = L * d.m / DUR, y = ((d.y0 + v * t) % L + L) % L - 150, x = d.x + 0.22 * (y + 150) * (C.fx < 0 ? -1 : 1);
       c.strokeStyle = `rgba(220,224,232,${d.a.toFixed(3)})`; c.lineWidth = d.w; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 0.22 * d.len * (C.fx < 0 ? -1 : 1), y + d.len); c.stroke(); }
   }
-  const lightOf = (k, t) => (k === 'obs' ? 1 : t > DROP[k] + 0.7 ? 0.55 : 1);
-  const textOn = (t) => Math.max(t < 2.1 ? 1 : 0, t >= 23.3 ? 1 : 0, t >= 14.0 && t < 15.7 ? 1 : 0, t >= 18.85 && t < 23.3 ? 1 : 0);
+  const lightOf = (k, t) => (k === HERO ? 1 : t > DROP[k] + 0.7 ? 0.55 : 1);
+  const textOn = () => 0;   // sem frases na tela (pedido do usuário)
   function label(c, k, t, M, C) {
-    const out = k !== 'obs' && t > DROP[k] + 0.1, red = k === 'obs' && (t < TEASE || t > REGRAB) ? 1 : 0, p = proj(M, [X[k] - 10, FLOOR - 250]);
+    const out = k !== HERO && t > DROP[k] + 0.1, red = k === HERO && (t < TEASE || t > REGRAB) ? 1 : 0, p = proj(M, [X[k] - 10, FLOOR - 250]);
     const hide = Math.max(C.s > 1.5 ? textOn(t) : 0, 1 - smooth(seg(p[1], 330, 420)));
     if (hide > 0.99) return;
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = (out ? 0.35 : 1) * (1 - hide); c.font = `700 ${Math.round(clamp(14 * C.s, 20, 34))}px "Space Mono", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -279,16 +280,16 @@
 
   function drawWorld(c, t, C, M) {
     c.setTransform(M[0], M[1], M[2], M[3], M[4], M[5]);
-    for (const k of KS) beam(c, X[k] - 20, k === 'obs' ? (t > REGRAB || t < TEASE ? 0.15 : 0.1) : (lightOf(k, t) > 0.9 ? 0.08 : 0.035));
-    if (t > REGRAB || t < TEASE) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(X.obs, FLOOR - 90, 0, X.obs, FLOOR - 90, 380); g.addColorStop(0, 'rgba(214,80,66,0.2)'); g.addColorStop(1, 'rgba(214,80,66,0)'); c.fillStyle = g; c.fillRect(X.obs - 400, FLOOR - 480, 800, 800); c.restore(); }
+    for (const k of KS) beam(c, X[k] - 20, k === HERO ? (t > REGRAB || t < TEASE ? 0.15 : 0.1) : (lightOf(k, t) > 0.9 ? 0.08 : 0.035));
+    if (t > REGRAB || t < TEASE) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(X[HERO], FLOOR - 90, 0, X[HERO], FLOOR - 90, 380); g.addColorStop(0, 'rgba(214,80,66,0.2)'); g.addColorStop(1, 'rgba(214,80,66,0)'); c.fillStyle = g; c.fillRect(X[HERO] - 400, FLOOR - 480, 800, 800); c.restore(); }
     drawRoof(c, t);
     for (const k of KS) {
       const st = stateOf[k](t), R = rigP(st), light = lightOf(k, t);
       c.save(); c.translate(st.x, FLOOR + 3); c.scale(1, 0.14); const sg = c.createRadialGradient(0, 0, 0, 0, 0, 190); sg.addColorStop(0, 'rgba(0,0,0,0.5)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sg; c.beginPath(); c.arc(0, 0, 190, 0, TAU); c.fill(); c.restore();
-      const o = {}; if (k === 'obs') o.red = pain(t);
+      const o = {}; if (k === HERO) o.red = pain(t);
       drawSide(c, R, light, o);
-      if (k === 'obs' && o.red > 0.4) {   // tracinhos de dor nos cotovelos a cada esforço
-        const evs = [0.3, ...REPS.obs.filter((x) => x > PAIN0 + 0.4), STRUG0 + 0.6, COLL, REGRAB + 0.2, ...PUSHES, DUR - 0.6]; let sd = 9; for (const e of evs) if (t >= e) sd = t - e;
+      if (k === HERO && o.red > 0.4) {   // tracinhos de dor nos cotovelos a cada esforço
+        const evs = [0.3, ...REPS[HERO].filter((x) => x > PAIN0 + 0.4), STRUG0 + 0.6, COLL, REGRAB + 0.2, ...PUSHES, DUR - 0.6]; let sd = 9; for (const e of evs) if (t >= e) sd = t - e;
         if (sd < 0.34) { const u = sd / 0.34; c.save(); c.strokeStyle = rgb(ACC, 1, 1 - u); c.lineWidth = 6; c.lineCap = 'round';
           for (const [E, a0] of [[R.armF[1], -1.9], [R.armB[1], -2.6]]) for (let i = -1; i <= 1; i++) { const an = a0 + i * 0.42, r0 = 36 + 16 * easeOut(u), r1 = r0 + 18; c.beginPath(); c.moveTo(E[0] + Math.cos(an) * r0, E[1] + Math.sin(an) * r0); c.lineTo(E[0] + Math.cos(an) * r1, E[1] + Math.sin(an) * r1); c.stroke(); }
           c.restore(); }
@@ -301,12 +302,7 @@
   const $ = (id) => document.getElementById(id);
   const pop = (t, t0) => (t < t0 ? 0 : 1 + 0.35 * Math.exp(-(t - t0) * 14) * Math.cos((t - t0) * 30));
   function show(el, vis, sc) { if (!el) return; el.style.opacity = String(clamp(vis)); el.style.transform = `translateX(-50%) scale(${sc.toFixed(3)})`; }
-  function renderText(t) {
-    const win = (a, b) => (t >= a && t < b ? smooth(seg(t, a, a + 0.08)) * (1 - smooth(seg(t, b - 0.12, b))) : 0);
-    const hookOn = t < 2.1 ? 1 - smooth(seg(t, 1.9, 2.1)) : smooth(seg(t, 23.3, 23.4));
-    show($('hook'), hookOn, t < 2.1 ? 1 : (pop(t, 23.3) || 1)); show($('sub'), hookOn, 1);
-    show($('c0'), win(14.0, 15.65), pop(t, 14.0) || 1); show($('c1'), win(18.9, 20.85), pop(t, 18.9) || 1); show($('c2'), win(21.0, 23.25), pop(t, 21.0) || 1);
-  }
+  function renderText() {}   // sem frases na tela
 
   const lastM = { M: null };
   function renderAt(t) {
