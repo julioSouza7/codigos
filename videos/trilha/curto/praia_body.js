@@ -141,6 +141,7 @@
   const proj = (M, p) => [M[0] * p[0] + M[2] * p[1] + M[4], M[1] * p[0] + M[3] * p[1] + M[5]];
 
 
+  const visOf = (k, t) => (k === HERO ? 1 : t < TEASE ? 0 : t < END0 + 0.4 ? smooth(seg(t, TEASE, TEASE + 0.6)) : 1 - smooth(seg(t, END0 + 0.4, DUR - 0.15)));   // no close do começo/fim só o ego aparece (loop sem diferença)
   // ---------- cenário: praia à noite, lua, mar com ondas, areia ao vento ----------
   const WAVE = 25 / 4;   // período das ondas (fecha o loop)
   function drawBG(c, C, t) {
@@ -214,10 +215,11 @@
 
   function drawWorld(c, t, C, M) {
     c.setTransform(M[0], M[1], M[2], M[3], M[4], M[5]);
-    for (const k of KS) beam(c, X[k] - 20, k === HERO ? (t > REGRAB || t < TEASE ? 0.15 : 0.1) : (lightOf(k, t) > 0.9 ? 0.08 : 0.035));
+    for (const k of KS) if (visOf(k, t) > 0.01) beam(c, X[k] - 20, k === HERO ? (t > REGRAB || t < TEASE ? 0.15 : 0.1) : (lightOf(k, t) > 0.9 ? 0.08 : 0.035));
     if (t > REGRAB || t < TEASE) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(X[HERO], FLOOR - 150, 0, X[HERO], FLOOR - 150, 380); g.addColorStop(0, 'rgba(214,80,66,0.2)'); g.addColorStop(1, 'rgba(214,80,66,0)'); c.fillStyle = g; c.fillRect(X[HERO] - 400, FLOOR - 480, 800, 800); c.restore(); }
     drawGround(c, t);
     for (const k of KS) {
+      const vk = visOf(k, t); if (vk < 0.01) continue; c.save(); c.globalAlpha = vk;
       const st = stateOf[k](t), R = rigP(st), light = lightOf(k, t);
       c.save(); c.translate(st.x, FLOOR + 3); c.scale(1, 0.14); const sg = c.createRadialGradient(0, 0, 0, 0, 0, 190); sg.addColorStop(0, 'rgba(0,0,0,0.5)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sg; c.beginPath(); c.arc(0, 0, 190, 0, TAU); c.fill(); c.restore();
       const o = { part: 'legs' }; if (k === HERO) o.red = pain(t);
@@ -231,6 +233,7 @@
           c.restore(); }
       }
       splash(c, k, t);
+      c.restore();
     }
   }
 
@@ -251,7 +254,7 @@
     drawWorld(lc, t, C, M);
     const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#060607'; c.fillRect(0, 0, W, H);
     if (blur > 0.6) { c.save(); c.filter = `blur(${blur.toFixed(1)}px)`; c.drawImage(layer, 0, 0); c.restore(); } else c.drawImage(layer, 0, 0);
-    for (const k of KS) label(c, k, t, M, C);
+    for (const k of KS) if (visOf(k, t) > 0.5) label(c, k, t, M, C);
     drawFX(c, t);
     c.setTransform(1, 0, 0, 1, 0, 0);
     const fl = t >= REGRAB ? Math.exp(-(t - REGRAB) * 7) : 0;
