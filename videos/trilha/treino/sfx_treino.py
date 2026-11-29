@@ -116,6 +116,14 @@ def rep_snd():
         t = tt(0.07); return mx(thump(100, 48, 0.26, 14), 0.7 * lowpass(rng.standard_normal(len(t)), 1500) * np.exp(-t * 55))
     if THEME == 'rosca':   # expiração + tilintar da barra
         return mx(0.6 * exhale(0.2, 2600, 14), 0.07 * metal(rng.uniform(1500, 1800), 0.25))
+    if THEME == 'lateral': # expiração + tilintar leve dos halteres
+        return mx(0.6 * exhale(0.2, 2600, 14), 0.07 * metal(rng.uniform(2000, 2300), 0.25))
+    if THEME == 'salto':   # aterrissagem leve dos dois pés
+        return mx(0.6 * thump(105, 52, 0.14, 26), 0.25 * gravel(0.06, 3200, 50))
+    if THEME == 'abdo':    # expiração forte + costas no colchonete
+        return mx(0.75 * exhale(0.24, 2000, 11), 0.2 * thump(80, 45, 0.12, 28))
+    if THEME == 'afundo':  # expiração + passada
+        return mx(0.65 * exhale(0.22, 2200, 12), 0.35 * thump(95, 48, 0.16, 22))
     if THEME in ('terra', 'supino'):   # expiração + anilhas
         return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro

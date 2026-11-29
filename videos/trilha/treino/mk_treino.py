@@ -27,6 +27,10 @@ CFG = {
     'dips': dict(head='MESMAS PARALELAS', hook1='QUATRO PARALELAS.', hook2=' NÃO DESCE.', part='OS BRAÇOS DELA', quit='O EGO DESCE.', final='TREMEU? EMPURRA.'),
     'wall': dict(head='MESMO ALVO', hook1='QUATRO BOLAS.', hook2=' ACERTA O ALVO.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='ERROU? ARREMESSA.'),
     'rosca': dict(head='MESMA BARRA', hook1='QUATRO ROSCAS.', hook2=' SOBE MAIS PESO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='QUEIMOU? SOBE.'),
+    'lateral': dict(head='MESMO HALTER', hook1='QUATRO ELEVAÇÕES.', hook2=' SEGURA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='ARDEU? SOBE.'),
+    'salto': dict(head='MESMO CONE', hook1='QUATRO SALTOS.', hook2=' VOA MAIS ALTO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='TROPEÇOU? PULA.'),
+    'abdo': dict(head='MESMO CHÃO', hook1='QUATRO ABDOMINAIS.', hook2=' NÃO DEITA.', part='O ABDÔMEN DELA', doem='QUEIMA.', quit='O EGO DEITA.', final='QUEIMA? LEVANTA.'),
+    'afundo': dict(head='MESMO PASSO', hook1='QUATRO AFUNDOS.', hook2=' NÃO AJOELHA.', part='AS PERNAS DELA', quit='O EGO PARA.', final='DOEU? MAIS UM PASSO.'),
     'supino': dict(head='MESMO BANCO', hook1='QUATRO SUPINOS.', hook2=' EMPURRA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TRAVOU? EMPURRA.'),
 }[TH]
 CAPS = f"""
@@ -36,7 +40,7 @@ CAPS = f"""
     {{ s: 6.8, e: 9.9, lines: [[6.8, [['A DISCIPLINA']]], [7.15, [['FAZ NO RITMO.']]]] }},
     {{ s: 10.0, e: 10.75, lines: [[10.0, [['BATE A META']]], [10.25, [['E PARA.']]]] }},
     {{ s: 10.9, e: 12.3, lines: [[10.9, [['O EGO E A OBSESSÃO']]], [11.4, [['PASSAM DA META.']]]] }},
-    {{ s: 12.4, e: 13.72, lines: [[12.4, [['{CFG['part']}']]], [12.8, [['DOEM.', 'obs']]]] }},
+    {{ s: 12.4, e: 13.72, lines: [[12.4, [['{CFG['part']}']]], [12.8, [['{CFG.get('doem', 'DOEM.')}', 'obs']]]] }},
     {{ s: 13.8, e: 14.6, lines: [[13.8, [['ELA PARA']]], [14.0, [['PRIMEIRO.']]]] }},
     {{ s: 14.65, e: REGRAB_T - 0.1, lines: [[14.65, [['O EGO PASSA']]], [14.9, [['NA FRENTE.']]]] }},
     {{ s: REGRAB_T - 0.05, e: PASS_T - 0.1, lines: [[REGRAB_T - 0.05, [['MAS ELA VOLTA']]], [REGRAB_T + 0.3, [['MAIS RÁPIDO.']]]] }},
@@ -77,6 +81,8 @@ LAB = {   # (centro da câmera aberta, escala, posição x de cada personagem no
     'box': (645, 0.92, {'motiv': 210, 'disc': 500, 'ego': 790, 'obs': 1080}),
     'terra': (615, 0.95, {'motiv': 195, 'disc': 475, 'ego': 755, 'obs': 1035}),
     'supino': (620, 0.9, {'motiv': 170, 'disc': 470, 'ego': 770, 'obs': 1070}),
+    'abdo': (625, 0.9, {'motiv': 175, 'disc': 475, 'ego': 775, 'obs': 1075}),
+    'afundo': (645, 0.9, {'motiv': 195, 'disc': 495, 'ego': 795, 'obs': 1095}),
 }
 wcx, ws, xs = LAB.get(TH, (660, 0.88, {'motiv': 210, 'disc': 510, 'ego': 810, 'obs': 1110}))
 for k, x in xs.items():
