@@ -2,8 +2,10 @@
 sem números embaixo, final = começo. Uso: python3 mk_curto.py [rodada]"""
 import sys, os, shutil
 KIT = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(KIT, '..', 'treino', 'base')
-WORK = os.environ.get('TREINO_WORK', '/tmp/treino_work'); P = 'curto_barra'
-RODADA = sys.argv[1] if len(sys.argv) > 1 else '1'
+WORK = os.environ.get('TREINO_WORK', '/tmp/treino_work')
+EP = sys.argv[1] if len(sys.argv) > 1 else 'barra'   # episódio: barra (o 1º) | flexao | ...
+P = 'curto_' + EP
+RODADA = sys.argv[2] if len(sys.argv) > 2 else '1'
 foco = open(BASE + '/foco.js').read().split('\n'); L = lambda a, b: '\n'.join(foco[a - 1:b])
 assert foco[54].startswith('  function ikP') and foco[90].startswith('  const disc')
 consts = """  const D = { headR: 30, limb: 22, torsoW: 25, ol: 5, torso: 100, uArm: 60, fArm: 56, thigh: 82, shin: 78, foot: 20 };
@@ -34,13 +36,17 @@ tail = """
   renderAt(0);
 })();
 """
-js = ("// Formato curto (loop de 12 s): 4 na mesma barra — quem solta por último? Sem números; gancho no 1º segundo.\n"
-      + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + open(KIT + '/curto_body.js').read() + text + tail)
+if EP == 'barra':
+    js = ("// Formato curto (loop de 25 s): 4 na mesma barra — quem solta por último? Sem números; gancho no 1º segundo.\n"
+          + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + open(KIT + '/curto_body.js').read() + text + tail)
+else:   # episódios novos: o corpo já traz textos, câmera e agenda de sons
+    js = ("// Formato curto (" + EP + "): loop de 25 s, sem cortes secos. Sem números; gancho no 1º segundo.\n"
+          + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + open(KIT + '/' + EP + '_body.js').read())
 OUT = os.path.join(WORK, P)
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets'); shutil.copytree(BASE + '/vendor', OUT + '/assets/vendor'); shutil.copy(BASE + '/hyperframes.json', OUT + '/')
 open(OUT + '/meta.json', 'w').write('{"id":"%s","name":"%s","createdAt":"2026-11-28T00:00:00.000Z"}' % (P, P))
 open(OUT + '/assets/' + P + '.js', 'w').write(js)
-html = open(KIT + '/index.html').read().replace('@@DUR@@', '25').replace('@@RODADA@@', RODADA).replace('@@SCRIPT@@', 'assets/%s.js' % P)
+html = open(KIT + ('/index.html' if EP == 'barra' else '/' + EP + '.html')).read().replace('@@DUR@@', '25').replace('@@RODADA@@', RODADA).replace('@@SCRIPT@@', 'assets/%s.js' % P)
 open(OUT + '/index.html', 'w').write(html)
 print('ok', OUT)
