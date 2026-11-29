@@ -44,6 +44,7 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
 - `quadra` — pular corda numa quadra de rua com alambrado; a corda prende no pé, o poste do Ego apaga e acende quando ele volta com pulo duplo → `videos/curto-quadra`
 - `paralelas` — paralelas (dips) debaixo de um viaduto; um caminhão passa em cima sacudindo tudo quando o Ego sobe de volta → `videos/curto-viaduto`
 - `caixote` — salto no caixote num porto de contêineres; a canela bate na quina, e um contêiner despenca no fundo quando o Ego volta a saltar → `videos/curto-porto`
+- `abdominal` — abdominal no gramado de um estádio vazio; os irrigadores do campo ligam quando o Ego sobe de volta (dor na barriga: `part: 'core'`) → `videos/curto-estadio`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
