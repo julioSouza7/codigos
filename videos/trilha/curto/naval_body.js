@@ -189,7 +189,7 @@
     if (!st.prop || st.prop[0] < 0.5) { const s0 = [X[k] + 70, FLOOR - 12 - i * 3]; for (let j = 0; j <= 20; j++) { const u = j / 20; pts.push([lerp(s0[0], A[0], u), lerp(s0[1], A[1], u) + 4 * Math.sin(Math.PI * u)]); } }
     else {
       const H = i ? R.armB[2] : R.armF[2], ty = st.hands[i][1];
-      for (let j = 0; j <= 20; j++) { const u = j / 20, past = stateOf[k](Math.max(0, t - u * 0.45)), py = past.prop && past.prop[0] > 0.5 ? past.hands[i][1] : ty;
+      for (let j = 0; j <= 20; j++) { const u = j / 20, past = stateOf[k](((t - u * 0.45) % DUR + DUR) % DUR), py = past.prop && past.prop[0] > 0.5 ? past.hands[i][1] : ty;
         pts.push([lerp(H[0], A[0], u), lerp(H[1], A[1], u) + (py - ty) * Math.pow(1 - u, 1.2)]); }
     }
     c.lineJoin = 'round'; strokePts(c, pts, 10 + 8, OUT); strokePts(c, pts, 10, rgb(i ? [120, 120, 126] : [168, 168, 174], lit));
