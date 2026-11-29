@@ -517,7 +517,7 @@
     c.save(); c.globalAlpha = alpha * dim; c.font = '700 24px "Space Mono", monospace'; const tw = c.measureText(nm).width;
     c.beginPath(); c.roundRect(x - tw / 2 - 16, 1178, tw + 32, 40, 20); c.fillStyle = 'rgba(12,12,14,0.85)'; c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(244,242,238,0.8)'; c.stroke();
     c.fillStyle = '#f4f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nm, x, 1199);
-    c.translate(x, 1252); c.scale(pop, pop); c.font = '800 46px Montserrat, sans-serif'; c.fillStyle = rgb(mixC([244, 242, 238], [224, 86, 70], red)); c.fillText(n, 0, 0); c.restore();
+    c.restore();   // sem número embaixo (pedido do usuário: só o nome)
   }
 
   function renderAt(t) {
