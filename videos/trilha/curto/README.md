@@ -3,7 +3,7 @@
 Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`videos/curto-quem-solta`).
 
 ## Regras do formato
-- **25 s, 1080x1920, em loop**: o fim é uma aproximação lenta que termina **exatamente no 1º quadro**. O 1º quadro é a obsessão num momento de suspense (tremendo, com dor, prestes a falhar), com o gancho grande em cima. Quem chega ao fim cai de novo no começo sem perceber o corte.
+- **25 s, 1080x1920, em loop**: o fim é uma aproximação lenta que termina **exatamente no 1º quadro**. O 1º quadro é o Ego num momento de suspense (tremendo, com dor, prestes a falhar), sem frase nenhuma. Quem chega ao fim cai de novo no começo sem perceber o corte.
 - **Sem frases na tela** (pedido do usuário em 29/11): sem gancho escrito e sem textos no meio. Só os nomes em cima de cada um. O gancho é visual: o 1º quadro já é o mais forte em suspense, tremendo e vermelho de dor. A pergunta vai só na legenda do post.
 - **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). **Não gira para o outro lado** (`fx` sempre 1; o usuário não gostou). Os ângulos variam com inclinação (`r`), câmera baixa perto do chão, close, plano aberto e lateral. O borrão é leve e só aparece nos movimentos rápidos.
 - **Sem números, sem textos de meta, sem "QUAL DELES É VOCÊ?", sem "RODADA x · EXERCÍCIO" em cima.**
@@ -23,7 +23,7 @@ bash videos/trilha/curto/curto.sh <episódio> 8391                              
 Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + assets/curto_<ep>.js para `videos/curto-<slug>/` e escreva o `LEGENDA.txt`.
 
 ## Como criar um episódio novo
-1. Copie `flexao_body.js` para `<ep>_body.js`, `flexao.html` para `<ep>.html` e `sfx_flexao.py` para `sfx_<ep>.py`.
+1. Copie o episódio mais parecido (`flexao_body.js` para exercícios no chão, `quadra_body.js` ou `paralelas_body.js` para exercícios em pé) para `<ep>_body.js`, `flexao.html` para `<ep>.html` e `sfx_flexao.py` para `sfx_<ep>.py`.
 2. No `<ep>_body.js`, troque:
    - as poses do exercício;
    - a linha do tempo (`CYC`: início, período, repetições até falhar, duração da falha, altura máxima da falha);
@@ -40,11 +40,13 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
 - `flexao` — flexões num telhado à noite, na chuva; o Ego é o mais forte e há um trovão quando ele levanta → `videos/curto-quem-para`
 - `praia` — agachamento com saco de areia na praia, de madrugada; uma onda quebra quando o Ego levanta → `videos/curto-praia`
 - `naval` — corda naval num galpão velho com goteira; as lâmpadas balançam quando o Ego volta batendo a corda → `videos/curto-galpao`
+- `pier` — prancha com toque no ombro num píer com neblina e farol; a buzina do farol toca quando o Ego levanta → `videos/curto-pier`
+- `quadra` — pular corda numa quadra de rua com alambrado; a corda prende no pé, o poste do Ego apaga e acende quando ele volta com pulo duplo → `videos/curto-quadra`
+- `paralelas` — paralelas (dips) debaixo de um viaduto; um caminhão passa em cima sacudindo tudo quando o Ego sobe de volta → `videos/curto-viaduto`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
-- Prancha com toque no ombro num píer com neblina.
-- Pular corda numa quadra de rua com poste de luz.
+- Corda de pular vista de lado: a corda é um laço fino (duas metades com afastamento) + rastro da ponta; sem isso parece um bastão.
 - Corrida na escada de um estádio vazio ("QUEM PARA NO DEGRAU?").
 - Agachamento isométrico na parede de um beco com neon branco ("QUEM SENTA POR ÚLTIMO?").
 - Pendurado numa ponte, como na barra mas ao ar livre e com vento ("QUEM SOLTA POR ÚLTIMO?").

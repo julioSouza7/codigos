@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Space+Mono:wght@700&display=block" rel="stylesheet" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Formato CURTO · pular corda numa quadra de rua (@stick.obsessao): loop de 25 s, sem cortes secos, minimalista (vermelho só no ego), sem números. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #060607; }
+      #root { position: relative; width: 100%; height: 100%; background: #060607; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .t { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; color: #f4f2ee; transform-origin: 50% 60%; }
+      #tag { top: 168px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 26px; letter-spacing: 0.32em; padding-left: 0.32em; opacity: 0.75; }
+      #hook { top: 222px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 96px; line-height: 1.02; letter-spacing: -0.01em;
+        text-shadow: 0 6px 0 #000, 0 0 30px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8); }
+      #hook b { color: #e0564a; font-weight: 900; }
+      #sub { top: 440px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.12em; background: #f4f2ee; color: #0b0b0c; padding: 8px 22px 9px; border-radius: 999px; }
+      #c0, #c1, #c2 { top: 250px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 84px; line-height: 1.04; text-shadow: 0 6px 0 #000, 0 0 30px rgba(0,0,0,0.95); opacity: 0; }
+      #c0 b, #c1 b, #c2 b { color: #e0564a; }
+      #c2s { top: 360px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.12em; background: #f4f2ee; color: #0b0b0c; padding: 8px 22px 9px; border-radius: 999px; opacity: 0; }
+      #wm { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font-family: "Space Mono", monospace; font-weight: 700; font-size: 22px; letter-spacing: 0.1em; color: #f4f2ee; opacity: 0.4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@@DUR@@" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="@@DUR@@" data-track-index="0"></canvas>
+      <div id="wm">@stick.obsessao</div>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="@@DUR@@" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: @@DUR@@ });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <script src="@@SCRIPT@@"></script>
+  </body>
+</html>
