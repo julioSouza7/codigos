@@ -1703,7 +1703,223 @@
     };
   }
 
-  const TH = { agach: AGACH, corda: CORDA, halter: HALTER, saco: SACO, remo: REMO, bike: BIKE, kb: KB, naval: NAVAL, run: RUNT, box: BOX, terra: TERRA, supino: SUPINO, poli: POLI, dips: DIPS, wall: WALL, rosca: ROSCA, lateral: LATERAL, salto: SALTO, abdo: ABDO, afundo: AFUNDO, remada: REMADA, marreta: MARRETA, burpee: BURPEE, desenv: DESENV, puxada: PUXADA, escalador: ESCAL, sprint: SPRINT, step: STEPUP }[THEME]();
+  // ---------- AGACHAMENTO BÚLGARO (de lado, pé de trás no banco, com halteres; dói nas pernas) ----------
+  function BULGARO() {
+    const HX = { motiv: 190, disc: 480, ego: 770, obs: 1060 }, P = { motiv: 0.6, disc: 1.05, ego: 0.85, obs: 0.9 }, N2 = 6, PER2 = 3.1 / N2;
+    const DR = (k, t) => (k === 'obs' ? lerp(16, 24, easeOut(seg(t, 18.3, 18.5))) : 16);
+    function bulgSt(k, d, t, o = {}) {
+      const x0 = HX[k], hip = [lerp(x0 + 10, x0 - 5, d), lerp(FLOOR - 160, FLOOR - 100, d) - (o.lift || 0) + (o.tr || 0)], lean = lerp(0.15, 0.27, d);
+      const ar = armRootP(hip[0], hip[1], lean), h1 = [ar[0] + 8, ar[1] + 106], h2 = [ar[0], ar[1] + 108];
+      return { x: hip[0], hipY: hip[1], lean, head: -0.08, legs: legsTo(hip, [x0 + 60, FLOOR - 16], [x0 - 70, FLOOR - 76]), hands: [h1, h2], prefF: 'down', prefB: 'down', prop: [...h1, ...h2, DR(k, t)] };
+    }
+    const bD = (ph) => (ph < 0.4 ? easeInOut(ph / 0.4) : ph < 0.5 ? 1 : ph < 0.85 ? 1 - easeInOut((ph - 0.5) / 0.35) : 0);
+    const hookD = (t) => (t < 0.85 ? 0 : t < 1.3 ? easeInOut(seg(t, 0.85, 1.3)) : t < 1.5 ? 1 - easeOut(seg(t, 1.3, 1.5)) : 0);
+    const cyc = (k) => (t) => bulgSt(k, t < T0 ? hookD(t) : bD(phOf(t, T0, P[k])), t);
+    const floorDB = (k, t) => [HX[k] + 34, FLOOR - DR(k, t), HX[k] + 14, FLOOR - DR(k, t), DR(k, t)];
+    const sitBench = (k) => { const x0 = HX[k], hip = [x0 - 80, FLOOR - 71]; return { x: hip[0], hipY: hip[1], lean: 0.35, head: 0.5, legs: legsTo(hip, [x0 + 10, FLOOR - 16], [x0, FLOOR - 15]), hands: [[x0 - 30, FLOOR - 74], [x0 - 40, FLOOR - 72]], prefF: 'down', prefB: 'down' }; };
+    const quit = (k, sitAt) => { const x = HX[k], e = RUN[k].end; return (t) => seqSt([[0, cyc(k)], [e, (tt) => withProp(slumpP(x + 10), floorDB(k, tt)), 0.5], [sitAt, (tt) => withProp(sitBench(k), floorDB(k, tt)), 0.8]], t); };
+    const xo = HX.obs, CONT_T = 19.3, CONT0 = CONT_T;
+    const fin = (t) => {
+      if (t < 18.85) return bulgSt('obs', 1.08 * easeInOut(seg(t, CLIMB_T, 18.85)), t, { tr: 2.5 * Math.sin(t * 70) });
+      if (t < 19.0) return bulgSt('obs', 1.08 * (1 - easeOut(seg(t, 18.85, 19.0))), t, { lift: 10 * easeOut(seg(t, 18.85, 19.0)) });
+      return bulgSt('obs', 0, t, { lift: 10 * (1 - easeInOut(seg(t, 19.0, CONT_T))) });
+    };
+    const kneelO = (tt) => withProp(kneelAt(xo + 20, { lean: 1.0, head: 0.55 + 0.04 * Math.sin(tt * 5), dy: 1.5 * Math.sin(tt * 9), hands: [[xo + 118, FLOOR - 13], [xo + 102, FLOOR - 13]] }), floorDB('obs', tt));
+    const stateOf = {
+      motiv: quit('motiv', 6.2), ego: quit('ego', SIT_EGO),
+      disc: (t) => seqSt([[0, cyc('disc')], [RUN.disc.end, (tt) => withProp(standP(HX.disc + 10), floorDB('disc', tt)), 0.5], [RUN.disc.end + 0.55, (tt) => withProp(hipsP(HX.disc + 10), floorDB('disc', tt)), 0.35]], t),
+      obs: (t) => seqSt([
+        [0, cyc('obs')],
+        [FALL_T, () => kneelO(FALL_T), 0.3, easeIn],
+        [FALL_HIT, kneelO, 0.1],
+        [14.85, (tt) => withProp(standP(xo + 10, { head: -0.1, lean: 0.3, hands: [[xo + 50, FLOOR - 40], [xo + 32, FLOOR - 36]] }), floorDB('obs', tt)), 0.35],
+        [15.15, (tt) => bulgSt('obs', 0, tt), 0.25],
+        [REGRAB_T, (tt) => bulgSt('obs', bD(phOf(tt, REGRAB_T, PER2)), tt), 0.06],
+        [CLIMB_T, fin, 0.08],
+        [CONT_T, (tt) => bulgSt('obs', bD(phOf(tt, CONT0, PER2)), tt), 0.05],
+      ], t),
+    };
+    function db(c, x, y, r, lit) { c.fillStyle = plateC(lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = metalC(lit); c.beginPath(); c.arc(x, y, 5, 0, TAU); c.fill(); }
+    function bench(c, x, lit) { c.fillStyle = rgb([92, 92, 98], lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.roundRect(x - 122, FLOOR - 62, 84, 16, 6); c.fill(); c.stroke(); c.fillStyle = plateC(lit); c.beginPath(); c.roundRect(x - 88, FLOOR - 46, 14, 46, 3); c.fill(); c.stroke(); }
+    return {
+      view: 'side', part: 'legs', HX, CX: (k) => HX[k] - 20, P, PER2, repPh: [0.62], payRep: 18.95, contT: CONT_T, cont0: CONT0, stateOf,
+      cam: { wide: { cx: 605, cy: 960, s: 0.9, sy: 950 }, single: { cy: FLOOR - 190, s: 1.6, sy: 848 }, duel: { cy: FLOOR - 200, s: 1.42, sy: 835, bias: 30 } },
+      crowdX: [585, 625], crowdSc: 0.85, metaY: FLOOR - 430,
+      drawBack(c, k, t, lv, st) { const lit = litOf(lv); bench(c, HX[k], lit); db(c, st.prop[2], st.prop[3], st.prop[4], lit * 0.8); },
+      drawFront(c, k, t, lv, st) { db(c, st.prop[0], st.prop[1], st.prop[4], litOf(lv)); },
+      painSpots: kneePain,
+      burst(c, t) { sparks(c, [xo + 60, FLOOR - 40], t - BREAK_T, null, 12); },
+      thuds: [[FALL_HIT, 1.0, 'obs']],
+      clanks: [[FALL_T + 0.3, 0.8], [RUN.motiv.end + 0.4, 0.5], [RUN.ego.end + 0.4, 0.5], [RUN.disc.end + 0.6, 0.3], [18.32, 0.4]],
+    };
+  }
+
+  // ---------- ELEVAÇÃO DE QUADRIL (hip thrust; de lado, costas no banco, barra no quadril; dói nas pernas) ----------
+  function HIPTHRUST() {
+    const HX = { motiv: 170, disc: 460, ego: 750, obs: 1040 }, P = { motiv: 0.55, disc: 1.0, ego: 0.8, obs: 0.85 }, N2 = 7, PER2 = 3.1 / N2;
+    const RAD = (k, t) => (k === 'obs' ? lerp(38, 52, easeOut(seg(t, 18.3, 18.5))) : 38);
+    function htSt(k, u, t, o = {}) {
+      const x0 = HX[k], hip = [lerp(x0 + 30, x0 + 40, u), lerp(FLOOR - 42, FLOOR - 112, u) + (o.tr || 0) + (o.dy || 0)], sh = [x0 - 52, FLOOR - 90];
+      const lean = Math.atan2(sh[0] - hip[0], -(sh[1] - hip[1])), r = RAD(k, t), bar = [hip[0] + 6, hip[1] - 20 - 0.2 * (r - 38)];
+      return { x: hip[0], hipY: hip[1], lean, head: o.head ?? 0.55, legs: legsTo(hip, [x0 + 112, FLOOR - 16], [x0 + 102, FLOOR - 15]), hands: [[bar[0] - 4, bar[1]], [bar[0] - 10, bar[1] + 2]], prefF: 'up', prefB: 'up', prop: [bar[0], bar[1], r] };
+    }
+    PREF.up = (c) => -c[1] + 0.25 * c[0];
+    const hU = (ph) => (ph < 0.35 ? easeInOut(ph / 0.35) : ph < 0.45 ? 1 : ph < 0.85 ? 1 - easeInOut((ph - 0.45) / 0.4) : 0);
+    const hookU = (t) => (t < 0.85 ? 0 : t < 1.5 ? easeInOut(seg(t, 0.85, 1.5)) : t < 1.7 ? 1 : 1 - easeInOut(seg(t, 1.7, 2.5)));
+    const cyc = (k) => (t) => htSt(k, t < T0 ? hookU(t) : hU(phOf(t, T0, P[k])), t);
+    const floorBar = (k, t) => [HX[k] + 150, FLOOR - RAD(k, t), RAD(k, t)];
+    const flop = (k, extra) => (t) => withProp(Object.assign(htSt(k, 0, t, { head: 0.9 }), { hands: [[HX[k] + 10, FLOOR - 14], [HX[k] - 4, FLOOR - 12]], prefF: 'down', prefB: 'down' }, extra || {}), floorBar(k, t));
+    const quit = (k, sitAt) => { const e = RUN[k].end; return (t) => seqSt([[0, cyc(k)], [e, flop(k), 0.4, easeIn], [sitAt, (tt) => withProp(sitP(HX[k] + 60), floorBar(k, tt)), 0.8]], t); };
+    const xd = HX.disc, xo = HX.obs, CONT_T = 19.35, CONT0 = CONT_T;
+    const fin = (t) => { const u = t < 18.95 ? easeInOut(seg(t, CLIMB_T, 18.95)) : t < 19.1 ? 1 : 1 - easeInOut(seg(t, 19.1, CONT_T)); return htSt('obs', u, t, { tr: t < 18.95 ? 2.5 * Math.sin(t * 70) : 0, head: t > 18.9 && t < 19.15 ? 0.3 : 0.55 }); };
+    const crushed = (tt) => htSt('obs', 0, tt, { dy: 16 + 1.5 * Math.sin(tt * 9), head: 0.8 });
+    const stateOf = {
+      motiv: quit('motiv', 6.2), ego: quit('ego', SIT_EGO),
+      disc: (t) => seqSt([[0, cyc('disc')], [RUN.disc.end, (tt) => htSt('disc', 0, tt), 0.3], [RUN.disc.end + 0.4, (tt) => withProp(sitP(xd + 60), floorBar('disc', tt)), 0.6], [RUN.disc.end + 1.0, (tt) => withProp(Object.assign(sitP(xd + 60), { lean: 0.15, head: -0.05, hands: [[xd + 52, FLOOR - 70], [xd + 44, FLOOR - 66]] }), floorBar('disc', tt)), 0.4]], t),
+      obs: (t) => seqSt([
+        [0, cyc('obs')],
+        [FALL_T, crushed, 0.25, easeIn],
+        [FALL_HIT, crushed, 0.1],
+        [14.85, (tt) => htSt('obs', 0, tt), 0.35],
+        [REGRAB_T, (tt) => htSt('obs', hU(phOf(tt, REGRAB_T, PER2)), tt), 0.06],
+        [CLIMB_T, fin, 0.08],
+        [CONT_T, (tt) => htSt('obs', hU(phOf(tt, CONT0, PER2)), tt), 0.05],
+      ], t),
+    };
+    function bench(c, x, lit) { c.fillStyle = rgb([92, 92, 98], lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.roundRect(x - 132, FLOOR - 82, 104, 18, 6); c.fill(); c.stroke(); c.fillStyle = plateC(lit); for (const px of [x - 120, x - 50]) { c.beginPath(); c.roundRect(px, FLOOR - 64, 12, 64, 3); c.fill(); c.stroke(); } }
+    return {
+      view: 'side', part: 'legs', HX, CX: (k) => HX[k] + 5, P, PER2, repPh: [0.3], payRep: 18.95, contT: CONT_T, cont0: CONT0, stateOf,
+      cam: sideCam(610, 0.9, FLOOR - 135, 1.75, FLOOR - 145, 1.45),
+      crowdX: [590, 630], crowdSc: 0.85, metaY: FLOOR - 330,
+      drawBack(c, k, t, lv) { bench(c, HX[k], litOf(lv)); },
+      drawFront(c, k, t, lv, st) {
+        const lit = litOf(lv), [x, y, r] = st.prop;
+        c.fillStyle = plateC(lit); c.strokeStyle = OUT; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke();
+        c.strokeStyle = rgb([84, 84, 90], lit); c.lineWidth = 3; c.beginPath(); c.arc(x, y, r * 0.68, 0, TAU); c.stroke();
+        c.fillStyle = metalC(lit); c.strokeStyle = OUT; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fill(); c.stroke();
+      },
+      painSpots: kneePain,
+      burst(c, t, so) { const p = so.obs(BREAK_T).prop; sparks(c, [p[0], p[1]], t - BREAK_T, null, 10); },
+      thuds: [[FALL_T + 0.25, 0.8, 'obs']],
+      clanks: [[FALL_T + 0.25, 1.0], [RUN.motiv.end + 0.4, 0.6], [RUN.ego.end + 0.4, 0.6], [RUN.disc.end + 0.45, 0.3], [18.32, 0.5]],
+    };
+  }
+
+  // ---------- CORDA INFINITA (de frente; mão sobre mão numa corda que não acaba; dói nos braços) ----------
+  function CORDAINF() {
+    const HX = FRONT_HX, P = { motiv: 0.5, disc: 0.9, ego: 0.7, obs: 0.72 }, N2 = 8, PER2 = 3.1 / N2;
+    const SHY = STAND_HY - (D.torso - 10), TOPY = SHY - 100, BOT = STAND_HY - 6;
+    function handAt(x, f, s) {   // f: fase da mão (0..0.6 puxa, 0.6..1 volta pelo lado)
+      if (f < 0.6) return [x + s * 7, lerp(TOPY, BOT, easeInOut(f / 0.6))];
+      const u = (f - 0.6) / 0.4; return [x + s * (7 + 34 * Math.sin(Math.PI * u)), lerp(BOT, TOPY, easeInOut(u))];
+    }
+    function ropeF(x, ph, o = {}) {
+      const dip = o.dip || 0, hy = STAND_HY + 30 * dip, h = o.hands || [handAt(x, ph % 1, -1), handAt(x, (ph + 0.5) % 1, 1)];
+      return { front: true, x, hipY: hy, nod: (o.nod || 0) - 5, torsoK: lerp(1, 0.94, dip), hands: h, ankles: [[x - 26, FLOOR - 17], [x + 26, FLOOR - 17]], prop: [o.speed ?? 1] };
+    }
+    const cyc = (k) => (t) => ropeF(HX[k], phOf(t < 0.6 ? 0.6 : t, T0, P[k]));
+    const quit = (k, sitAt) => { const x = HX[k], e = RUN[k].end; return (t) => seqSt([[0, cyc(k)], [e, () => withProp(slumpF(x), [0]), 0.4, easeIn], [sitAt, () => withProp(sitF(x), [0]), 0.8]], t); };
+    const xd = HX.disc, xo = HX.obs, CONT_T = 19.3, CONT0 = CONT_T;
+    const fin = (t) => {
+      if (t < 18.8) { const u = easeInOut(seg(t, CLIMB_T, 18.8)), h0 = ropeF(xo, phOf(CLIMB_T, REGRAB_T, PER2)).hands; return ropeF(xo, 0, { hands: [P2(h0[0], [xo - 7, TOPY - 6], u), P2(h0[1], [xo + 7, TOPY - 24], u)], speed: 1 - u }); }
+      const u = easeIn(seg(t, 18.8, 19.0)), back = easeInOut(seg(t, 19.05, CONT_T));
+      const top = [[xo - 7, TOPY - 6], [xo + 7, TOPY - 24]], low = [[xo - 7, BOT + 10], [xo + 7, BOT - 8]];
+      const tgt = [handAt(xo, 0, -1), handAt(xo, 0.5, 1)];
+      return ropeF(xo, 0, { hands: [P2(P2(top[0], low[0], u), tgt[0], back), P2(P2(top[1], low[1], u), tgt[1], back)], dip: u * (1 - back), speed: t < 19.0 ? 3 : 1 });
+    };
+    const stateOf = {
+      motiv: quit('motiv', 6.2), ego: quit('ego', SIT_EGO),
+      disc: (t) => seqSt([[0, cyc('disc')], [RUN.disc.end, () => withProp(standF(xd), [0]), 0.35], [RUN.disc.end + 0.4, () => withProp(hipsF(xd), [0]), 0.35]], t),
+      obs: (t) => seqSt([
+        [0, cyc('obs')],
+        [FALL_T, () => withProp(kneelF(xo, { nod: 10 }), [0]), 0.3, easeIn],
+        [FALL_HIT, (tt) => withProp(kneelBreath(xo)(tt), [0]), 0.1],
+        [14.85, () => withProp(standF(xo, { nod: -6 }), [0]), 0.35],
+        [REGRAB_T, (tt) => ropeF(xo, phOf(tt, REGRAB_T, PER2)), 0.15],
+        [CLIMB_T, fin, 0.08],
+        [CONT_T, (tt) => ropeF(xo, phOf(tt, CONT0, PER2)), 0.05],
+      ], t),
+    };
+    const ropeOff = { motiv: 0, disc: 0, ego: 0, obs: 0 };
+    function rope(c, k, t, lv, st) {
+      const lit = litOf(lv), x = HX[k], top = TOPY - 260, spd = (k === 'obs' && t > REGRAB_T ? 520 : 300) * (st.prop ? st.prop[0] : 0);
+      const g = c.createLinearGradient(0, top, 0, TOPY); g.addColorStop(0, rgb([214, 210, 200], lit, 0)); g.addColorStop(1, rgb([214, 210, 200], lit));
+      strokePts(c, [[x, top], [x, FLOOR - 40]], 9, g);
+      const off = (t * spd) % 26; c.fillStyle = rgb([120, 118, 112], lit);
+      for (let y = TOPY - 40 + off; y < FLOOR - 48; y += 26) c.fillRect(x - 4, y, 8, 3);
+    }
+    function machine(c, x, lit) { c.fillStyle = plateC(lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.roundRect(x - 36, FLOOR - 50, 72, 50, 8); c.fill(); c.stroke(); c.fillStyle = metalC(lit); c.beginPath(); c.arc(x, FLOOR - 34, 9, 0, TAU); c.fill(); c.stroke(); }
+    return {
+      view: 'front', part: 'arms', HX, CX: (k) => HX[k], P, PER2, repPh: [0.05, 0.55], payRep: 18.98, contT: CONT_T, cont0: CONT0, stateOf, cam: FRONT_CAM,
+      crowdX: [632, 690, 748], crowdSc: 0.85, metaY: FLOOR - 470,
+      drawBack() {},
+      drawFront(c, k, t, lv, st) { rope(c, k, t, lv, st); machine(c, HX[k], litOf(lv)); },
+      painSpots: (R) => [[R.sh[0], -2.45], [R.sh[1], -0.69]],
+      burst(c, t) { sparks(c, [xo, FLOOR - 56], t - BREAK_T, null, 12); },
+      thuds: [[FALL_HIT, 1.0, 'obs'], [6.9, 0.3, 'motiv']],
+      clanks: [],
+    };
+  }
+
+  // ---------- CADEIRA EXTENSORA (de lado, sentada; dói nas pernas; no fim mais peso na alavanca) ----------
+  function EXTENSORA() {
+    const HX = { motiv: 160, disc: 450, ego: 740, obs: 1030 }, P = { motiv: 0.5, disc: 0.95, ego: 0.75, obs: 0.8 }, N2 = 7, PER2 = 3.1 / N2, HY = FLOOR - 132;
+    const RAD = (k, t) => (k === 'obs' ? lerp(30, 44, easeOut(seg(t, 18.3, 18.5))) : 30);
+    function extSt(k, u, t, o = {}) {
+      const x0 = HX[k], th = lerp(0.12, Math.PI / 2 - 0.06, u) + (o.tr || 0), lean = o.lean ?? -0.12;
+      return { x: x0, hipY: HY, lean, head: o.head ?? 0.05, legs: { fT: Math.PI / 2, fS: th, bT: Math.PI / 2 - 0.04, bS: th - 0.05 }, hands: o.hands || [[x0 + 14, HY + 10], [x0 + 4, HY + 12]], prefF: 'down', prefB: 'down', prop: [th, RAD(k, t)] };
+    }
+    const eU = (ph) => (ph < 0.35 ? easeInOut(ph / 0.35) : ph < 0.45 ? 1 : ph < 0.85 ? 1 - easeInOut((ph - 0.45) / 0.4) : 0);
+    const hookU = (t) => (t < 0.85 ? 0 : t < 1.5 ? easeInOut(seg(t, 0.85, 1.5)) : t < 1.7 ? 1 : 1 - easeInOut(seg(t, 1.7, 2.5)));
+    const cyc = (k) => (t) => extSt(k, t < T0 ? hookU(t) : eU(phOf(t, T0, P[k])), t);
+    const knees = (x0) => [[x0 + 92, HY + 6], [x0 + 84, HY + 8]];
+    const slump = (k, dn = 0) => (t) => extSt(k, 0, t, { lean: 0.35 + dn, head: 0.55, hands: knees(HX[k]) });
+    const quit = (k, sitAt) => { const e = RUN[k].end; return (t) => seqSt([[0, cyc(k)], [e, slump(k), 0.4, easeIn], [sitAt, slump(k, 0.1), 0.8]], t); };
+    const xd = HX.disc, xo = HX.obs, CONT_T = 19.35, CONT0 = CONT_T;
+    const fin = (t) => { const u = t < 18.95 ? easeInOut(seg(t, CLIMB_T, 18.95)) : t < 19.1 ? 1 : 1 - easeInOut(seg(t, 19.1, CONT_T)); return extSt('obs', u, t, { tr: t < 18.95 ? 0.03 * Math.sin(t * 70) : 0, lean: t > 18.85 && t < 19.15 ? -0.22 : -0.12, head: t > 18.85 && t < 19.15 ? -0.15 : 0.05 }); };
+    const stateOf = {
+      motiv: quit('motiv', 6.2), ego: quit('ego', SIT_EGO),
+      disc: (t) => seqSt([[0, cyc('disc')], [RUN.disc.end, (tt) => extSt('disc', 0, tt), 0.3], [RUN.disc.end + 0.35, (tt) => extSt('disc', 0, tt, { lean: -0.05, head: -0.05, hands: knees(xd) }), 0.4]], t),
+      obs: (t) => seqSt([
+        [0, cyc('obs')],
+        [FALL_T, (tt) => extSt('obs', 0, tt, { lean: 0.55, head: 0.6, hands: knees(xo) }), 0.25, easeIn],
+        [FALL_HIT, (tt) => extSt('obs', 0, tt, { lean: 0.55 + 0.03 * Math.sin(tt * 5), head: 0.6, hands: knees(xo) }), 0.1],
+        [14.85, (tt) => extSt('obs', 0, tt), 0.35],
+        [REGRAB_T, (tt) => extSt('obs', eU(phOf(tt, REGRAB_T, PER2)), tt), 0.06],
+        [CLIMB_T, fin, 0.08],
+        [CONT_T, (tt) => extSt('obs', eU(phOf(tt, CONT0, PER2)), tt), 0.05],
+      ], t),
+    };
+    function machine(c, k, t, lv, st) {
+      const lit = litOf(lv), x0 = HX[k];
+      c.fillStyle = rgb([70, 70, 76], lit); c.strokeStyle = OUT; c.lineWidth = 4;
+      c.beginPath(); c.roundRect(x0 - 46, HY - 150, 18, 150, 6); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(x0 - 40, HY + 10, 120, 16, 6); c.fill(); c.stroke();
+      c.fillStyle = plateC(lit); c.beginPath(); c.roundRect(x0 + 2, HY + 26, 16, FLOOR - HY - 30, 4); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(x0 - 40, FLOOR - 11, 120, 11, 4); c.fill(); c.stroke();
+    }
+    function lever(c, k, t, lv, st) {
+      const lit = litOf(lv), x0 = HX[k], th = st.prop ? st.prop[0] : 0.12, r = st.prop ? st.prop[1] : 30, kn = [x0 + 82, HY], pad = [kn[0] + Math.sin(th) * 88, kn[1] + Math.cos(th) * 88];
+      const back = [kn[0] - Math.sin(th) * 40, kn[1] - Math.cos(th) * 40];
+      strokePts(c, [back, pad], 9 + 8, OUT); strokePts(c, [back, pad], 9, metalC(lit));
+      c.fillStyle = plateC(lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.arc(back[0], back[1], r * 0.6, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = metalC(lit); c.beginPath(); c.arc(kn[0], kn[1], 7, 0, TAU); c.fill(); c.stroke();
+    }
+    function pad(c, k, t, lv, st) { const lit = litOf(lv), th = st.prop ? st.prop[0] : 0.12, p = [HX[k] + 82 + Math.sin(th) * 88, HY + Math.cos(th) * 88]; c.fillStyle = rgb([70, 70, 76], lit); c.strokeStyle = OUT; c.lineWidth = 4; c.beginPath(); c.arc(p[0], p[1], 15, 0, TAU); c.fill(); c.stroke(); }
+    return {
+      view: 'side', part: 'legs', HX, CX: (k) => HX[k] + 60, P, PER2, repPh: [0.3], payRep: 18.95, contT: CONT_T, cont0: CONT0, stateOf,
+      cam: { wide: { cx: 655, cy: 960, s: 0.88, sy: 950 }, single: { cy: FLOOR - 180, s: 1.6, sy: 848 }, duel: { cy: FLOOR - 190, s: 1.42, sy: 835, bias: 30 } },
+      crowdX: [645, 680], crowdSc: 0.85, metaY: FLOOR - 430,
+      drawBack(c, k, t, lv, st) { machine(c, k, t, lv, st); lever(c, k, t, lv, st); },
+      drawFront(c, k, t, lv, st) { pad(c, k, t, lv, st); },
+      painSpots: kneePain,
+      burst(c, t, so) { const th = so.obs(BREAK_T).prop[0]; sparks(c, [HX.obs + 82 + Math.sin(th) * 88, HY + Math.cos(th) * 88], t - BREAK_T, null, 10); },
+      thuds: [],
+      clanks: [[FALL_T + 0.2, 0.8], [RUN.motiv.end + 0.3, 0.5], [RUN.ego.end + 0.3, 0.5], [RUN.disc.end + 0.3, 0.3], [18.32, 0.5]],
+    };
+  }
+
+  const TH = { agach: AGACH, corda: CORDA, halter: HALTER, saco: SACO, remo: REMO, bike: BIKE, kb: KB, naval: NAVAL, run: RUNT, box: BOX, terra: TERRA, supino: SUPINO, poli: POLI, dips: DIPS, wall: WALL, rosca: ROSCA, lateral: LATERAL, salto: SALTO, abdo: ABDO, afundo: AFUNDO, remada: REMADA, marreta: MARRETA, burpee: BURPEE, desenv: DESENV, puxada: PUXADA, escalador: ESCAL, sprint: SPRINT, step: STEPUP, bulgaro: BULGARO, hipthrust: HIPTHRUST, cordainf: CORDAINF, extensora: EXTENSORA }[THEME]();
   const PART = TH.part, HX = TH.HX, CX = TH.CX, PER2 = TH.PER2, stateOf = TH.stateOf;
   for (const k of KS) RUN[k].P = TH.P[k];
 

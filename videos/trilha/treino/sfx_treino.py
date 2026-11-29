@@ -138,6 +138,10 @@ def rep_snd():
         return mx(0.7 * thump(85, 45, 0.12, 30), 0.2 * lowpass(rng.standard_normal(int(SR * 0.04)), 2500))
     if THEME == 'step':    # pé no banco + expiração
         return mx(0.55 * thump(110, 55, 0.18, 20), 0.5 * exhale(0.2, 2400, 13))
+    if THEME in ('bulgaro', 'hipthrust', 'extensora'):   # expiração forte + anilhas/máquina
+        return mx(0.7 * exhale(0.24, 2200, 11), 0.07 * metal(rng.uniform(650, 850), 0.3))
+    if THEME == 'cordainf':   # corda correndo na mão
+        t = tt(0.1); return mx(0.5 * lowpass(rng.standard_normal(len(t)), 2600) * np.sin(np.pi * t / 0.1), 0.25 * thump(110, 60, 0.06, 40))
     if THEME in ('terra', 'supino'):   # expiração + anilhas
         return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro
