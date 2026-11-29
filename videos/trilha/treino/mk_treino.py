@@ -43,6 +43,10 @@ CFG = {
     'hipthrust': dict(head='MESMA BARRA', hook1='QUATRO ELEVAÇÕES.', hook2=' SOBE O QUADRIL.', part='AS PERNAS DELA', quit='O EGO DEITA.', final='PESOU? SOBE.'),
     'cordainf': dict(head='MESMA CORDA', hook1='QUATRO CORDAS SEM FIM.', hook2=' NÃO SOLTA.', part='OS BRAÇOS DELA', quit='O EGO SOLTA.', final='ARDEU? PUXA MAIS.'),
     'extensora': dict(head='MESMA CADEIRA', hook1='QUATRO EXTENSORAS.', hook2=' ESTICA ATÉ O FIM.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='QUEIMOU? ESTICA.'),
+    'flexora': dict(head='MESMA MESA', hook1='QUATRO FLEXORAS.', hook2=' DOBRA ATÉ O FIM.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='QUEIMOU? DOBRA MAIS.'),
+    'trx': dict(head='MESMA FITA', hook1='QUATRO REMADAS NO TRX.', hook2=' NÃO SOLTA A FITA.', part='OS BRAÇOS DELA', quit='O EGO SOLTA.', final='TREMEU? PUXA MAIS.'),
+    'sumo': dict(head='MESMO KETTLEBELL', hook1='QUATRO SUMÔS.', hook2=' DESCE MAIS FUNDO.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='DOEU? DESCE MAIS.'),
+    'pendurada': dict(head='MESMA BARRA', hook1='QUATRO PENDURADOS.', hook2=' LEVA O PÉ NA BARRA.', part='O ABDÔMEN DELA', doem='QUEIMA.', quit='O EGO SOLTA.', final='QUEIMA? SEGURA.'),
     'supino': dict(head='MESMO BANCO', hook1='QUATRO SUPINOS.', hook2=' EMPURRA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TRAVOU? EMPURRA.'),
 }[TH]
 CAPS = f"""
@@ -100,6 +104,9 @@ LAB = {   # (centro da câmera aberta, escala, posição x de cada personagem no
     'bulgaro': (605, 0.9, {'motiv': 170, 'disc': 460, 'ego': 750, 'obs': 1040}),
     'hipthrust': (610, 0.9, {'motiv': 175, 'disc': 465, 'ego': 755, 'obs': 1045}),
     'extensora': (655, 0.88, {'motiv': 220, 'disc': 510, 'ego': 800, 'obs': 1090}),
+    'flexora': (635, 0.82, {'motiv': 150, 'disc': 470, 'ego': 790, 'obs': 1110}),
+    'trx': (610, 0.9, {'motiv': 175, 'disc': 465, 'ego': 755, 'obs': 1045}),
+    'pendurada': (650, 0.9, {'motiv': 210, 'disc': 505, 'ego': 800, 'obs': 1095}),
     'abdo': (625, 0.9, {'motiv': 175, 'disc': 475, 'ego': 775, 'obs': 1075}),
     'afundo': (645, 0.9, {'motiv': 195, 'disc': 495, 'ego': 795, 'obs': 1095}),
 }
