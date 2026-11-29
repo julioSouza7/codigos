@@ -123,10 +123,10 @@
 ## FORMATO CURTO (29/11) — o estilo atual
 - **Este é o estilo dos vídeos daqui para a frente** (o usuário pediu "quero que os vídeos sejam nesse estilo"). O kit está em `trilha/curto/` e o README explica como criar um episódio.
 - 25 s em **loop**: o último quadro é igual ao primeiro, num momento de suspense da obsessão. O fim chega lá com uma aproximação lenta.
-- **Transições suaves e trocas de ângulo**: a câmera desliza entre planos e gira para o outro lado com um borrão leve. Nada de cortes secos.
-- **Sem "QUAL DELES É VOCÊ?"**, **sem "RODADA x · EXERCÍCIO" em cima**, sem números e sem textos de meta.
+- **Transições suaves e trocas de ângulo**: a câmera desliza entre planos. **Não gira para o outro lado** (o usuário não gostou). A variação de ângulo vem de inclinação, câmera baixa perto do chão, aproximação e afastamento, com um borrão leve só nos movimentos rápidos. Nada de cortes secos.
+- **Sem frases na tela** (nem gancho, nem "SÓ SOBROU...", nem "QUAL DELES É VOCÊ?", nem "RODADA x"). Só os nomes em cima de cada um e a marca d'água. Sem números.
 - Cada episódio tem **outro exercício e outro lugar**.
-- Os 4 fazem o exercício e cada um falha visivelmente. A obsessão desaba, volta e não para até o último quadro.
+- Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte é o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.
 
 ## Formato e som
 - 9:16 (1080×1920), 30 fps, **25 s** (até ~40 s se a história tiver mais ações), sem narração, texto entre y=168 e y=1330 e **fora da coluna de botões** (x>950).

@@ -1,5 +1,5 @@
 """Som do curto 'flexões no telhado' (sem música): chuva em loop, vento nas transições de câmera, corpo batendo no chão molhado,
-esforço em cada flexão, gemidos pequenos só dela, silêncio antes da volta e trovão quando ela levanta.
+esforço em cada flexão, gemidos pequenos só do ego (o mais forte), silêncio antes da volta e trovão quando ele levanta.
 Uso: python3 sfx_flexao.py schedule.json saida.wav"""
 import json, sys, wave, os
 import numpy as np
@@ -55,7 +55,7 @@ for t0, d in S['trans']:   # vento a cada movimento de câmera (mais forte quand
     flip = any(abs(t0 - f) < 1e-3 for f in S['flips'])
     add(whoosh(max(0.25, d * 0.9), True), t0, 0.3 if flip else 0.16, rng.uniform(-0.3, 0.3))
 for k, t0 in S['fails'].items():   # esforço de quem falha (um de cada vez)
-    add(wclip({'motiv': 'voz_pensa/dor_15', 'ego': 'voz_pensa/dor_02', 'disc': 'voz_pensa/dor_14'}[k]), t0 + 0.4, 0.2)
+    add(wclip({'motiv': 'voz_pensa/dor_15', 'disc': 'voz_pensa/dor_02', 'obs': 'voz_pensa/dor_14'}[k]), t0 + 0.4, 0.2)
 for k, t0 in S['lands'].items(): add(splash(), t0, 0.7 if k != 'disc' else 0.5)
 add(splash(), COLL, 0.85)
 for k, evs in S['reps'].items():
@@ -68,7 +68,6 @@ def tick(hi=True):
     t = tt(0.05); return band(rng.standard_normal(len(t)), 2500 if hi else 1500, 12000) * np.exp(-t * 150) + 0.5 * np.sin(2 * np.pi * (3200 if hi else 2400) * t) * np.exp(-t * 110)
 for i in range(int(round(DUR / 0.5))): add(tick(i % 2 == 0), i * 0.5, 0.22)
 add(thunder(), REG - 0.02, 0.9)
-for t0 in (S['hookPop'], S['c0'], S['c1'], S['c2']): add(thump(160, 90, 0.12, 30), t0, 0.22)
 t = np.arange(N) / SR   # grave de tensão (não é música)
 lvl = np.where(t < S['tease'], 1.0, np.where(t < S['pain0'], 0.6, np.where(t < SIL0, 0.6 + 0.4 * (t - S['pain0']) / (SIL0 - S['pain0']), 1.0)))
 drone = lowpass(rng.standard_normal(N), 80) * 4.0 * lvl; L += drone * 0.2; R += drone * 0.2

@@ -4,17 +4,16 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
 
 ## Regras do formato
 - **25 s, 1080x1920, em loop**: o fim é uma aproximação lenta que termina **exatamente no 1º quadro**. O 1º quadro é a obsessão num momento de suspense (tremendo, com dor, prestes a falhar), com o gancho grande em cima. Quem chega ao fim cai de novo no começo sem perceber o corte.
-- **Gancho no 1º segundo**: pergunta grande e curta (ex.: "QUEM **PARA** POR ÚLTIMO?") com a pílula "COMENTA ANTES DO FIM ↓".
-- **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). Também **troca de ângulo**: gira para o outro lado (espelha) em movimentos rápidos, de 0,45 s, com um borrão leve. São no máximo uns 6 giros por vídeo e nenhum giro lento.
-- **Sem textos de meta, sem números, sem "QUAL DELES É VOCÊ?", sem "RODADA x · EXERCÍCIO" em cima.**
+- **Sem frases na tela** (pedido do usuário em 29/11): sem gancho escrito e sem textos no meio. Só os nomes em cima de cada um. O gancho é visual: o 1º quadro já é o mais forte em suspense, tremendo e vermelho de dor. A pergunta vai só na legenda do post.
+- **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). **Não gira para o outro lado** (`fx` sempre 1; o usuário não gostou). Os ângulos variam com inclinação (`r`), câmera baixa perto do chão, close, plano aberto e lateral. O borrão é leve e só aparece nos movimentos rápidos.
+- **Sem números, sem textos de meta, sem "QUAL DELES É VOCÊ?", sem "RODADA x · EXERCÍCIO" em cima.**
 - Os 4 (MOTIVAÇÃO, EGO, DISCIPLINA, OBSESSÃO) **fazem o exercício** e cada um **falha visivelmente** (tenta, treme e desaba) antes de parar. Os nomes ficam em cima de cada um.
-- A obsessão é a melhor:
-  - os braços/pernas dela ficam vermelhos de dor;
-  - ela luta, desaba (silêncio) e **volta** (flash e impacto: "ELA LEVANTA." / "ELA NÃO SOLTA.");
+- **O mais forte é o EGO** (pedido do usuário em 29/11; no código, `HERO = 'ego'`). Os outros falham nesta ordem: Motivação, Disciplina e Obsessão. O Ego:
+  - fica com os braços/pernas vermelhos de dor;
+  - luta, desaba (silêncio) e **volta** (flash e impacto);
   - acelera e **não para até o último quadro**.
-- Textos do meio (curtos): "SÓ SOBROU **ELA**.", a volta dela e "ELA **NÃO** PARA.".
-- **Paleta minimalista**: branco/cinza, vermelho só na obsessão. **Cada episódio é num lugar diferente** (academia, telhado na chuva, rua, praia à noite...).
-- Som sem música: ambiente do lugar em loop, vento nos movimentos de câmera, esforço a cada repetição, batimento e relógio de tensão, quase silêncio antes da volta e um impacto/trovão quando ela volta. Gemidos pequenos só dela e nunca dois sons de voz juntos.
+- **Paleta minimalista**: branco/cinza, vermelho só no Ego. **Cada episódio é num lugar diferente** (academia, telhado na chuva, rua, praia à noite...).
+- Som sem música: ambiente do lugar em loop, vento nos movimentos de câmera, esforço a cada repetição, batimento e relógio de tensão, quase silêncio antes da volta e um impacto/trovão quando ele volta. Gemidos pequenos só do Ego e nunca dois sons de voz juntos.
 
 ## Como gerar
 ```bash
@@ -29,17 +28,16 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
    - as poses do exercício;
    - a linha do tempo (`CYC`: início, período, repetições até falhar, duração da falha, altura máxima da falha);
    - o cenário (`drawBG`/`drawRoof`);
-   - os planos `SH`. Cada plano é `[t, {cx, cy, s, r, fx}, duração da transição]`. Com `fx: -1` a câmera gira para o outro lado. O último plano é `[END0, F0, DUR - END0]`, igual ao primeiro.
-3. No `<ep>.html`, troque o gancho e os textos `c0`/`c1`/`c2`.
+   - os planos `SH`. Cada plano é `[t, {cx, cy, s, r, fx: 1}, duração da transição]`, sempre com `fx: 1`. O último plano é `[END0, F0, DUR - END0]`, igual ao primeiro.
+3. O `<ep>.html` fica sem frases (só a marca d'água).
 4. Confira:
    - o 1º e o último quadro iguais (0,0 s e 24,95 s);
-   - os textos sem cobrir os nomes;
    - cada um falhando antes de parar;
-   - ela se mexendo até o fim.
+   - o Ego se mexendo até o fim.
 
 ## Episódios feitos
 - `barra` — "QUEM SOLTA POR ÚLTIMO?" (academia escura; cortes secos, versão antiga) → `videos/curto-quem-solta`
-- `flexao` — "QUEM PARA POR ÚLTIMO?" (flexões num telhado à noite, na chuva; trovão quando ela levanta) → `videos/curto-quem-para`
+- `flexao` — flexões num telhado à noite, na chuva; o Ego é o mais forte e há um trovão quando ele levanta → `videos/curto-quem-para`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Prancha na praia à noite, com ondas ("QUEM CAI POR ÚLTIMO?").
