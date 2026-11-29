@@ -26,6 +26,7 @@ bash videos/trilha/treino/treino.sh <tema> 8301          # trilha + efeitos + re
 - Depois, copie para `videos/quatro-<slug>/` o `quatro-<slug>.mp4`, o `index.html` e o `assets/<tema>4.js`, e escreva o `LEGENDA.txt`.
 
 Funções prontas para temas de lado: `leg2`/`legsTo` (pernas por IK até um ponto: pedal, pé no apoio), `armRootP`, `sideCam(...)`, `kneePain`. Os modelos de lado são REMO, BIKE, KB e NAVAL.
+De frente, `elbDn: true` na pose deixa o cotovelo para baixo (rosca, segurar bola no peito); o modelo é ROSCA. POLI, DIPS e WALL são de frente sem objeto, com aparelho fixo e com bola voando até um alvo.
 
 ## Como criar um TEMA novo
 1. Em `treino_body.js`, crie `function NOVO() { ... return {...} }` seguindo os modelos `AGACH`, `CORDA`, `HALTER` (de frente) e `SACO` (de lado). Registre em `const TH = { ..., novo: NOVO }`.
@@ -61,10 +62,10 @@ Funções prontas para temas de lado: `leg2`/`legsTo` (pernas por IK até um pon
 - **No máximo 5 hashtags, nunca #fyp**. Base: `#obsessão #disciplina #treino #mentalidade #foco`.
 
 ## Temas já feitos (não repetir)
-barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`), remo (`quatro-remos`), bike (`quatro-bikes`), kb (`quatro-kettlebells`), naval (`quatro-cordas-navais`), run (`quatro-esteiras`), box (`quatro-caixas`), terra (`quatro-levantamentos`), supino (`quatro-supinos`). Machado e paredes: outros formatos.
+barra (`quatro-barras`, motor antigo `reps_*`), flexão (`quatro-flexoes`, `reps_*`), agach (`quatro-agachamentos`), corda (`quatro-cordas`), halter (`quatro-halteres`), saco (`quatro-sacos`), remo (`quatro-remos`), bike (`quatro-bikes`), kb (`quatro-kettlebells`), naval (`quatro-cordas-navais`), run (`quatro-esteiras`), box (`quatro-caixas`), terra (`quatro-levantamentos`), supino (`quatro-supinos`), poli (`quatro-polichinelos`), dips (`quatro-paralelas`), wall (`quatro-arremessos`), rosca (`quatro-roscas`). Machado e paredes: outros formatos.
 
 ## Ideias para os próximos (escolha 4 por rodada; temas da mesma rodada formam uma série)
-- **Remada curvada / pull-down**, **agachamento búlgaro**, **prancha** (o tempo conta), **polichinelo** (de frente), **corrida de rua com colete**, **luta de sombra**, **arremesso de medicine ball na parede**, **trenó (sled push)**, **pneu (tire flip)**, **escada de agilidade**, **barra paralela (dips)**, **subida na corda vertical**.
+- **Remada curvada / pull-down**, **agachamento búlgaro**, **prancha** (o tempo conta), **corrida de rua com colete**, **luta de sombra**, **trenó (sled push)**, **pneu (tire flip)**, **escada de agilidade**, **subida na corda vertical**, **elevação lateral**, **afundo com salto**, **marreta no pneu**.
 - **Escalada** (parede com agarras, de frente; dói nos braços, ela escorrega e volta; clímax: toca o topo e toca o sino).
 - **Abdominal** (de lado, barriga/tronco; clímax: senta-se e dá um soco no ar).
 - **Burpee** (de frente; clímax: salto altíssimo com palma em cima).

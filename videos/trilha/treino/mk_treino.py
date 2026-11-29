@@ -23,6 +23,10 @@ CFG = {
     'run': dict(head='MESMA ESTEIRA', hook1='QUATRO ESTEIRAS.', hook2=' CHEGA AO MÁXIMO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='CAIU? CORRE MAIS.'),
     'box': dict(head='MESMA CAIXA', hook1='QUATRO CAIXAS.', hook2=' SALTA MAIS ALTO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='ERROU? SALTA MAIS.'),
     'terra': dict(head='MESMA ANILHA', hook1='QUATRO LEVANTAMENTOS.', hook2=' TIRA MAIS DO CHÃO.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='PESOU? PUXA MAIS.'),
+    'poli': dict(head='MESMO RITMO', hook1='QUATRO POLICHINELOS.', hook2=' PULA ATÉ O FIM.', part='AS PERNAS DELA', quit='O EGO PARA.', final='CANSOU? PULA MAIS.'),
+    'dips': dict(head='MESMAS PARALELAS', hook1='QUATRO PARALELAS.', hook2=' NÃO DESCE.', part='OS BRAÇOS DELA', quit='O EGO DESCE.', final='TREMEU? EMPURRA.'),
+    'wall': dict(head='MESMO ALVO', hook1='QUATRO BOLAS.', hook2=' ACERTA O ALVO.', part='AS PERNAS DELA', quit='O EGO LARGA.', final='ERROU? ARREMESSA.'),
+    'rosca': dict(head='MESMA BARRA', hook1='QUATRO ROSCAS.', hook2=' SOBE MAIS PESO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='QUEIMOU? SOBE.'),
     'supino': dict(head='MESMO BANCO', hook1='QUATRO SUPINOS.', hook2=' EMPURRA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TRAVOU? EMPURRA.'),
 }[TH]
 CAPS = f"""

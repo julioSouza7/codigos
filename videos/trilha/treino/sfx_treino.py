@@ -108,6 +108,14 @@ def rep_snd():
         return mx(0.7 * thump(85, 45, 0.12, 30), 0.2 * lowpass(rng.standard_normal(int(SR * 0.04)), 2500))
     if THEME == 'box':     # aterrissagem na caixa
         return mx(thump(120, 60, 0.22, 16), 0.5 * gravel(0.08, 3000, 40))
+    if THEME == 'poli':    # palma em cima + pisada leve
+        return mx(0.75 * clap(), 0.4 * thump(110, 55, 0.12, 30))
+    if THEME == 'dips':    # expiração + rangido leve das paralelas
+        return mx(0.65 * exhale(0.22, 2400, 12), 0.06 * metal(rng.uniform(600, 800), 0.3))
+    if THEME == 'wall':    # bola batendo na parede
+        t = tt(0.07); return mx(thump(100, 48, 0.26, 14), 0.7 * lowpass(rng.standard_normal(len(t)), 1500) * np.exp(-t * 55))
+    if THEME == 'rosca':   # expiração + tilintar da barra
+        return mx(0.6 * exhale(0.2, 2600, 14), 0.07 * metal(rng.uniform(1500, 1800), 0.25))
     if THEME in ('terra', 'supino'):   # expiração + anilhas
         return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro
