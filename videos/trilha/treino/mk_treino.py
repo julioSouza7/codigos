@@ -31,6 +31,10 @@ CFG = {
     'salto': dict(head='MESMO CONE', hook1='QUATRO SALTOS.', hook2=' VOA MAIS ALTO.', part='AS PERNAS DELA', quit='O EGO PARA.', final='TROPEÇOU? PULA.'),
     'abdo': dict(head='MESMO CHÃO', hook1='QUATRO ABDOMINAIS.', hook2=' NÃO DEITA.', part='O ABDÔMEN DELA', doem='QUEIMA.', quit='O EGO DEITA.', final='QUEIMA? LEVANTA.'),
     'afundo': dict(head='MESMO PASSO', hook1='QUATRO AFUNDOS.', hook2=' NÃO AJOELHA.', part='AS PERNAS DELA', quit='O EGO PARA.', final='DOEU? MAIS UM PASSO.'),
+    'remada': dict(head='MESMA BARRA', hook1='QUATRO REMADAS.', hook2=' PUXA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='PESOU? PUXA.'),
+    'marreta': dict(head='MESMO PNEU', hook1='QUATRO MARRETAS.', hook2=' FAZ O PNEU PULAR.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TREMEU? BATE MAIS.'),
+    'burpee': dict(head='MESMO CHÃO', hook1='QUATRO BURPEES.', hook2=' SALTA ATÉ O FIM.', part='AS PERNAS DELA', quit='O EGO PARA.', final='CAIU? LEVANTA.'),
+    'desenv': dict(head='MESMA BARRA', hook1='QUATRO DESENVOLVIMENTOS.', hook2=' ERGUE MAIS PESO.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='PESOU? EMPURRA.'),
     'supino': dict(head='MESMO BANCO', hook1='QUATRO SUPINOS.', hook2=' EMPURRA ATÉ O FIM.', part='OS BRAÇOS DELA', quit='O EGO LARGA.', final='TRAVOU? EMPURRA.'),
 }[TH]
 CAPS = f"""
@@ -81,6 +85,7 @@ LAB = {   # (centro da câmera aberta, escala, posição x de cada personagem no
     'box': (645, 0.92, {'motiv': 210, 'disc': 500, 'ego': 790, 'obs': 1080}),
     'terra': (615, 0.95, {'motiv': 195, 'disc': 475, 'ego': 755, 'obs': 1035}),
     'supino': (620, 0.9, {'motiv': 170, 'disc': 470, 'ego': 770, 'obs': 1070}),
+    'remada': (635, 0.92, {'motiv': 200, 'disc': 490, 'ego': 780, 'obs': 1070}),
     'abdo': (625, 0.9, {'motiv': 175, 'disc': 475, 'ego': 775, 'obs': 1075}),
     'afundo': (645, 0.9, {'motiv': 195, 'disc': 495, 'ego': 795, 'obs': 1095}),
 }

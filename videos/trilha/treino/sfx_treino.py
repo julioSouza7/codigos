@@ -124,6 +124,12 @@ def rep_snd():
         return mx(0.75 * exhale(0.24, 2000, 11), 0.2 * thump(80, 45, 0.12, 28))
     if THEME == 'afundo':  # expiração + passada
         return mx(0.65 * exhale(0.22, 2200, 12), 0.35 * thump(95, 48, 0.16, 22))
+    if THEME == 'marreta': # marreta batendo na borracha do pneu
+        return mx(thump(75, 36, 0.4, 9), 0.5 * gravel(0.1, 1800, 30), 0.06 * metal(rng.uniform(500, 650), 0.3))
+    if THEME == 'burpee':  # palma no alto do salto
+        return mx(0.7 * clap(), 0.3 * exhale(0.18, 2400, 14))
+    if THEME in ('remada', 'desenv'):   # expiração + anilhas
+        return mx(0.7 * exhale(0.22, 2300, 12), 0.08 * metal(rng.uniform(800, 1000), 0.3))
     if THEME in ('terra', 'supino'):   # expiração + anilhas
         return mx(0.7 * exhale(0.24, 2200, 11), 0.08 * metal(rng.uniform(700, 900), 0.3))
     t = tt(0.06)            # saco: soco no couro
