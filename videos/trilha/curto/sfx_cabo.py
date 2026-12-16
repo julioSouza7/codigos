@@ -67,8 +67,8 @@ for t0 in list(np.arange(-0.4, S['tease'], 0.55)) + list(np.arange(S['pain0'] + 
     add(beat(), t0 % DUR, 0.45)
 # a volta: rajada de vento + impacto
 g = tt(1.8); gust = band(noise(1.8), 200, 5000) * np.minimum(1, g / 0.05) * np.exp(-g * 2.0); add(gust, REG - 0.03, 0.55, 0.0)
-add(thump(70, 32, 0.9, 4.5), REG, 1.0); add(band(noise(0.3), 1500, 8000) * np.exp(-tt(0.3) * 12), REG, 0.3)
-add(whoosh(0.35, True), S['titleOut'], 0.12); add(whoosh(0.3, True), S['cta'] - 0.08, 0.1); add(whoosh(0.4, True), S['titleIn'] - 0.05, 0.08)
+add(thump(70, 32, 0.9, 4.5), REG, 0.6); add(band(noise(0.3), 1500, 8000) * np.exp(-tt(0.3) * 12), REG, 0.3)
+import sfx_teclado; sfx_teclado.som(S, add, rng, SR)   # fim com teclado: subir, teclas, enviar, a palavra voando, descer
 lvl = np.where(tN < S['tease'], 1.0, np.where(tN < S['pain0'], 0.6, np.where(tN < SIL0, 0.6 + 0.4 * (tN - S['pain0']) / (SIL0 - S['pain0']), 1.0)))
 drone = lowpass(rng.standard_normal(N), 80) * 4.0 * lvl; L += drone * 0.2; R += drone * 0.2
 mix = np.stack([L, R], 1)

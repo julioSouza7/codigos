@@ -124,7 +124,9 @@
 - **Este é o estilo dos vídeos daqui para a frente** (o usuário pediu "quero que os vídeos sejam nesse estilo"). O kit está em `trilha/curto/` e o README explica como criar um episódio.
 - 25 s em **loop**: o último quadro é igual ao primeiro, num momento de suspense da obsessão. O fim chega lá com uma aproximação lenta.
 - **Transições suaves e trocas de ângulo**: a câmera desliza entre planos. **Não gira para o outro lado** (o usuário não gostou). A variação de ângulo vem de inclinação, câmera baixa perto do chão, aproximação e afastamento, com um borrão leve só nos movimentos rápidos. Nada de cortes secos.
-- **Sem frases na tela** (nem gancho, nem "SÓ SOBROU...", nem "QUAL DELES É VOCÊ?", nem "RODADA x"). Só os nomes em cima de cada um e a marca d'água. Sem números.
+- **Sem frase no começo e sem frases no meio** (nem gancho escrito, nem "SÓ SOBROU...", nem "QUAL DELES É VOCÊ?", nem "RODADA x"). Só os nomes em cima de cada um e a marca d'água. Sem números.
+- **Fim pedindo um comentário com teclado** (16/12): aparece "COMENTA" e uma frase curta. Um teclado sobe, a palavra é digitada letra por letra e enviada, e ela voa para cima grande e vermelha. Some antes do último quadro para o loop emendar. Palavra curta e diferente em cada vídeo.
+- **Histórias que não se repetem**: cada vídeo com outra estrutura (1 contra 3, duelo de dois, ele passando pelos que pararam...), não só "os 4 falham em sequência".
 - Cada episódio tem **outro exercício e outro lugar**.
 - Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte é o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.
 
@@ -137,7 +139,8 @@
   tecido nos movimentos, coração gravado acelerando. Sintetizado só o que é eletrônico (bipe do monitor) e respiração.
   Sem "bips" de desenho animado nas falas quando houver voz real. Trilha mais baixa (~0,42) para os efeitos aparecerem.
 - Trilha por código: `trilha/energia.py` (tipo A, enérgica) ou `trilha/grave.py` (tipo B, tensão) + efeitos sincronizados.
-- Sem capa. Legenda do post em `LEGENDA.txt` de cada pasta. Postar 1–3 por dia (ideal 2, ~12h e ~19h).
+- O 1º quadro é a capa (a cena mais forte, sem frase). Legenda do post em `LEGENDA.txt` de cada pasta, **sem hashtags** (pedido de 16/12): uma frase forte + uma linha pedindo a palavra nos comentários. Postar 1–3 por dia (ideal 2, ~12h e ~19h).
+- Som do formato curto **baixo** (pedido de 16/12): loudnorm -20 LUFS e impactos com ganho 0,6.
 
 ## Referências estudadas
 - moneyinmono, Stick to It (corrida, same pay, overthinker × doer, curativo com PAIN), Degrau Mental (GPS),

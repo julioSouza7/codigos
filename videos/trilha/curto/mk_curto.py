@@ -41,7 +41,7 @@ if EP == 'barra':
           + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + open(KIT + '/curto_body.js').read() + text + tail)
 else:   # episódios novos: o corpo já traz textos, câmera e agenda de sons
     js = ("// Formato curto (" + EP + "): loop de 25 s, sem cortes secos. Sem números; gancho no 1º segundo.\n"
-          + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + open(KIT + '/' + EP + '_body.js').read())
+          + L(3, 42) + '\n' + consts + L(55, 91) + '\n' + (lambda b: (open(KIT + '/teclado.js').read() if 'kbRender' in b else '') + b)(open(KIT + '/' + EP + '_body.js').read()))
 OUT = os.path.join(WORK, P)
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/assets'); shutil.copytree(BASE + '/vendor', OUT + '/assets/vendor'); shutil.copy(BASE + '/hyperframes.json', OUT + '/')

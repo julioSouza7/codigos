@@ -15,6 +15,6 @@ PORT=$MODE; SFX="$KIT/sfx_$EP.py"; [ -f "$SFX" ] || SFX="$KIT/sfx_curto.py"
 (cd "$WORK/$P" && python3 -m http.server "$PORT" >/dev/null 2>&1 &) ; sleep 1.5
 NODE_PATH=$(npm root -g) node "$TK/dump_schedule.js" "http://localhost:$PORT/index.html" "$WORK/$P/assets/schedule.json" 2>&1 | grep -v "setting 'main'" || true
 pkill -f "http.server $PORT" || true
-(cd "$WORK/$P/assets" && python3 "$SFX" schedule.json mix_raw.wav >/dev/null && ffmpeg -v error -y -i mix_raw.wav -af loudnorm=I=-14:TP=-1.5 -ar 48000 music.wav)
+(cd "$WORK/$P/assets" && python3 "$SFX" schedule.json mix_raw.wav >/dev/null && ffmpeg -v error -y -i mix_raw.wav -af loudnorm=I=-20:TP=-3 -ar 48000 music.wav)
 (cd "$WORK/$P" && npx hyperframes render --quality looks --fps 30 -o "$P.mp4" > render.log 2>&1)
 echo "ok $WORK/$P/$P.mp4 ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/$P/$P.mp4") s)"

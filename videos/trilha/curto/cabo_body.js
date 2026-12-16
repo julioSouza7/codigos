@@ -127,7 +127,7 @@
     [REGRAB, { cx: ex(19) + 60, cy: FLOOR - 260, s: 1.4, r: -0.03, fx: 1 }, 0.38],
     [19.75, { cx: 770, cy: FLOOR - 300, s: 0.86, r: 0, fx: 1 }, 0.6],
     [21.0, { cx: ex(21.5) + 60, cy: FLOOR - 220, s: 1.9, r: 0.05, fx: 1 }, 0.55],
-    [22.25, { cx: mx('disc', 22.7) - 40, cy: FLOOR - 180, s: 1.55, r: 0.04, fx: 1 }, 0.55],
+    [21.55, { cx: 720, cy: FLOOR + 40, s: 0.95, r: 0.02, fx: 1 }, 0.6],   // durante o teclado: os quatro inteiros entre o texto e o teclado
     [END0, F0, DUR - END0],
   ];
   const lerpCam = (A, B, e) => ({ cx: lerp(A.cx, B.cx, e), cy: lerp(A.cy, B.cy, e), s: Math.exp(lerp(Math.log(A.s), Math.log(B.s), e)), r: lerp(A.r, B.r, e), fx: 1 });
@@ -279,14 +279,8 @@
   const $ = (id) => document.getElementById(id);
   const pop = (t, t0) => (t < t0 ? 0 : 1 + 0.3 * Math.exp(-(t - t0) * 12) * Math.cos((t - t0) * 26));
   function setT(id, vis, sc) { const el = $(id); if (!el) return; el.style.opacity = String(clamp(vis)); el.style.transform = `translateX(-50%) scale(${sc.toFixed(3)})`; }
-  const TIT0 = 1.1, TIT1 = 1.38, TITIN = 24.4, TITIN1 = 24.75, CTA0 = 21.85, CTA1 = 24.05;
-  const titleVis = (t) => (t < TIT1 ? 1 - smooth(seg(t, TIT0, TIT1)) : smooth(seg(t, TITIN, TITIN1)));
-  const ctaVis = (t) => smooth(seg(t, CTA0, CTA0 + 0.14)) * (1 - smooth(seg(t, CTA1, CTA1 + 0.25)));
-  function renderText(t) {
-    const ts = t < TIT1 ? 1 + 0.14 * easeIn(seg(t, TIT0, TIT1)) : 1 + 0.2 * (1 - easeOut(seg(t, TITIN, TITIN1 + 0.08)));
-    setT('title', titleVis(t), ts);
-    const cv = ctaVis(t); setT('ctaA', cv, 1); setT('ctaB', cv, t > CTA0 + 0.08 ? pop(t, CTA0 + 0.08) : 1); setT('ctaC', cv * smooth(seg(t, CTA0 + 0.3, CTA0 + 0.5)), 1);
-  }
+  function renderText(t) { kbRender(t); }   // fim com teclado (teclado.js)
+
 
   const lastM = { M: null };
   function renderAt(t) {
@@ -304,7 +298,7 @@
     const fl = t >= REGRAB ? Math.exp(-(t - REGRAB) * 7) : 0;
     if (fl > 0.01) { c.fillStyle = `rgba(255,252,240,${(0.4 * fl).toFixed(3)})`; c.fillRect(0, 0, W, H); }
     const vg = c.createRadialGradient(540, 960, 480, 540, 960, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
-    const dk = Math.max(titleVis(t), ctaVis(t)); if (dk > 0.01) { const g = c.createLinearGradient(0, 120, 0, 760); g.addColorStop(0, `rgba(0,0,0,${(0.6 * dk).toFixed(3)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 760); }
+    const dk = kbDark(t); if (dk > 0.01) { const g = c.createLinearGradient(0, 120, 0, 760); g.addColorStop(0, `rgba(0,0,0,${(0.6 * dk).toFixed(3)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 760); }
     renderText(t);
   }
 
@@ -313,7 +307,7 @@
   window.__schedule = { dur: DUR, trans: SH.slice(1).map((s) => [s[0], s[2]]), heaves: HEAVES, egoHeaves: [7.5, 14.3],
     egoDrag: smp((t) => (t > TEASE && t < COLL ? vel(EX, t) / 110 : 0)), teamDrag: smp((t) => (t < F_OB + 0.4 ? -vel(RX, t) / 110 : 0)), obDrag: smp((t) => (t > F_OB + 0.5 && t < 21.0 ? -vel(RX, t) / 90 : 0)),
     fails: { motiv: F_MO, disc: F_DI, obs: F_OB }, falls: { motiv: F_MO + 0.5, disc: F_DI + 0.3, obs: F_OB + 0.55 }, coll: COLL + 0.28, regrab: REGRAB, pushes: PUSHES, pp: PP,
-    regrip: 22.0, tease: TEASE, end0: END0, pain0: PAIN0, strug: STRUG0, cta: CTA0, titleOut: TIT0, titleIn: TITIN,
+    regrip: 22.0, tease: TEASE, end0: END0, pain0: PAIN0, strug: STRUG0, ...kbSched(),
     moans: [13.0, STRUG0 + 0.35, COLL + 0.15, 19.25, 22.6] };
   window.__renderAt = renderAt;
   window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));

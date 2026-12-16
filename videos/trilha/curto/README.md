@@ -3,8 +3,16 @@
 Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`videos/curto-quem-solta`).
 
 ## Regras do formato
-- **25 s, 1080x1920, em loop**: o fim é uma aproximação lenta que termina **exatamente no 1º quadro**. O 1º quadro é o Ego num momento de suspense (tremendo, com dor, prestes a falhar), sem frase nenhuma. Quem chega ao fim cai de novo no começo sem perceber o corte.
-- **Sem frases na tela** (pedido do usuário em 29/11): sem gancho escrito e sem textos no meio. Só os nomes em cima de cada um. O gancho é visual: o 1º quadro já é o mais forte em suspense, tremendo e vermelho de dor. A pergunta vai só na legenda do post.
+- **25 s, 1080x1920, em loop**: o fim é uma aproximação lenta que termina **exatamente no 1º quadro**. O 1º quadro é a capa: o Ego num momento de suspense (tremendo, com dor, prestes a falhar), sem frase nenhuma. Quem chega ao fim cai de novo no começo sem perceber o corte.
+- **Sem frase no começo e sem textos no meio** (pedidos de 29/11 e 16/12). Só os nomes em cima de cada um. O gancho é visual: o 1º quadro já é o mais forte em suspense, tremendo e vermelho de dor.
+- **Fim com teclado pedindo um comentário** (pedido de 16/12), feito por `teclado.js` (comum a todos):
+  - 21,6 s: aparece "COMENTA" e uma frase curta embaixo (ex.: "SE VOCÊ TAMBÉM NÃO PARA");
+  - o teclado sobe, a palavra é digitada letra por letra (balão da tecla e toque), ele toca em enviar e a palavra voa para cima, grande e vermelha;
+  - tudo some até 24,8 s, então o último quadro volta a ser só a cena e emenda no 1º;
+  - enquanto o teclado está na tela (21,7–23,8 s), um plano deixa os personagens inteiros entre o texto (até y≈560) e o teclado (a partir de y≈1006).
+  - Uma palavra curta (3–4 letras) e diferente em cada vídeo: EGO, FICO, SUBO...
+- **Histórias que não se repetem**: cada episódio tem uma estrutura diferente, e não só "os 4 falham um por um". Exemplos: um contra três no cabo de guerra, duelo de dois, o Ego passando pelos que pararam.
+- **Legenda do post sem hashtags**: uma frase forte + uma linha pedindo a palavra nos comentários.
 - **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). **Não gira para o outro lado** (`fx` sempre 1; o usuário não gostou). Os ângulos variam com inclinação (`r`), câmera baixa perto do chão, close, plano aberto e lateral. O borrão é leve e só aparece nos movimentos rápidos.
 - **Sem números, sem textos de meta, sem "QUAL DELES É VOCÊ?", sem "RODADA x · EXERCÍCIO" em cima.**
 - Os 4 (MOTIVAÇÃO, EGO, DISCIPLINA, OBSESSÃO) **fazem o exercício** e cada um **falha visivelmente** (tenta, treme e desaba) antes de parar. Os nomes ficam em cima de cada um.
@@ -13,7 +21,7 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
   - luta, desaba (silêncio) e **volta** (flash e impacto);
   - acelera e **não para até o último quadro**.
 - **Paleta minimalista**: branco/cinza, vermelho só no Ego. **Cada episódio é num lugar diferente** (academia, telhado na chuva, rua, praia à noite...).
-- Som sem música: ambiente do lugar em loop, vento nos movimentos de câmera, esforço a cada repetição, batimento e relógio de tensão, quase silêncio antes da volta e um impacto/trovão quando ele volta. Gemidos pequenos só do Ego e nunca dois sons de voz juntos.
+- Som sem música e **baixo** (loudnorm -20 LUFS, impactos com ganho 0,6): ambiente do lugar em loop, vento nos movimentos de câmera, esforço a cada repetição, batimento e relógio de tensão, quase silêncio antes da volta e um impacto/trovão quando ele volta. Gemidos pequenos só do Ego e nunca dois sons de voz juntos.
 
 ## Como gerar
 ```bash
@@ -29,7 +37,11 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
    - a linha do tempo (`CYC`: início, período, repetições até falhar, duração da falha, altura máxima da falha);
    - o cenário (`drawBG`/`drawRoof`);
    - os planos `SH`. Cada plano é `[t, {cx, cy, s, r, fx: 1}, duração da transição]`, sempre com `fx: 1`. O último plano é `[END0, F0, DUR - END0]`, igual ao primeiro.
-3. O `<ep>.html` fica sem frases (só a marca d'água).
+3. O `<ep>.html` (copie `escada.html`) não tem frase no começo. Tem a marca d'água, `#ctaA` (COMENTA), `#ctaB` (a palavra entre aspas), `#ctaC` (a frase) e `<div id="kb" data-word="PALAVRA"></div>`. No corpo:
+   - `function renderText(t) { kbRender(t); }`;
+   - a faixa escura do texto usa `kbDark(t)`;
+   - a agenda de sons leva `...kbSched()`.
+   No `sfx_<ep>.py`, chame `import sfx_teclado; sfx_teclado.som(S, add, rng, SR)`.
 4. Confira:
    - o 1º e o último quadro iguais (0,0 s e 24,95 s);
    - cada um falhando antes de parar;
@@ -46,11 +58,12 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + asset
 - `caixote` — salto no caixote num porto de contêineres; a canela bate na quina, e um contêiner despenca no fundo quando o Ego volta a saltar → `videos/curto-porto`
 - `abdominal` — abdominal no gramado de um estádio vazio; os irrigadores do campo ligam quando o Ego sobe de volta (dor na barriga: `part: 'core'`) → `videos/curto-estadio`
 - `kettlebell` — kettlebell swing numa oficina mecânica com chuva no zinco; a porta de enrolar sobe de uma vez e o Ego volta balançando acima da cabeça → `videos/curto-oficina`
+- `cabo` — cabo de guerra, um contra três, num deserto de sal com lua cheia. Os três caem um por um; o Ego é arrastado até a linha, cai de joelhos e volta com uma rajada de sal. Fim com teclado: "EGO". → `videos/curto-cabo-de-guerra`
+- `beco` — duelo de agachamento na parede, Ego × Obsessão, num beco com neon. O neon do Ego apaga quando ele desaba e acende com o tapa na parede. Fim com teclado: "FICO". → `videos/curto-beco`
+- `escada` — escadaria sem fim de madrugada. Os outros param um por um e o Ego passa por eles. Ele desaba, os postes apagam e depois acendem morro acima. Fim com teclado: "SUBO". → `videos/curto-escadaria`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
 - Corda de pular vista de lado: a corda é um laço fino (duas metades com afastamento) + rastro da ponta; sem isso parece um bastão.
-- Corrida na escada de um estádio vazio ("QUEM PARA NO DEGRAU?").
-- Agachamento isométrico na parede de um beco com neon branco ("QUEM SENTA POR ÚLTIMO?").
 - Pendurado numa ponte, como na barra mas ao ar livre e com vento ("QUEM SOLTA POR ÚLTIMO?").
 - Subida de morro com saco nas costas, de madrugada ("QUEM CHEGA NO TOPO?").
