@@ -128,7 +128,12 @@
 - **Fim pedindo um comentário com teclado** (16/12): aparece "COMENTA" e uma frase curta. Um teclado sobe, a palavra é digitada letra por letra e enviada, e ela voa para cima grande e vermelha. Some antes do último quadro para o loop emendar. Palavra curta e diferente em cada vídeo.
 - **Histórias que não se repetem**: cada vídeo com outra estrutura (1 contra 3, duelo de dois, ele passando pelos que pararam...), não só "os 4 falham em sequência".
 - Cada episódio tem **outro exercício e outro lugar**.
-- Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte é o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.
+- Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte era o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.
+- **A partir de 16/12 os papéis se invertem.** O próximo vídeo é uma **competição grande entre EGO e OBSESSÃO**, e **a OBSESSÃO sempre sai por cima no final** (o vermelho de dor passa a ser só dela; o Ego é o grande rival e lidera boa parte do vídeo). Regras:
+  - cerca de **35 s**;
+  - **mais dinâmico** (planos de 1–2 s, várias viradas);
+  - **os 2 primeiros segundos prendem muito** (o 1º quadro é o auge da disputa e tem impacto até 0,3 s);
+  - **o único texto é o do final** (o pedido de comentário com teclado). Detalhes em `trilha/curto/README.md`, seção "PRÓXIMO VÍDEO".
 
 ## Formato e som
 - 9:16 (1080×1920), 30 fps, **25 s** (até ~40 s se a história tiver mais ações), sem narração, texto entre y=168 e y=1330 e **fora da coluna de botões** (x>950).

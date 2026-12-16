@@ -16,12 +16,28 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
 - **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). **Não gira para o outro lado** (`fx` sempre 1; o usuário não gostou). Os ângulos variam com inclinação (`r`), câmera baixa perto do chão, close, plano aberto e lateral. O borrão é leve e só aparece nos movimentos rápidos.
 - **Sem números, sem textos de meta, sem "QUAL DELES É VOCÊ?", sem "RODADA x · EXERCÍCIO" em cima.**
 - Os 4 (MOTIVAÇÃO, EGO, DISCIPLINA, OBSESSÃO) **fazem o exercício** e cada um **falha visivelmente** (tenta, treme e desaba) antes de parar. Os nomes ficam em cima de cada um.
-- **O mais forte é o EGO** (pedido do usuário em 29/11; no código, `HERO = 'ego'`). Os outros falham nesta ordem: Motivação, Disciplina e Obsessão. O Ego:
+- **O mais forte era o EGO** (pedido de 29/11; `HERO = 'ego'`). **A partir de 16/12 os papéis se invertem: a OBSESSÃO sempre sai por cima no final** (ver "PRÓXIMO VÍDEO" abaixo). Os outros falham nesta ordem: Motivação, Disciplina e Obsessão. O Ego:
   - fica com os braços/pernas vermelhos de dor;
   - luta, desaba (silêncio) e **volta** (flash e impacto);
   - acelera e **não para até o último quadro**.
 - **Paleta minimalista**: branco/cinza, vermelho só no Ego. **Cada episódio é num lugar diferente** (academia, telhado na chuva, rua, praia à noite...).
 - Som sem música e **baixo** (loudnorm -20 LUFS, impactos com ganho 0,6): ambiente do lugar em loop, vento nos movimentos de câmera, esforço a cada repetição, batimento e relógio de tensão, quase silêncio antes da volta e um impacto/trovão quando ele volta. Gemidos pequenos só do Ego e nunca dois sons de voz juntos.
+
+## PRÓXIMO VÍDEO (pedido de 16/12): duelo maior entre EGO e OBSESSÃO, ~35 s
+- **Papéis invertidos: a OBSESSÃO é a mais forte e sempre sai por cima no final** (no código, `HERO = 'obs'`; o vermelho de dor passa a ser só dela). Isto vale daqui para a frente e substitui o "o mais forte é o EGO" de 29/11.
+- **Competição grande entre os dois.** O Ego é um rival de verdade: lidera boa parte do vídeo e a liderança troca de lado 2–3 vezes. Motivação e Disciplina ficam de fora ou aparecem só no fundo, desistindo cedo.
+- **~35 s** (`const DUR = 35.0` no corpo; `mk_curto.py` lê o DUR, põe no HTML, e o `teclado.js` se ajusta sozinho: o teclado começa em DUR − 3,4 s).
+- **Mais dinâmico:** planos mais curtos (1–2 s), mais trocas de ângulo e mais ação por segundo. As transições continuam suaves, sem cortes secos e sem a câmera girar para o outro lado.
+- **Os 2 primeiros segundos têm que prender muito.** O 1º quadro já é o auge da disputa (os dois cara a cara no limite, tremendo). Até 0,3 s vem um impacto (flash + tremor + empurrão de câmera) e no 1º segundo acontece algo físico forte. O loop continua: o fim chega exatamente nesse 1º quadro.
+- **O único texto é o do final** (o pedido de comentário com teclado). Nada escrito no começo nem no meio. Os nomes em cima dos bonecos continuam, só para identificar quem é quem.
+- Roteiro sugerido para 35 s:
+  - 0–2 s: gancho (impacto);
+  - 2–10 s: o Ego domina e a Obsessão sofre (vermelho);
+  - 10–18 s: viradas de um lado para o outro;
+  - 18–25 s: a Obsessão desaba, silêncio, e parece que o Ego venceu;
+  - 25–31 s: ela volta (flash e impacto), passa o Ego e ele cai ou para;
+  - 31,6–34,85 s: teclado com a palavra;
+  - fim: emenda no 1º quadro.
 
 ## Como gerar
 ```bash
