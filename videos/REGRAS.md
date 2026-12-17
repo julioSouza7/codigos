@@ -130,14 +130,14 @@
 - **Histórias que não se repetem**: cada vídeo com outra estrutura (1 contra 3, duelo de dois, ele passando pelos que pararam...), não só "os 4 falham em sequência".
 - Cada episódio tem **outro exercício e outro lugar**.
 - Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte era o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.
+- **Variedade acima de tudo (pedido de 17/12, vence o que vem abaixo sobre disputa):** nenhum vídeo repete a estrutura dos anteriores e não precisa ser sempre um contra o outro. A disputa é só um dos formatos. Outros: a história de vida de um deles, a história de cada um em paralelo, a origem da Obsessão, um flashback, um conflito interno, uma situação do dia a dia, um desafio contra o tempo. Antes do roteiro, olhe os últimos 5 episódios e escolha formato, estrutura, lugar e ritmo diferentes. Em disputas e comparações, a Obsessão continua saindo por cima.
 - **A partir de 16/12 os papéis se invertem.** O próximo vídeo é uma **competição grande entre EGO e OBSESSÃO**, e **a OBSESSÃO sempre sai por cima no final** (o vermelho de dor passa a ser só dela; o Ego é o grande rival e lidera boa parte do vídeo). Regras:
   - cerca de **35 s**;
   - **mais dinâmico** (planos de 1–2 s, várias viradas);
   - **os 2 primeiros segundos prendem muito** (o 1º quadro é o auge da disputa e tem impacto até 0,3 s);
   - **Próximo vídeo, quando pedido (17/12):** os braços da Obsessão começam brancos e ficam vermelhos aos poucos (do branco ao vermelho, conforme a dor cresce), e na parte em que ela está quase perdendo ela acha uma "salvação" visível na cena e por isso vence. Detalhes em `trilha/curto/README.md`;
   - **Motivação e Disciplina sempre aparecem e ganham atenção nas animações** (17/12): cada uma luta do seu jeito e perde para alguém numa disputa de verdade, nunca "para o nada";
-  - **Gancho em dois golpes** (17/12, aprovado a partir do relatório do TikTok): impacto até 0,3 s e uma segunda ação física forte entre 1,5 e 2,5 s (a liderança troca de lado ou o Ego revida); nada parado entre 1 e 3 s;
-  - **Salvação marcada** (17/12, aprovado a partir do relatório do TikTok): quando a Obsessão acha a salvação, cerca de 0,5 s de câmera lenta + aproximação no objeto e no rosto dela + um impacto de som, antes da vitória;
+  - **regras tiradas dos dados do TikTok** (17/12): ficam em `videos/INSIGHTS.md`, reescrito sozinho pelo relatório diário das 22h. Aplique as em teste e as fixas em todo vídeo e registre em `MUDANCAS.txt` quais usou;
   - **o único texto é o do final** (o pedido de comentário com teclado). Detalhes em `trilha/curto/README.md`, seção "PRÓXIMO VÍDEO".
 
 ## Formato e som

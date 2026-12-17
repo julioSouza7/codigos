@@ -11,24 +11,25 @@ As regras vêm de pedidos do usuário ao longo do tempo. **O pedido mais recente
 - `videos/trilha/curto/README.md`: formato, kit, como criar um episódio. Inclui a seção **"PARA O PRÓXIMO VÍDEO"**, com pedidos anotados para o próximo vídeo; aplique-os.
 - `videos/REGRAS.md`: regras gerais do canal (a seção "FORMATO CURTO" é a atual).
 - `videos/POSTAGEM.md`: a fila e o passo a passo de postagem.
+- `videos/INSIGHTS.md`: regras tiradas dos dados do TikTok, reescritas automaticamente pelo relatório diário das 22h (pedido de 17/12). Aplique em todo vídeo as regras **em teste** e as **fixas**, adaptando ao formato, e nunca as **revertidas**. Ao publicar, registre em `videos/novos/curto-<slug>/MUDANCAS.txt` os ids das regras em teste que o vídeo usou, um por linha.
 
 Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses arquivos (README e REGRAS) e faça commit, sem fazer vídeo novo se ele disser que não é agora.
 
 ## Regras em vigor (resumo; os docs têm os detalhes)
-- **A OBSESSÃO sempre sai por cima no final.** Papéis invertidos desde 16/12: no código, `HERO = 'obs'`, e o vermelho de dor é só dela. O Ego é um rival de verdade: lidera boa parte do vídeo, e a liderança vira 2–3 vezes.
+- **Variedade acima de tudo** (pedido de 17/12, vence as regras antigas que falam de disputa em todo vídeo): nenhum vídeo repete a estrutura dos anteriores. **Não precisa ser sempre um contra o outro.** A disputa é só um dos formatos. Outros: a história de vida de um deles (como a Disciplina começou, um dia na vida do Ego), a história de cada um em paralelo, a origem da Obsessão, um flashback, um conflito interno, uma situação do dia a dia, um desafio contra o tempo. Antes do roteiro, olhe os últimos 5 episódios ("Episódios feitos" no README e `videos/novos/`) e escolha um formato, uma estrutura, um lugar e um ritmo diferentes deles.
+- **Em disputas e comparações, a OBSESSÃO sempre sai por cima no final.** Papéis invertidos desde 16/12: no código, `HERO = 'obs'`, e o vermelho de dor é só dela. O Ego é um rival de verdade: lidera boa parte do vídeo, e a liderança vira 2–3 vezes.
 - **O vermelho da Obsessão cresce aos poucos:** ela começa branca e vai ficando vermelha conforme a dor aumenta. Para o loop, o vermelho volta ao branco depois da vitória, durante o teclado.
 - **A virada vem de uma "salvação":** quando ela está quase perdendo, acha algo visível na cena (vê, lembra, agarra ou usa) e por isso vence. A virada nunca vem do nada.
-  - **Salvação marcada** (aprovado em 17/12, do relatório do TikTok): nesse momento, cerca de 0,5 s de câmera lenta + aproximação no objeto e no rosto dela + um impacto de som, e só depois ela vira o jogo.
 - **Os 4 aparecem, e Motivação e Disciplina ganham atenção nas animações.** Cada uma luta do seu jeito e perde para alguém numa disputa de verdade, nunca "para o nada". Depois continuam em cena reagindo. Exemplo: a Motivação explode, comemora antes da hora e apaga; a Disciplina é firme e só perde para a trapaça do Ego.
 - **~35 s e dinâmico:** planos de 1–2 s, várias viradas, transições suaves (a câmera desliza, nada de corte seco). **A câmera nunca gira para o outro lado** (`fx: 1` sempre).
 - **Os 2 primeiros segundos prendem muito:**
-  - o 1º quadro é a capa, o auge da disputa, sem frase nenhuma;
+  - o 1º quadro é a capa, o momento mais forte da história (numa disputa, o auge dela), sem frase nenhuma;
   - até 0,3 s vem um impacto (flash, tremor, empurrão de câmera);
   - no 1º segundo acontece algo físico forte;
-  - **gancho em dois golpes** (aprovado em 17/12, do relatório do TikTok): uma segunda ação física forte entre 1,5 e 2,5 s (a liderança troca de lado ou o Ego revida), nada parado entre 1 e 3 s.
+  - as regras de gancho e de virada que vêm dos dados estão em `videos/INSIGHTS.md`.
 - **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO, TOPO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
 - **Loop:** o último quadro é igual ao 1º. Movimentos periódicos completam ciclos inteiros em `DUR`.
-- **Histórias que não se repetem:** cada vídeo tem outra estrutura, outro exercício ou disputa e outro lugar.
+- **Histórias que não se repetem:** cada vídeo tem outro formato e outra estrutura (ver "Variedade" acima), outra ação e outro lugar.
 - **Paleta mínima:** branco e cinza; vermelho só na Obsessão.
 - **Som sem música e baixo:**
   - loudnorm -20 LUFS, impactos com ganho 0,6;
@@ -37,7 +38,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
 - **Legenda** (`LEGENDA.txt`): uma frase forte + uma linha pedindo a palavra nos comentários. **Sem hashtags.**
 
 ## Fluxo de trabalho (sempre nesta ordem)
-1. **Roteiro:** proponha a história em poucas linhas, seguindo as regras acima, e comece.
+1. **Roteiro:** leia `videos/INSIGHTS.md`, olhe os últimos 5 episódios e escolha um formato diferente deles (não precisa ser disputa). Proponha a história em poucas linhas, seguindo as regras acima e as de INSIGHTS, e comece.
 2. **Montar o episódio** em `videos/trilha/curto/`:
    - `<ep>_body.js`: copie o episódio mais parecido; o mais recente e completo é `braco_body.js`, com os 4 personagens, fila, andar, trapaça e túnel;
    - `<ep>.html`: copie `braco.html` e troque a palavra e a frase do teclado;
@@ -59,7 +60,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
    ```bash
    bash videos/trilha/curto/publicar.sh <ep> curto-<slug>
    ```
-   Meta: loop diff baixo (< ~2,5) e cerca de -20 LUFS. O vídeo vai para **`videos/novos/curto-<slug>/`**: vídeos novos ficam sempre nessa pasta, que é a única que o PC do usuário baixa. Depois escreva `videos/novos/curto-<slug>/LEGENDA.txt`.
+   Meta: loop diff baixo (< ~2,5) e cerca de -20 LUFS. O vídeo vai para **`videos/novos/curto-<slug>/`**: vídeos novos ficam sempre nessa pasta, que é a única que o PC do usuário baixa. Depois escreva `videos/novos/curto-<slug>/LEGENDA.txt` e `videos/novos/curto-<slug>/MUDANCAS.txt` (os ids das regras em teste de `videos/INSIGHTS.md` que o vídeo usou, um por linha; arquivo vazio se não usou nenhuma).
    O `publicar.sh` também gera `curto-<slug>-tiktok.mp4` (abaixo de 10 MB, via `tiktok.sh`): é a versão usada para postar pelo Chrome.
 8. **Entregar:**
    - commit e push no branch de trabalho;
