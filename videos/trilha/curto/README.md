@@ -85,6 +85,8 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/cur
 - `escada` — escadaria sem fim de madrugada. Os outros param um por um e o Ego passa por eles. Ele desaba, os postes apagam e depois acendem morro acima. Fim com teclado: "SUBO". → `videos/curto-escadaria`
 - `braco` — queda de braço num vagão de carga à noite: o Ego é o dono da mesa e os 4 tentam derrubá-lo (a Motivação explode e apaga, a Disciplina perde para a trapaça das duas mãos, a Obsessão perde no começo, volta e vence depois do túnel). 35 s. Fim com teclado: "SOU". → `videos/curto-queda-de-braco`
 
+- `sumo` — sumô na neve, numa clareira de pinheiros à noite. Começa no meio da final (Ego × Obsessão) e a fita rebobina até o começo do torneio: a Motivação perde para o Ego depois de comemorar antes da hora; a Disciplina perde para a Obsessão. Na final o Ego joga neve na cara dela e a leva até a beira; a salvação é o calcanhar dela achar o tronco da borda. 35 s. Fim com teclado: "VIRO". → `videos/novos/curto-sumo-na-neve`
+
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
 - Corda de pular vista de lado: a corda é um laço fino (duas metades com afastamento) + rastro da ponta; sem isso parece um bastão.

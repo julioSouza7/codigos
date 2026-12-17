@@ -30,7 +30,7 @@ git checkout
 ## Fila (`videos/novos/`)
 | # | Pasta | Palavra | Status |
 |---|---|---|---|
-| — | (vazia: o próximo vídeo feito entra aqui) | | |
+| 1 | `videos/novos/curto-sumo-na-neve/` (sumô na neve, 35 s) | VIRO | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:

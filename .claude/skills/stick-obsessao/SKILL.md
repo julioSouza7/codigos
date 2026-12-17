@@ -24,7 +24,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
   - o 1º quadro é a capa, o auge da disputa, sem frase nenhuma;
   - até 0,3 s vem um impacto (flash, tremor, empurrão de câmera);
   - no 1º segundo acontece algo físico forte.
-- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
+- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
 - **Loop:** o último quadro é igual ao 1º. Movimentos periódicos completam ciclos inteiros em `DUR`.
 - **Histórias que não se repetem:** cada vídeo tem outra estrutura, outro exercício ou disputa e outro lugar.
 - **Paleta mínima:** branco e cinza; vermelho só na Obsessão.
