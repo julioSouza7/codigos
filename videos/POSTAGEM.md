@@ -4,6 +4,7 @@ Pedido de 17/12: postar **pelo navegador do computador do usuário**, com a cont
 
 ## Onde ficam os vídeos para postar
 - Desde 17/12, todo vídeo novo vai para **`videos/novos/curto-<slug>/`** (`.mp4` + `LEGENDA.txt`).
+- **Para postar pelo Chrome use `curto-<slug>-tiktok.mp4`** (abaixo de 10 MB). A ferramenta de upload do Claude in Chrome aceita no máximo ~10,4 MB por arquivo, e o `.mp4` cheio passa de 30 MB. O `publicar.sh` gera essa versão sozinho (`tiktok.sh`: 1080x1920, 30 fps, H.264 em 2 passes, ~9,5 MB, áudio AAC 128k).
 - O PC do usuário baixa **só** essa pasta, as regras e a skill. Os vídeos antigos (~1 GB) não descem.
 
 ### Montar no PC uma vez (Windows, dentro da pasta stick.obsess; precisa do Git para Windows)
@@ -19,7 +20,7 @@ git checkout
 
 ## Como postar
 - Quem posta é uma sessão do Claude rodando no computador do usuário: o app Claude Desktop aberto na pasta `codigos`, com a extensão **Claude in Chrome** no Chrome em que o TikTok está logado.
-- Caminho: TikTok Studio (tiktok.com/tiktokstudio/upload) → "Selecionar vídeo" → o `.mp4` da pasta em `videos/novos/` → colar o texto do `LEGENDA.txt` → conferir a capa (1º quadro) → **Publicar**.
+- Caminho: TikTok Studio (tiktok.com/tiktokstudio/upload) → "Selecionar vídeo" → o `curto-<slug>-tiktok.mp4` da pasta em `videos/novos/` → colar o texto do `LEGENDA.txt` → conferir a capa (1º quadro) → **Publicar**.
 - **Sem hashtags.**
 - Privacidade e opções, salvo pedido diferente: Todo mundo (público), comentários permitidos (o vídeo pede comentário), dueto e costura permitidos, conteúdo de marca desligado.
 - Horários: 1–3 por dia, de preferência ~12h e ~19h.

@@ -59,6 +59,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
    bash videos/trilha/curto/publicar.sh <ep> curto-<slug>
    ```
    Meta: loop diff baixo (< ~2,5) e cerca de -20 LUFS. O vídeo vai para **`videos/novos/curto-<slug>/`**: vídeos novos ficam sempre nessa pasta, que é a única que o PC do usuário baixa. Depois escreva `videos/novos/curto-<slug>/LEGENDA.txt`.
+   O `publicar.sh` também gera `curto-<slug>-tiktok.mp4` (abaixo de 10 MB, via `tiktok.sh`): é a versão usada para postar pelo Chrome.
 8. **Entregar:**
    - commit e push no branch de trabalho;
    - envie o `.mp4` ao usuário;
@@ -70,7 +71,7 @@ Não crie vídeos automaticamente nem agende produção sozinho: o usuário pedi
 ## Postagem no TikTok
 - **Pelo navegador do computador do usuário, com a conta logada. Não usar o Higgsfield** (pedido de 17/12).
 - É preciso uma sessão que rode no computador dele (app Claude Desktop com a extensão Claude in Chrome) ou uma sessão na nuvem ligada ao computador pelo Remote Control.
-- Siga `videos/POSTAGEM.md`: TikTok Studio → enviar o `.mp4` → colar a legenda → conferir a capa.
+- Siga `videos/POSTAGEM.md`: TikTok Studio → enviar o `curto-<slug>-tiktok.mp4` (a versão abaixo de 10 MB; o upload pelo Chrome aceita no máximo ~10,4 MB) → colar a legenda → conferir a capa.
 - **Antes de clicar em "Publicar", peça o OK do usuário**, a não ser que ele autorize postar direto.
 - Se aparecer captcha ou verificação de login, pare e chame o usuário.
 - Depois de postar, marque como postado na fila.
