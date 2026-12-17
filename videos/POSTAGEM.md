@@ -33,6 +33,7 @@ git checkout
 |---|---|---|---|
 | 1 | `videos/novos/curto-sumo-na-neve/` (sumô na neve, 35 s) | VIRO | não postado |
 | 2 | `videos/novos/curto-corda-no-guindaste/` (corda no guindaste, 35 s) | TOPO | não postado |
+| 3 | `videos/novos/curto-ponte-levadica/` (ponte levadiça, desafio contra o tempo, 35 s) | PULO | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:

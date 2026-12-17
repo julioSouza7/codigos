@@ -10,7 +10,7 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
   - o teclado sobe, a palavra é digitada letra por letra (balão da tecla e toque), ele toca em enviar e a palavra voa para cima, grande e vermelha;
   - tudo some até 24,8 s, então o último quadro volta a ser só a cena e emenda no 1º;
   - enquanto o teclado está na tela (21,7–23,8 s), um plano deixa os personagens inteiros entre o texto (até y≈560) e o teclado (a partir de y≈1006).
-  - Uma palavra curta (3–4 letras) e diferente em cada vídeo: EGO, FICO, SUBO...
+  - Uma palavra curta (3–4 letras) e diferente em cada vídeo: EGO, FICO, SUBO, SOU, VIRO, TOPO, PULO (já usadas; não repetir)
 - **Histórias que não se repetem**: cada episódio tem uma estrutura diferente, e não só "os 4 falham um por um". Exemplos: um contra três no cabo de guerra, duelo de dois, o Ego passando pelos que pararam.
 - **Legenda do post sem hashtags**: uma frase forte + uma linha pedindo a palavra nos comentários.
 - **Sem cortes secos**: a câmera **desliza** de um plano para outro (easeInOut, 0,4–0,75 s). **Não gira para o outro lado** (`fx` sempre 1; o usuário não gostou). Os ângulos variam com inclinação (`r`), câmera baixa perto do chão, close, plano aberto e lateral. O borrão é leve e só aparece nos movimentos rápidos.
@@ -92,6 +92,8 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/cur
 - `sumo` — sumô na neve, numa clareira de pinheiros à noite. Começa no meio da final (Ego × Obsessão) e a fita rebobina até o começo do torneio: a Motivação perde para o Ego depois de comemorar antes da hora; a Disciplina perde para a Obsessão. Na final o Ego joga neve na cara dela e a leva até a beira; a salvação é o calcanhar dela achar o tronco da borda. 35 s. Fim com teclado: "VIRO". → `videos/novos/curto-sumo-na-neve`
 
 - `corda` — corrida de subida na corda num canteiro de obras à noite; as 4 cordas descem do braço do guindaste e quem toca o sino vence. O Ego chuta a Obsessão lá de cima no começo; a Motivação comemora antes da hora e escorrega; a Disciplina leva um coice do Ego; na final ele puxa o tornozelo dela e a salvação é a mão dela parar no nó da corda. 35 s. Fim com teclado: "TOPO". → `videos/novos/curto-corda-no-guindaste`
+
+- `ponte` — **formato desafio contra o tempo (não é disputa)**: uma ponte levadiça sobre o rio, de madrugada, começa a subir quando a sirene toca, e os 4 correm contra ela. A Motivação comemora antes da hora e a cancela desce na cara dela; o Ego chega na ponta com o vão pequeno, para para se exibir, a ponte dá um tranco e ele não tem coragem de pular; a Disciplina sobe firme e escorrega no 2º tranco. A Obsessão (derrubada pela ombrada do Ego no 2º segundo) sobe engatinhando, pula o vão, fica pendurada por uma mão, e a salvação é o pé achar o degrau de manutenção embaixo da ponte (câmera lenta + close no degrau e no rosto). No fim a ponte baixa e ela volta correndo para a largada (o loop). 35 s. Fim com teclado: "PULO". → `videos/novos/curto-ponte-levadica`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
