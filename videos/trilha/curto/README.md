@@ -39,6 +39,12 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
   - 31,6–34,85 s: teclado com a palavra;
   - fim: emenda no 1º quadro.
 
+## PARA O PRÓXIMO VÍDEO, QUANDO O USUÁRIO PEDIR (anotado em 17/12, depois da queda de braço)
+- **O vermelho da Obsessão cresce aos poucos:** ela começa toda branca (braços brancos) e o vermelho vai aparecendo progressivamente, do branco até o vermelho forte, conforme o esforço e a dor aumentam. Nada de começar já vermelha. No código: `pain(t)` sai de 0 no início e sobe ao longo do vídeo, com o pico no momento em que ela está quase perdendo.
+  - Atenção ao loop: se o 1º quadro é branco, o fim também precisa voltar ao branco (o vermelho some aos poucos depois da vitória, enquanto o teclado está na tela).
+- **A virada vem de uma "salvação":** na parte em que ela está quase perdendo, ela **acha algo que a salva** e por isso ganha. A virada não pode vir do nada: tem que haver um gatilho visível na cena (algo que ela vê, lembra, agarra ou usa), e a partir dele ela vira e vence.
+- Continua valendo tudo o que está acima: 4 personagens com atenção (Motivação e Disciplina perdem lutando), a Obsessão vence no final, ~35 s, dinâmico, gancho nos 2 primeiros segundos, o único texto é o do fim com teclado, sem hashtags, som baixo e loop.
+
 ## Como gerar
 ```bash
 bash videos/trilha/curto/curto.sh <episódio> snap "0.2,2,9,14.5,18.4,19.1,24,24.9"   # fotos
