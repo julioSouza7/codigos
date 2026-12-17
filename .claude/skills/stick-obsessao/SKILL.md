@@ -58,7 +58,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
    ```bash
    bash videos/trilha/curto/publicar.sh <ep> curto-<slug>
    ```
-   Meta: loop diff baixo (< ~2,5) e cerca de -20 LUFS. Depois escreva `videos/curto-<slug>/LEGENDA.txt`.
+   Meta: loop diff baixo (< ~2,5) e cerca de -20 LUFS. O vídeo vai para **`videos/novos/curto-<slug>/`**: vídeos novos ficam sempre nessa pasta, que é a única que o PC do usuário baixa. Depois escreva `videos/novos/curto-<slug>/LEGENDA.txt`.
 8. **Entregar:**
    - commit e push no branch de trabalho;
    - envie o `.mp4` ao usuário;

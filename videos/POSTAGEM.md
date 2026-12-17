@@ -2,28 +2,40 @@
 
 Pedido de 17/12: postar **pelo navegador do computador do usuário**, com a conta já logada. **Não usar o Higgsfield.**
 
-## Como funciona
-- Quem posta é uma sessão do Claude ligada ao computador do usuário:
-  - o app Claude Desktop com a extensão **Claude in Chrome**, no Chrome em que o TikTok está logado;
-  - ou uma sessão na nuvem conectada ao computador pelo Remote Control.
-- Caminho: TikTok Studio (tiktok.com/tiktokstudio/upload) → "Selecionar vídeo" → o `.mp4` da pasta → colar a legenda do `LEGENDA.txt` (sem hashtags) → conferir a capa (1º quadro) → **Publicar**.
-- O vídeo precisa estar no computador: baixe a branch `claude/vibrant-dijkstra-esjuxo` ou só o `.mp4`.
+## Onde ficam os vídeos para postar
+- Desde 17/12, todo vídeo novo vai para **`videos/novos/curto-<slug>/`** (`.mp4` + `LEGENDA.txt`).
+- O PC do usuário baixa **só** essa pasta, as regras e a skill. Os vídeos antigos (~1 GB) não descem.
+
+### Montar no PC uma vez (Windows, dentro da pasta stick.obsess; precisa do Git para Windows)
+```
+git clone --filter=blob:none --no-checkout -b claude/vibrant-dijkstra-esjuxo https://github.com/juliosouza7/codigos.git
+cd codigos
+git sparse-checkout set --no-cone /.claude/ /videos/POSTAGEM.md /videos/REGRAS.md /videos/novos/
+git checkout
+```
+
+### Antes de cada postagem
+- Rode `git pull` dentro de `codigos`. Chegam só os vídeos novos.
+
+## Como postar
+- Quem posta é uma sessão do Claude rodando no computador do usuário: o app Claude Desktop aberto na pasta `codigos`, com a extensão **Claude in Chrome** no Chrome em que o TikTok está logado.
+- Caminho: TikTok Studio (tiktok.com/tiktokstudio/upload) → "Selecionar vídeo" → o `.mp4` da pasta em `videos/novos/` → colar o texto do `LEGENDA.txt` → conferir a capa (1º quadro) → **Publicar**.
+- **Sem hashtags.**
+- Privacidade e opções, salvo pedido diferente: Todo mundo (público), comentários permitidos (o vídeo pede comentário), dueto e costura permitidos, conteúdo de marca desligado.
 - Horários: 1–3 por dia, de preferência ~12h e ~19h.
 - **Antes do clique em "Publicar", sempre pedir o OK do usuário**, a não ser que ele autorize postar direto.
 - Se o TikTok pedir captcha ou verificação de login, parar e chamar o usuário.
 - Depois de postar, marcar aqui como postado, com a data.
 
-## Fila (formato novo: sem hashtags, fim com teclado)
+## Fila (`videos/novos/`)
 | # | Pasta | Palavra | Status |
 |---|---|---|---|
-| 1 | `curto-queda-de-braco/` | SOU | a postar |
-| 2 | `curto-escadaria/` | SUBO | a confirmar |
-| 3 | `curto-beco/` | FICO | a confirmar |
-| 4 | `curto-cabo-de-guerra/` | EGO | a confirmar |
+| — | (vazia: o próximo vídeo feito entra aqui) | | |
 
-"A confirmar" significa que não sabemos se já foi postado: o usuário diz.
-
-## Formato antigo (29/11)
-`curto-quem-solta`, `curto-quem-para`, `curto-estadio`, `curto-galpao`, `curto-oficina`, `curto-pier`, `curto-porto`, `curto-praia`, `curto-quadra`, `curto-viaduto`.
-
-As legendas desses ainda têm hashtags. Tire as hashtags antes de postar algum deles.
+## Feitos antes de 17/12 (não descem para o PC)
+- Formato novo, sem hashtags e com teclado:
+  - `videos/curto-queda-de-braco/` (SOU), ainda não postado;
+  - `curto-escadaria` (SUBO), `curto-beco` (FICO), `curto-cabo-de-guerra` (EGO).
+- Formato antigo (29/11, as legendas ainda têm hashtags):
+  - `curto-quem-solta`, `curto-quem-para`, `curto-estadio`, `curto-galpao`, `curto-oficina`, `curto-pier`, `curto-porto`, `curto-praia`, `curto-quadra`, `curto-viaduto`.
+- Para postar um desses, baixe o `.mp4` pelo GitHub ou mova a pasta para `videos/novos/`.

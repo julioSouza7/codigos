@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Confere o render e copia para videos/<pasta>/:  bash videos/trilha/curto/publicar.sh <episódio> <pasta>   (ex.: braco curto-queda-de-braco)
+# Confere o render e copia para videos/novos/<pasta>/:  bash videos/trilha/curto/publicar.sh <episódio> <pasta>   (ex.: braco curto-queda-de-braco)
+# videos/novos/ guarda só os vídeos feitos a partir de 17/12: o PC do usuário baixa só essa pasta (sparse checkout) para postar.
 # Mostra: duração, se tem áudio, a diferença entre o 1º e o último quadro (loop; bom < ~2,5) e a loudness integrada (meta -20 LUFS).
 set -euo pipefail
-KIT=$(cd "$(dirname "$0")" && pwd); WORK=${TREINO_WORK:-/tmp/treino_work}; W=$WORK/curto_$1; D=$KIT/../../$2; F=$W/curto_$1.mp4; T=$(mktemp -d)
+KIT=$(cd "$(dirname "$0")" && pwd); WORK=${TREINO_WORK:-/tmp/treino_work}; W=$WORK/curto_$1; D=$KIT/../../novos/$2; F=$W/curto_$1.mp4; T=$(mktemp -d)
 ffprobe -v error -show_entries format=duration:stream=codec_type -of csv=p=0 "$F" | tr '\n' ' '; echo
 ffmpeg -v error -y -ss 0 -i "$F" -frames:v 1 "$T/a.png"; ffmpeg -v error -y -sseof -0.04 -i "$F" -frames:v 1 "$T/b.png"
 python3 -c "

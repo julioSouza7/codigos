@@ -50,7 +50,7 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
 bash videos/trilha/curto/curto.sh <episódio> snap "0.2,2,9,14.5,18.4,19.1,24,24.9"   # fotos
 bash videos/trilha/curto/curto.sh <episódio> 8391                                   # som + render (~10 min)
 ```
-Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/curto/publicar.sh <ep> curto-<slug>` confere (loop, LUFS) e copia mp4 + index.html + assets para `videos/curto-<slug>/`; escreva o `LEGENDA.txt`.
+Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/curto/publicar.sh <ep> curto-<slug>` confere (loop, LUFS) e copia mp4 + index.html + assets para **`videos/novos/curto-<slug>/`** (desde 17/12 os vídeos novos ficam em `videos/novos/`, a única pasta de vídeos que o PC do usuário baixa); escreva o `LEGENDA.txt`.
 
 ## Como criar um episódio novo
 1. Copie o episódio mais parecido (`flexao_body.js` para exercícios no chão, `quadra_body.js` ou `paralelas_body.js` para exercícios em pé) para `<ep>_body.js`, `flexao.html` para `<ep>.html` e `sfx_flexao.py` para `sfx_<ep>.py`.
@@ -83,6 +83,7 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/cur
 - `cabo` — cabo de guerra, um contra três, num deserto de sal com lua cheia. Os três caem um por um; o Ego é arrastado até a linha, cai de joelhos e volta com uma rajada de sal. Fim com teclado: "EGO". → `videos/curto-cabo-de-guerra`
 - `beco` — duelo de agachamento na parede, Ego × Obsessão, num beco com neon. O neon do Ego apaga quando ele desaba e acende com o tapa na parede. Fim com teclado: "FICO". → `videos/curto-beco`
 - `escada` — escadaria sem fim de madrugada. Os outros param um por um e o Ego passa por eles. Ele desaba, os postes apagam e depois acendem morro acima. Fim com teclado: "SUBO". → `videos/curto-escadaria`
+- `braco` — queda de braço num vagão de carga à noite: o Ego é o dono da mesa e os 4 tentam derrubá-lo (a Motivação explode e apaga, a Disciplina perde para a trapaça das duas mãos, a Obsessão perde no começo, volta e vence depois do túnel). 35 s. Fim com teclado: "SOU". → `videos/curto-queda-de-braco`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).
