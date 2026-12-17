@@ -18,12 +18,14 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
 - **A OBSESSÃO sempre sai por cima no final.** Papéis invertidos desde 16/12: no código, `HERO = 'obs'`, e o vermelho de dor é só dela. O Ego é um rival de verdade: lidera boa parte do vídeo, e a liderança vira 2–3 vezes.
 - **O vermelho da Obsessão cresce aos poucos:** ela começa branca e vai ficando vermelha conforme a dor aumenta. Para o loop, o vermelho volta ao branco depois da vitória, durante o teclado.
 - **A virada vem de uma "salvação":** quando ela está quase perdendo, acha algo visível na cena (vê, lembra, agarra ou usa) e por isso vence. A virada nunca vem do nada.
+  - **Salvação marcada** (aprovado em 17/12, do relatório do TikTok): nesse momento, cerca de 0,5 s de câmera lenta + aproximação no objeto e no rosto dela + um impacto de som, e só depois ela vira o jogo.
 - **Os 4 aparecem, e Motivação e Disciplina ganham atenção nas animações.** Cada uma luta do seu jeito e perde para alguém numa disputa de verdade, nunca "para o nada". Depois continuam em cena reagindo. Exemplo: a Motivação explode, comemora antes da hora e apaga; a Disciplina é firme e só perde para a trapaça do Ego.
 - **~35 s e dinâmico:** planos de 1–2 s, várias viradas, transições suaves (a câmera desliza, nada de corte seco). **A câmera nunca gira para o outro lado** (`fx: 1` sempre).
 - **Os 2 primeiros segundos prendem muito:**
   - o 1º quadro é a capa, o auge da disputa, sem frase nenhuma;
   - até 0,3 s vem um impacto (flash, tremor, empurrão de câmera);
-  - no 1º segundo acontece algo físico forte.
+  - no 1º segundo acontece algo físico forte;
+  - **gancho em dois golpes** (aprovado em 17/12, do relatório do TikTok): uma segunda ação física forte entre 1,5 e 2,5 s (a liderança troca de lado ou o Ego revida), nada parado entre 1 e 3 s.
 - **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO, TOPO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
 - **Loop:** o último quadro é igual ao 1º. Movimentos periódicos completam ciclos inteiros em `DUR`.
 - **Histórias que não se repetem:** cada vídeo tem outra estrutura, outro exercício ou disputa e outro lugar.

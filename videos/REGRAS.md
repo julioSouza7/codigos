@@ -136,6 +136,8 @@
   - **os 2 primeiros segundos prendem muito** (o 1º quadro é o auge da disputa e tem impacto até 0,3 s);
   - **Próximo vídeo, quando pedido (17/12):** os braços da Obsessão começam brancos e ficam vermelhos aos poucos (do branco ao vermelho, conforme a dor cresce), e na parte em que ela está quase perdendo ela acha uma "salvação" visível na cena e por isso vence. Detalhes em `trilha/curto/README.md`;
   - **Motivação e Disciplina sempre aparecem e ganham atenção nas animações** (17/12): cada uma luta do seu jeito e perde para alguém numa disputa de verdade, nunca "para o nada";
+  - **Gancho em dois golpes** (17/12, aprovado a partir do relatório do TikTok): impacto até 0,3 s e uma segunda ação física forte entre 1,5 e 2,5 s (a liderança troca de lado ou o Ego revida); nada parado entre 1 e 3 s;
+  - **Salvação marcada** (17/12, aprovado a partir do relatório do TikTok): quando a Obsessão acha a salvação, cerca de 0,5 s de câmera lenta + aproximação no objeto e no rosto dela + um impacto de som, antes da vitória;
   - **o único texto é o do final** (o pedido de comentário com teclado). Detalhes em `trilha/curto/README.md`, seção "PRÓXIMO VÍDEO".
 
 ## Formato e som
