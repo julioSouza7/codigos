@@ -50,7 +50,7 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
 bash videos/trilha/curto/curto.sh <episódio> snap "0.2,2,9,14.5,18.4,19.1,24,24.9"   # fotos
 bash videos/trilha/curto/curto.sh <episódio> 8391                                   # som + render (~10 min)
 ```
-Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Copie mp4 + index.html + assets/curto_<ep>.js para `videos/curto-<slug>/` e escreva o `LEGENDA.txt`.
+Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/curto/publicar.sh <ep> curto-<slug>` confere (loop, LUFS) e copia mp4 + index.html + assets para `videos/curto-<slug>/`; escreva o `LEGENDA.txt`.
 
 ## Como criar um episódio novo
 1. Copie o episódio mais parecido (`flexao_body.js` para exercícios no chão, `quadra_body.js` ou `paralelas_body.js` para exercícios em pé) para `<ep>_body.js`, `flexao.html` para `<ep>.html` e `sfx_flexao.py` para `sfx_<ep>.py`.
