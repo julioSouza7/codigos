@@ -126,6 +126,7 @@
 - **Transições suaves e trocas de ângulo**: a câmera desliza entre planos. **Não gira para o outro lado** (o usuário não gostou). A variação de ângulo vem de inclinação, câmera baixa perto do chão, aproximação e afastamento, com um borrão leve só nos movimentos rápidos. Nada de cortes secos.
 - **Sem frase no começo e sem frases no meio** (nem gancho escrito, nem "SÓ SOBROU...", nem "QUAL DELES É VOCÊ?", nem "RODADA x"). Só os nomes em cima de cada um e a marca d'água. Sem números.
 - **Fim pedindo um comentário com teclado** (16/12): aparece "COMENTA" e uma frase curta. Um teclado sobe, a palavra é digitada letra por letra e enviada, e ela voa para cima grande e vermelha. Some antes do último quadro para o loop emendar. Palavra curta e diferente em cada vídeo.
+- **Sem aprovação de quadros** (17/12): quem faz o vídeo confere as fotos sozinho, corrige e renderiza direto.
 - **Histórias que não se repetem**: cada vídeo com outra estrutura (1 contra 3, duelo de dois, ele passando pelos que pararam...), não só "os 4 falham em sequência".
 - Cada episódio tem **outro exercício e outro lugar**.
 - Os 4 fazem o exercício e cada um falha visivelmente, na ordem Motivação, Disciplina e Obsessão. **O mais forte era o EGO** (pedido em 29/11): ele fica vermelho de dor (o vermelho é só dele), desaba, volta e não para até o último quadro.

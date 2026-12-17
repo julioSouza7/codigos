@@ -46,6 +46,7 @@ Formato aprovado pelo usuário em 29/11, a partir do "Quem solta por último" (`
 - Continua valendo tudo o que está acima: 4 personagens com atenção (Motivação e Disciplina perdem lutando), a Obsessão vence no final, ~35 s, dinâmico, gancho nos 2 primeiros segundos, o único texto é o do fim com teclado, sem hashtags, som baixo e loop.
 
 ## Como gerar
+- **Desde 17/12 o usuário não aprova mais os quadros:** confira você mesmo as fotos (nomes sem encavalar, ninguém cortado, texto final sem cobrir cabeças, último quadro = capa), corrija e renderize direto.
 ```bash
 bash videos/trilha/curto/curto.sh <episódio> snap "0.2,2,9,14.5,18.4,19.1,24,24.9"   # fotos
 bash videos/trilha/curto/curto.sh <episódio> 8391                                   # som + render (~10 min)
@@ -86,6 +87,8 @@ Saída: `$TREINO_WORK/curto_<ep>/curto_<ep>.mp4`. Depois `bash videos/trilha/cur
 - `braco` — queda de braço num vagão de carga à noite: o Ego é o dono da mesa e os 4 tentam derrubá-lo (a Motivação explode e apaga, a Disciplina perde para a trapaça das duas mãos, a Obsessão perde no começo, volta e vence depois do túnel). 35 s. Fim com teclado: "SOU". → `videos/curto-queda-de-braco`
 
 - `sumo` — sumô na neve, numa clareira de pinheiros à noite. Começa no meio da final (Ego × Obsessão) e a fita rebobina até o começo do torneio: a Motivação perde para o Ego depois de comemorar antes da hora; a Disciplina perde para a Obsessão. Na final o Ego joga neve na cara dela e a leva até a beira; a salvação é o calcanhar dela achar o tronco da borda. 35 s. Fim com teclado: "VIRO". → `videos/novos/curto-sumo-na-neve`
+
+- `corda` — corrida de subida na corda num canteiro de obras à noite; as 4 cordas descem do braço do guindaste e quem toca o sino vence. O Ego chuta a Obsessão lá de cima no começo; a Motivação comemora antes da hora e escorrega; a Disciplina leva um coice do Ego; na final ele puxa o tornozelo dela e a salvação é a mão dela parar no nó da corda. 35 s. Fim com teclado: "TOPO". → `videos/novos/curto-corda-no-guindaste`
 
 ## Ideias de próximos episódios (exercício + lugar)
 - Truque da emenda: se um vizinho aparece no close do 1º quadro, ou você enquadra só o Ego (praia), ou esconde os outros na escuridão no começo e no fim com `visOf` (galpão).

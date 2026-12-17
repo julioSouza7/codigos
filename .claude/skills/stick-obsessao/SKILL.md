@@ -24,7 +24,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
   - o 1º quadro é a capa, o auge da disputa, sem frase nenhuma;
   - até 0,3 s vem um impacto (flash, tremor, empurrão de câmera);
   - no 1º segundo acontece algo físico forte.
-- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
+- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO, TOPO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
 - **Loop:** o último quadro é igual ao 1º. Movimentos periódicos completam ciclos inteiros em `DUR`.
 - **Histórias que não se repetem:** cada vídeo tem outra estrutura, outro exercício ou disputa e outro lugar.
 - **Paleta mínima:** branco e cinza; vermelho só na Obsessão.
@@ -46,9 +46,8 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
    bash videos/trilha/curto/curto.sh <ep> snap "0,0.6,1.3,..."
    ```
    As fotos saem em `$TREINO_WORK/curto_<ep>/snap/`.
-   - Confira cada quadro: nomes sem encavalar, ninguém cortado, texto final sem cobrir cabeças, último quadro = capa.
-   - Monte 1–2 folhas com ~24 quadros legendados (tempo + o que acontece) e envie ao usuário.
-4. **Espere a aprovação dos quadros. Não renderize antes.** O usuário pediu isso explicitamente.
+   - Confira cada quadro você mesmo: nomes sem encavalar, ninguém cortado, texto final sem cobrir cabeças, último quadro = capa, e a história legível (a salvação aparece, cada um perde numa disputa de verdade).
+4. **Revise você mesmo e renderize direto** (pedido de 17/12: "eu não quero mais aprovar os quadros, renderiza direto"). Corrija o que as fotos mostrarem e tire fotos de novo até ficar certo; depois siga para o som e o render, sem parar para pedir aprovação nem mandar folhas de quadros ao usuário.
 5. **Som:** escreva `sfx_<ep>.py`, copiando `sfx_braco.py`. Ele termina com `import sfx_teclado; sfx_teclado.som(S, add, rng, SR)`.
 6. **Render** (~10–15 min, rode em segundo plano):
    ```bash
