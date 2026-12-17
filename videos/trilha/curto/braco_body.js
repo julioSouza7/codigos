@@ -1,15 +1,20 @@
-  // ================= CURTO · QUEDA DE BRAÇO NUM VAGÃO DE CARGA À NOITE — EGO × OBSESSÃO (35 s, papéis invertidos) =================
+  // ================= CURTO · QUEDA DE BRAÇO NUM VAGÃO DE CARGA À NOITE — O EGO É O DONO DA MESA (35 s, papéis invertidos) =================
   // Sem frase no começo; o único texto é o pedido de comentário com teclado no fim. Loop: o último quadro é igual ao 1º.
-  // O 1º quadro é o auge: os dois cara a cara, travados no meio, tremendo; aos 0,3 s o Ego dá um tranco e quase encosta a mão dela.
-  // O Ego domina, a liderança vira de lado várias vezes, ela desaba sobre o caixote (o trem entra no túnel, tudo escuro), e quando
-  // o trem sai do túnel ela volta e esmaga a mão dele no caixote. Ele cai, levanta e eles pegam de novo: o fim emenda no começo.
+  // Os 4 estão no vagão. O Ego fica na mesa e cada um tenta derrubá-lo, do seu jeito:
+  //  - 0 s (capa): Ego × Obsessão no limite. Aos 0,3 s um tranco e aos 1,15 s ele bate a mão dela: ela perde e vai para o fim da fila;
+  //  - Motivação (3–7,6 s): entra correndo, explode, quase vence, comemora antes da hora, apaga e voa longe;
+  //  - Disciplina (9,6–14,6 s): calma, firme, empurra sem pressa até quase vencer; o Ego só ganha usando as duas mãos;
+  //  - Obsessão de novo (16,4–29,4 s): o Ego domina, viradas, ele usa as duas mãos de novo, ela desaba (o trem entra no túnel),
+  //    o trem sai do túnel, ela volta mesmo assim e esmaga a mão dele. A Motivação pula, a Disciplina aplaude.
+  //  - Fim: o Ego levanta, os dois pegam de novo e a fila volta ao lugar: o fim emenda no começo.
   const DUR = 35.0, TAU = 2 * Math.PI;
   const ACCB = [168, 62, 52];
-  const KS = ['ego', 'obs'];
-  const NAMES = { ego: 'EGO', obs: 'OBSESSÃO' };
+  const KS = ['dis', 'mot', 'obs', 'ego'];
+  const NAMES = { ego: 'EGO', obs: 'OBSESSÃO', mot: 'MOTIVAÇÃO', dis: 'DISCIPLINA' };
+  const RIGHT = { ego: false, obs: true, mot: true, dis: true };   // quem desafia fica à direita (desenhado espelhado no meio do caixote)
   const HERO = 'obs';   // papéis invertidos (16/12): a Obsessão sempre sai por cima; o vermelho de dor é só dela
   const CX = 540, TY = 885, EP = [CX, TY - 11], CRW = 75;   // meio dos caixotes, topo, apoio dos cotovelos, meia largura
-
+  const QM = 185, QD = 70, QO = -90;   // lugares na fila (coordenadas locais do lado direito: x do mundo = 1080 - x)
   // ---------- boneco de lado ----------
   function drawSide(c, R, light, o = {}) {
     const f = rgb(mixC(DARK, WHITE, light)), b = rgb(mixC(DARKB, BACK, light)), ra = o.red || 0;
@@ -18,12 +23,13 @@
     const legsRed = o.part === 'legs', fA = legsRed ? f : fR, bA = legsRed ? b : bR, fL = legsRed ? fR : f, bL = legsRed ? bR : b;
     if (light > 0.5) { c.save(); c.globalAlpha = 0.5 * (light - 0.5) * 2; c.filter = 'blur(8px)'; for (const L of [R.legB, R.armB, R.legF, R.armF, [R.hip, R.sh]]) strokePts(c, L, D.limb + 14, 'rgb(214,212,206)'); disc(c, R.head, D.headR + 9, 'rgb(214,212,206)'); c.restore(); }
     if (ra > 0.3) { c.save(); c.globalAlpha = 0.45 * ra; c.filter = 'blur(10px)'; for (const L of (legsRed ? [R.legB, R.legF] : [R.armB, R.armF])) strokePts(c, L, D.limb + 20, rgb(ACC)); c.restore(); }
-    limb(c, R.legB, D.limb, bL); limb(c, R.armB, D.limb, bA);
+    limb(c, R.legB, D.limb, bL); if (!o.backTop) limb(c, R.armB, D.limb, bA);
     strokePts(c, [R.hip, R.sh], D.torsoW + 2 * D.ol, OUT); strokePts(c, R.legF, D.limb + 2 * D.ol, OUT);
     strokePts(c, [R.hip, R.sh], D.torsoW, f); strokePts(c, R.legF, D.limb, fL);
     disc(c, R.head, D.headR + D.ol, OUT); disc(c, R.head, D.headR, f);
     if (o.mid) o.mid();
     limb(c, R.armF, D.limb, fA);
+    if (o.backTop) limb(c, R.armB, D.limb, fA);   // a outra mão por cima (o Ego trapaceando)
   }
   function leg2(hip, an) {
     const dx = an[0] - hip[0], dy = an[1] - hip[1], d = clamp(Math.hypot(dx, dy), 8, D.thigh + D.shin - 0.5), a = Math.atan2(dx, dy);
@@ -34,7 +40,7 @@
   const mixL = (a, b, u) => ({ fT: lerp(a.fT, b.fT, u), fS: lerp(a.fS, b.fS, u), bT: lerp(a.bT, b.bT, u), bS: lerp(a.bS, b.bS, u) });
   const mixP = (A, B, u) => ({ x: lerp(A.x, B.x, u), hipY: lerp(A.hipY, B.hipY, u), lean: lerp(A.lean, B.lean, u), head: lerp(A.head || 0, B.head || 0, u),
     legs: mixL(A.legs, B.legs, u), hands: [P2(A.hands[0], B.hands[0], u), P2(A.hands[1], B.hands[1], u)], prefF: u < 0.5 ? A.prefF : B.prefF, prefB: u < 0.5 ? A.prefB : B.prefB,
-    prop: A.prop && B.prop ? A.prop.map((v, i) => lerp(v, B.prop[i], u)) : (u < 0.5 ? A.prop : B.prop) });
+    prop: A.prop && B.prop ? A.prop.map((v, i) => lerp(v, B.prop[i], u)) : (u < 0.5 ? A.prop : B.prop), face: u < 0.5 ? (A.face || 1) : (B.face || 1) });
   function seqSt(keys, t) {
     let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++;
     const cur = keys[i][1](t); if (i === 0) return cur;
@@ -45,58 +51,99 @@
   const vel = (f, t) => (f(t + 0.04) - f(t - 0.04)) / 0.08;
   const bump = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
 
-  // ---------- a disputa: ângulo das mãos (θ > 0 = o Ego ganhando, mão dela indo para o lado dela) ----------
+
+  // ---------- a disputa: ângulo das mãos (θ > 0 = o Ego ganhando, mão do desafiante indo para o lado dele) ----------
   const D2R = Math.PI / 180, W1 = TAU * 300 / DUR, W2 = TAU * 175 / DUR, W3 = TAU * 410 / DUR;   // tremores com ciclos inteiros (loop)
-  const TH = [   // [t, graus, curva]  o = tranco (sai rápido), s = suave
-    [0.00, 0, 's'], [0.22, -4, 's'], [0.42, 64, 'o'], [1.60, 57, 's'], [2.40, 38, 's'], [2.85, 72, 'o'], [4.70, 56, 's'], [5.15, 81, 'o'],
-    [6.40, 75, 's'], [7.40, 46, 's'], [7.85, 77, 'o'], [9.50, 62, 's'], [10.30, -32, 'o'], [11.50, -38, 's'], [12.05, 42, 'o'], [13.30, 36, 's'],
-    [13.85, -52, 'o'], [15.10, -57, 's'], [15.75, 8, 'o'], [16.80, -6, 's'], [17.25, 56, 'o'], [18.30, 52, 's'], [18.85, 84, 'o'], [24.55, 86, 's'],
-    [25.05, 0, 'o'], [25.55, -36, 'o'], [26.60, -24, 's'], [27.10, -12, 's'], [27.55, -55, 'o'], [29.60, -64, 's'], [29.98, -90, 'o'], [30.55, -90, 's'],
-    [33.85, 0, 's'], [DUR, 0, 's'],
+  const SL1 = 1.15, M0 = 3.0, SL2 = 7.62, D0 = 9.6, SL3 = 14.62, O0 = 16.4;
+  const TUN0 = 21.5, TUN1 = 25.0, LOFF = 22.2, SLAM = 29.42, LET = 30.0, UP0 = 31.6, GRIP = 33.85, END0 = 33.9;
+  const TH = [   // [t, graus, curva]  o = tranco (sai rápido), s = suave, l = linear (a Disciplina empurrando sem pressa)
+    [0.00, 0, 's'], [0.22, -4, 's'], [0.42, 52, 'o'], [0.85, 46, 's'], [SL1, 90, 'o'], [1.6, 90, 's'], [2.6, 0, 's'],
+    [M0, 0, 's'], [3.7, -74, 'o'], [4.3, -77, 's'], [5.1, -70, 's'], [6.3, -18, 's'], [6.95, 20, 's'], [7.3, 42, 's'], [SL2, 90, 'o'], [8.0, 90, 's'], [9.0, 0, 's'],
+    [D0, 0, 's'], [10.9, 7, 's'], [12.2, 0, 's'], [13.9, -62, 'l'], [14.1, -64, 's'], [14.35, -30, 'o'], [SL3, 90, 'o'], [15.0, 90, 's'], [16.0, 0, 's'],
+    [O0, 0, 's'], [16.55, 6, 's'], [17.2, 58, 'o'], [17.9, 52, 's'], [18.35, 8, 'o'], [18.9, -34, 'o'], [19.6, -38, 's'], [20.1, 40, 'o'], [20.75, 32, 's'], [21.25, 84, 'o'], [24.95, 86, 's'],
+    [25.45, 0, 'o'], [25.95, -36, 'o'], [26.9, -24, 's'], [27.4, -12, 's'], [27.85, -55, 'o'], [29.05, -64, 's'], [SLAM, -90, 'o'], [LET, -90, 's'],
+    [GRIP, 0, 's'], [DUR, 0, 's'],
   ];
-  const IMPACTS = [[0.30, 1.2], [2.62, 0.7], [4.95, 0.9], [7.62, 0.7], [10.0, 1.0], [11.82, 0.7], [13.62, 0.8], [15.5, 0.7], [17.05, 0.7], [18.62, 1.1], [24.62, 1.6], [25.0, 0.9], [27.35, 0.8], [29.95, 1.8]];
-  const TUN0 = 19.4, TUN1 = 24.6, LOFF = 20.3, SLAM = 29.95, LET = 30.55, UP0 = 31.6, GRIP = 33.85, END0 = 33.9;
+  const IMPACTS = [[0.30, 1.2], [SL1, 1.3], [M0, 0.9], [3.3, 0.8], [SL2, 1.2], [14.3, 0.8], [SL3, 1.1], [O0, 1.0], [17.2, 0.8], [18.35, 0.7], [18.9, 0.7], [20.1, 0.7],
+    [21.25, 1.1], [TUN1, 1.6], [25.45, 0.9], [27.85, 0.8], [SLAM, 1.8]];
   const thRaw = (t) => {
     let i = 0; while (i < TH.length - 2 && t >= TH[i + 1][0]) i++;
-    const [a, va] = TH[i], [b, vb, e] = TH[i + 1], u = clamp((t - a) / (b - a)), k = e === 'o' ? 1 - Math.pow(1 - u, 4) : smooth(u);
+    const [a, va] = TH[i], [b, vb, e] = TH[i + 1], u = clamp((t - a) / (b - a)), k = e === 'o' ? 1 - Math.pow(1 - u, 4) : e === 'l' ? u : smooth(u);
     return lerp(va, vb, k) * D2R;
   };
-  const effort = (t) => (t < LET ? 1 : t < 33.3 ? 0.15 : smooth(seg(t, 33.3, GRIP)));
-  const theta = (t) => thRaw(t) + effort(t) * (0.022 * Math.sin(W1 * t) + 0.014 * Math.sin(W2 * t + 1.3));
+  const span = (t, a0, a1, b0, b1) => smooth(seg(t, a0, a1)) * (1 - smooth(seg(t, b0, b1)));
+  const DUELS = [[-2, -1, SL1, SL1 + 0.12], [M0 - 0.12, M0, SL2, SL2 + 0.12], [D0 - 0.25, D0, SL3, SL3 + 0.12], [O0 - 0.12, O0, SLAM, SLAM + 0.12], [33.3, GRIP, 40, 41]];
+  const effort = (t) => Math.max(0.15, ...DUELS.map((d) => span(t, ...d)));
+  const calmClasp = (t) => 1 - 0.55 * span(t, D0 - 0.3, D0, 13.9, 14.1);   // com a Disciplina as mãos quase não tremem
+  const theta = (t) => thRaw(t) + effort(t) * calmClasp(t) * (0.022 * Math.sin(W1 * t) + 0.014 * Math.sin(W2 * t + 1.3));
   const jitOf = (t, ph) => effort(t) * (Math.sin(W1 * t + ph) + 0.6 * Math.sin(W3 * t + 2 * ph));
-  const sag = (t) => smooth(seg(t, 18.65, 19.3)) * (1 - smooth(seg(t, 24.5, 24.72)));   // ela desaba sobre o caixote
-  const relax = (t) => smooth(seg(t, 20.6, 21.6)) * (1 - smooth(seg(t, 24.5, 24.65)));   // ele acha que ganhou
-  const pain = (t) => { const th = thRaw(t) / D2R; const base = th >= 0 ? 0.6 + 0.4 * clamp(th / 60) : 0.6 - 0.15 * clamp(-th / 40);
-    return t < LET ? base : lerp(0.45, 0.6, smooth(seg(t, 33.3, GRIP))); };
+  const sag = (t) => span(t, 21.05, 21.7, 24.9, 25.12);     // a Obsessão desaba sobre o caixote
+  const relax = (t) => span(t, 22.6, 23.6, 24.9, 25.05);    // o Ego acha que ganhou
+  const cheat = (t) => span(t, 13.95, 14.2, 14.8, 15.0) + span(t, 20.55, 20.8, 25.4, 25.6);   // o Ego põe a outra mão
+  const cheer = (t) => span(t, 4.3, 4.55, 5.05, 5.35);      // a Motivação comemora antes da hora
+  const fade = (t) => smooth(seg(t, 5.2, 7.3));             // e apaga
+  const pain = (t) => {
+    if (t >= O0 - 0.2 && t < LET) { const th = thRaw(t) / D2R; return th >= 0 ? 0.6 + 0.4 * clamp(th / 60) : 0.6 - 0.15 * clamp(-th / 40); }
+    if (t < SL1) return 0.6 + 0.4 * clamp(thRaw(t) / D2R / 60);
+    if (t < 3.4) return 1 - 0.4 * smooth(seg(t, 2.0, 3.4));
+    if (t >= LET) return lerp(0.45, 0.6, smooth(seg(t, 33.3, GRIP)));
+    return 0.6;
+  };
 
-  // ---------- poses (de frente para +x, do lado esquerdo; a Obsessão usa o mesmo e é espelhada no meio do caixote) ----------
+  // ---------- poses (de frente para +x, coordenadas locais; quem está à direita é espelhado no meio do caixote) ----------
   const Hc = (th) => [CX + 52 * Math.sin(th), TY - 11 - 48 * Math.cos(th)];   // mãos travadas (V invertido com os dois antebraços)
   const elbowAt = (th) => [CX - 26 + 22 * Math.max(0, clamp(th / 1.4, -1.15, 1.15)), TY - 11];   // cotovelo de quem está à esquerda (local); quem ganha arrasta para o meio
   const FTF = [CX - 88, FLOOR - 12], FTB = [CX - 200, FLOOR - 12];   // pés fincados (frente encostada no caixote, trás apoiando)
   function wrestleSt(th, o = {}) {
     const u = clamp(th / 1.4, -1.15, 1.15), win = Math.max(0, u), lose = Math.max(0, -u), sg = o.sag || 0, rl = o.relax || 0, j = o.jit || 0;
-    const al = 0.5 + 0.25 * win - 0.2 * lose - 0.38 * sg + 0.12 * rl + 0.012 * j, lean = 0.3 + 0.12 * win + 0.18 * lose + 0.5 * sg - 0.12 * rl + 0.01 * j;
+    const al = 0.5 + 0.25 * win - 0.2 * lose - 0.38 * sg + 0.12 * rl + 0.012 * j, lean = 0.3 + 0.12 * win + 0.18 * lose + 0.5 * sg - 0.12 * rl + 0.01 * j + (o.dLean || 0) - 0.12 * (o.cheat || 0);
     const E = elbowAt(th), A = [E[0] - 58 * Math.cos(al), E[1] - 58 * Math.sin(al)], hip = [A[0] - 88 * Math.sin(lean), A[1] + 88 * Math.cos(lean)];
-    const grip = [CX - 66, TY - 9], hang = [hip[0] + 34, hip[1] + 44];
-    return { x: hip[0], hipY: hip[1], lean, head: -0.1 - 0.05 * win - 0.35 * lose + 1.3 * sg - 0.1 * rl + 0.03 * j, legs: legsTo(hip, FTF, FTB),
-      hands: [Hc(th), P2(grip, hang, sg)], prefF: 'fwd', prefB: 'down' };
+    const grip = [CX - 66, TY - 9], hang = [hip[0] + 34, hip[1] + 44], H = Hc(th);
+    let hb = P2(grip, hang, sg);
+    if (o.cheat) { const sh = [hip[0] + 88 * Math.sin(lean), hip[1] - 88 * Math.cos(lean)], dx = H[0] - sh[0], dy = H[1] - sh[1], dl = Math.hypot(dx, dy) || 1;
+      hb = P2(hb, [H[0] + 34 * dx / dl, H[1] + 34 * dy / dl - 6], clamp(o.cheat)); }   // a outra mão por cima das duas, quase esticada
+    if (o.cheer) hb = P2(hb, [hip[0] + 4, hip[1] - 226], o.cheer);
+    return { x: hip[0], hipY: hip[1], lean, head: -0.1 - 0.05 * win - 0.35 * lose + 1.3 * sg - 0.1 * rl + 0.03 * j + (o.dHead || 0) - 0.4 * (o.cheat || 0), legs: legsTo(hip, FTF, FTB),
+      hands: [H, hb], prefF: 'fwd', prefB: (o.cheat || 0) > 0.5 ? 'up' : 'down' };
   }
+  PREF.up = (c) => -c[1] + 1.2 * c[0];
   const standSt = (x, o = {}) => { const hip = [x, FLOOR - 160 + (o.dy || 0)]; return { x, hipY: hip[1], lean: o.lean ?? 0.08, head: o.head ?? -0.05,
-    legs: legsTo(hip, [x + 22, FLOOR - 12], [x - 30, FLOOR - 12]), hands: o.hands || [[x + 22, hip[1] + 62], [x + 2, hip[1] + 64]], prefF: 'down', prefB: 'down' }; };
-  const stumbleSt = () => { const hip = [CX - 150, FLOOR - 105]; return { x: hip[0], hipY: hip[1], lean: -0.38, head: -0.25, legs: legsTo(hip, [CX - 100, FLOOR - 12], [CX - 215, FLOOR - 12]),
-    hands: [[CX - 125, FLOOR - 120], [CX - 255, FLOOR - 205]], prefF: 'down', prefB: 'down' }; };
-  const floorSit = (o = {}) => { const hip = [CX - 200, FLOOR - 24]; return { x: hip[0], hipY: hip[1], lean: -0.3 + (o.lean || 0), head: o.head ?? 0.15, legs: legsTo(hip, [CX - 70, FLOOR - 12], [CX - 120, FLOOR - 12]),
-    hands: [[CX - 150, FLOOR - 80], [CX - 255, FLOOR - 12]], prefF: 'down', prefB: 'back' }; };
+    legs: legsTo(hip, [x + 22, FLOOR - 12], [x - 30, FLOOR - 12]), hands: o.hands ? o.hands(hip[1]) : [[x + 22, hip[1] + 62], [x + 2, hip[1] + 64]], prefF: 'down', prefB: 'down', face: o.face || 1 }; };
+  const stumbleAt = (x) => { const hip = [x, FLOOR - 105]; return { x: hip[0], hipY: hip[1], lean: -0.38, head: -0.25, legs: legsTo(hip, [x + 50, FLOOR - 12], [x - 65, FLOOR - 12]),
+    hands: [[x + 25, FLOOR - 120], [x - 105, FLOOR - 205]], prefF: 'down', prefB: 'down' }; };
+  const floorSitAt = (x, o = {}) => { const hip = [x, FLOOR - 24]; return { x: hip[0], hipY: hip[1], lean: -0.3 + (o.lean || 0), head: o.head ?? 0.15, legs: legsTo(hip, [x + 130, FLOOR - 12], [x + 80, FLOOR - 12]),
+    hands: [[x + 50, FLOOR - 80], [x - 55, FLOOR - 12]], prefF: 'down', prefB: 'back' }; };
   const crouchSt = () => { const hip = [CX - 172, FLOOR - 96]; return { x: hip[0], hipY: hip[1], lean: 0.5, head: 0.1, legs: legsTo(hip, [CX - 118, FLOOR - 12], [CX - 205, FLOOR - 12]),
     hands: [[CX - 120, FLOOR - 82], [CX - 150, FLOOR - 70]], prefF: 'down', prefB: 'down' }; };
-  const breathe = (t) => Math.sin(TAU * t / 0.9);
+  const breathe = (t) => Math.sin(TAU * 39 * t / DUR);          // ~0,9 s, ciclos inteiros (loop)
+  const hop = (t) => Math.abs(Math.sin(TAU * 39 * t / DUR));      // pulinhos da Motivação (~0,45 s)
+  // andar: o quadril vai de x0 a x1; de costas para a mesa quando x1 < x0 (face -1)
+  const walkSt = (x0, x1, t0, t1, o = {}) => (t) => {
+    const e = easeInOut(seg(t, t0, t1)), x = lerp(x0, x1, e), ph = TAU * Math.abs(x - x0) / (o.stride || 170), s = Math.sin(ph);
+    const hipY = FLOOR - 160 + 6 * Math.abs(s), hip = [x, hipY];
+    return { x, hipY, lean: o.lean ?? 0.12, head: o.head ?? -0.05, legs: legsTo(hip, [x + 38 * s, FLOOR - 12 - 16 * Math.max(0, Math.cos(ph))], [x - 38 * s, FLOOR - 12 - 16 * Math.max(0, -Math.cos(ph))]),
+      hands: [[x - 30 * s + 6, hipY + 60], [x + 30 * s + 6, hipY + 60]], prefF: 'down', prefB: 'down', face: x1 >= x0 ? 1 : -1 };
+  };
+  const armsUp = (x, o = {}) => standSt(x, { lean: -0.04, head: -0.3, dy: o.dy || 0, hands: (y) => [[x + 34, y - 205 + (o.pump || 0)], [x - 6, y - 198]] });
+  const holdArm = (x, head) => standSt(x, { lean: 0.2, head, dy: 6, hands: (y) => [[x + 26, y + 66], [x + 24, y - 78]] });
+  const crossSt = (x, t) => standSt(x, { lean: 0.02, head: -0.02, dy: 1.5 * breathe(t), hands: (y) => [[x + 32, y - 64], [x + 24, y - 58]] });
+  const palmsSt = (x) => standSt(x, { lean: -0.06, head: 0.12, hands: (y) => [[x + 50, y - 34], [x + 34, y - 30]] });
+  const clapSt = (x, t) => { const k = Math.abs(Math.sin(TAU * t / 0.8)); return standSt(x, { lean: 0.05, head: -0.05, hands: (y) => [[x + 44, y - 62], [x + 44 - 26 * k, y - 60 + 18 * k]] }); };
+  const bounceSt = (x, t) => { const b = hop(t), y0 = -8 * b; return standSt(x, { lean: 0.14, head: -0.08, dy: y0, hands: (y) => [[x + 42, y - 66 + 6 * Math.sin(TAU * 39 * t / DUR)], [x + 28, y - 58]] }); };
+  const waitO = (x, t) => standSt(x, { lean: 0.17, head: 0.0, dy: 3 * breathe(t), hands: (y) => [[x + 18, y + 56], [x + 6, y + 60]] });
 
-  // estado de cada um no tempo t (coordenadas locais) + peso do cotovelo no apoio
+  // estado de cada um no tempo t (coordenadas locais)
   const stateOf = {
     ego: (t) => seqSt([
-      [0, (tt) => wrestleSt(theta(tt), { jit: jitOf(tt, 0), relax: relax(tt) })],
-      [SLAM + 0.03, stumbleSt, 0.18, easeOut],
-      [30.22, () => floorSit({ lean: 0.04 * Math.sin(TAU * t / 0.7) }), 0.25, easeIn],
+      [0, (tt) => wrestleSt(theta(tt), { jit: jitOf(tt, 0), relax: relax(tt), cheat: cheat(tt) })],
+      [1.5, () => armsUp(392), 0.35],
+      [2.3, (tt) => wrestleSt(theta(tt), { jit: jitOf(tt, 0) }), 0.4],
+      [SL2 + 0.15, () => armsUp(392, { pump: 40 * Math.abs(Math.sin(TAU * t / 0.5)) }), 0.3],
+      [8.75, (tt) => wrestleSt(theta(tt), { jit: jitOf(tt, 0), cheat: cheat(tt) }), 0.4],
+      [SL3 + 0.15, () => armsUp(392, { dy: -4 }), 0.3],
+      [15.55, (tt) => wrestleSt(theta(tt), { jit: jitOf(tt, 0), relax: relax(tt), cheat: cheat(tt) }), 0.4],
+      [SLAM + 0.03, () => stumbleAt(CX - 150), 0.18, easeOut],
+      [SLAM + 0.3, () => floorSitAt(CX - 200, { lean: 0.04 * Math.sin(TAU * t / 0.7) }), 0.25, easeIn],
       [UP0, crouchSt, 0.45],
       [32.1, () => standSt(CX - 150, { dy: 2 * breathe(t) }), 0.35],
       [32.55, () => standSt(CX - 115), 0.35],
@@ -104,47 +151,90 @@
     ], t),
     obs: (t) => seqSt([
       [0, (tt) => wrestleSt(-theta(tt), { jit: jitOf(tt, 1.7), sag: sag(tt) })],
+      [SL1 + 0.02, () => stumbleAt(330), 0.2, easeOut],
+      [1.45, () => holdArm(345, 0.4), 0.3],
+      [1.9, () => holdArm(345, -0.05), 0.25],
+      [2.3, walkSt(345, QO, 2.3, 3.4), 0.25],
+      [3.45, () => waitO(QO, t), 0.25],
+      [15.0, walkSt(QO, 420, 15.0, 16.15, { stride: 190, lean: 0.2 }), 0.3],
+      [16.15, (tt) => wrestleSt(-theta(tt), { jit: jitOf(tt, 1.7), sag: sag(tt) }), 0.25],
       [LET, () => standSt(CX - 110, { lean: 0.14 + 0.02 * breathe(t), dy: 3 * breathe(t), head: 0.25 }), 0.5],
       [33.3, (tt) => wrestleSt(-theta(tt), { jit: jitOf(tt, 1.7) }), 0.55],
     ], t),
+    mot: (t) => seqSt([
+      [0, () => bounceSt(QM, t)],
+      [2.05, walkSt(QM, 420, 2.05, 2.75, { stride: 200, lean: 0.22 }), 0.2],
+      [2.75, (tt) => { const f = fade(tt); return wrestleSt(-theta(tt), { jit: jitOf(tt, 2.3) * (1 + 2.2 * f), cheer: cheer(tt), sag: 0.3 * f, dHead: 0.25 * f - 0.3 * cheer(tt) }); }, 0.25],
+      [SL2 + 0.02, () => stumbleAt(300), 0.2, easeOut],
+      [SL2 + 0.32, () => floorSitAt(150, { lean: 0.05 * Math.sin(TAU * t / 0.6), head: 0.15 + 0.25 * smooth(seg(t, 21.3, 21.8)) - 0.6 * smooth(seg(t, 25.4, 25.7)) }), 0.3, easeIn],
+      [SLAM + 0.15, () => armsUp(190, { dy: -10 * hop(t) }), 0.3],
+      [31.2, () => bounceSt(QM, t), 0.5],
+    ], t),
+    dis: (t) => seqSt([
+      [0, () => crossSt(QD, t)],
+      [8.0, walkSt(QD, 420, 8.0, 9.2, { lean: 0.06, head: -0.02 }), 0.3],
+      [9.2, (tt) => wrestleSt(-theta(tt), { jit: 0.15 * jitOf(tt, 3.1), dLean: -0.08, dHead: 0.05 }), 0.35],
+      [SL3 + 0.02, () => standSt(385, { lean: -0.12, head: -0.1, hands: (y) => [[385 + 46, y + 10], [385 + 12, y + 62]] }), 0.22, easeOut],
+      [15.0, () => palmsSt(385), 0.3],
+      [15.55, walkSt(385, QD, 15.55, 16.6, { lean: 0.04 }), 0.25],
+      [16.7, () => crossSt(QD, t), 0.3],
+      [25.5, () => standSt(QD, { lean: 0.12, head: -0.08 }), 0.3],
+      [SLAM + 0.5, () => clapSt(QD, t), 0.3],
+      [31.5, () => crossSt(QD, t), 0.4],
+    ], t),
   };
-  const padW = { ego: (t) => (t < SLAM + 0.03 ? 1 : smooth(seg(t, 33.55, GRIP))), obs: (t) => (t < LET ? 1 : t < LET + 0.25 ? 1 - smooth(seg(t, LET, LET + 0.25)) : smooth(seg(t, 33.55, GRIP))) };
+  // peso do cotovelo no apoio (quem está na mesa)
+  const PADS = {
+    ego: [[-2, -1, 1.5, 1.7], [2.45, 2.7, SL2 + 0.15, SL2 + 0.33], [8.8, 9.05, SL3 + 0.15, SL3 + 0.33], [15.6, 15.85, SLAM + 0.03, SLAM + 0.06], [33.55, GRIP, 40, 41]],
+    obs: [[-2, -1, SL1 + 0.02, SL1 + 0.1], [16.15, 16.38, LET, LET + 0.25], [33.55, GRIP, 40, 41]],
+    mot: [[2.6, 2.95, SL2 + 0.02, SL2 + 0.08]],
+    dis: [[9.15, 9.5, SL3 + 0.02, SL3 + 0.08]],
+  };
+  const padW = (k, t) => Math.max(0, ...PADS[k].map((d) => span(t, ...d)));
+  const atTable = (t) => (t < 2.2 ? 'obs' : t < 8.4 ? 'mot' : t < 15.3 ? 'dis' : 'obs');
   function rigOf(k, t, st) {
-    const R = rigP(st), w = padW[k](t);
-    if (w > 0.001) { const th = k === 'obs' ? -theta(t) : theta(t); R.armF = [R.arm, P2(R.armF[1], elbowAt(th), w), P2(R.armF[2], st.hands[0], w)]; }
+    const R = rigP(st), w = padW(k, t);
+    if (w > 0.001) { const th = RIGHT[k] ? -theta(t) : theta(t); R.armF = [R.arm, P2(R.armF[1], elbowAt(th), w), P2(R.armF[2], st.hands[0], w)]; }
     return R;
   }
 
   // ---------- câmera: planos de 1–2 s, transições suaves, sem trocar de lado ----------
-  const F0 = { cx: 540, cy: FLOOR - 180, s: 1.9, r: 0, fx: 1 };   // capa: os dois cara a cara, mãos travadas no meio
+  const F0 = { cx: 540, cy: FLOOR - 180, s: 1.9, r: 0, fx: 1 };   // capa: Ego × Obsessão cara a cara, mãos travadas no meio
   const SH = [
     [0.0, F0, 0],
-    [0.30, { cx: 565, cy: 840, s: 2.6, r: 0.06, fx: 1 }, 0.25],
-    [1.5, { cx: 600, cy: 812, s: 2.8, r: -0.05, fx: 1 }, 0.45],
-    [2.6, { cx: 540, cy: 860, s: 1.2, r: 0.04, fx: 1 }, 0.4],
-    [4.0, { cx: 578, cy: 865, s: 3.2, r: -0.07, fx: 1 }, 0.4],
-    [5.9, { cx: 485, cy: 808, s: 2.6, r: 0.05, fx: 1 }, 0.45],
-    [7.2, { cx: 540, cy: 810, s: 0.95, r: 0, fx: 1 }, 0.5],
-    [8.4, { cx: 562, cy: 855, s: 3.0, r: 0.06, fx: 1 }, 0.4],
-    [9.6, { cx: 540, cy: 840, s: 2.0, r: -0.06, fx: 1 }, 0.35],
-    [11.0, { cx: 478, cy: 810, s: 2.9, r: 0.05, fx: 1 }, 0.45],
-    [12.3, { cx: 540, cy: 920, s: 1.3, r: -0.03, fx: 1 }, 0.4],
-    [13.4, { cx: 520, cy: 860, s: 3.1, r: -0.05, fx: 1 }, 0.35],
-    [14.6, { cx: 602, cy: 808, s: 2.6, r: 0.04, fx: 1 }, 0.45],
-    [15.8, { cx: 540, cy: 835, s: 2.2, r: 0, fx: 1 }, 0.4],
-    [17.0, { cx: 540, cy: 830, s: 1.1, r: 0.03, fx: 1 }, 0.45],
-    [18.4, { cx: 585, cy: 865, s: 3.0, r: 0.07, fx: 1 }, 0.3],
-    [19.3, { cx: 540, cy: 810, s: 1.15, r: 0, fx: 1 }, 0.5],
-    [20.6, { cx: 600, cy: 845, s: 2.4, r: -0.04, fx: 1 }, 0.7],
-    [22.4, { cx: 572, cy: 860, s: 2.9, r: 0.03, fx: 1 }, 1.0],
-    [24.6, { cx: 560, cy: 830, s: 1.5, r: -0.06, fx: 1 }, 0.2],
-    [25.6, { cx: 608, cy: 808, s: 2.7, r: 0.05, fx: 1 }, 0.35],
-    [26.8, { cx: 505, cy: 860, s: 3.0, r: -0.06, fx: 1 }, 0.35],
-    [28.0, { cx: 472, cy: 812, s: 2.7, r: 0.05, fx: 1 }, 0.4],
-    [29.3, { cx: 530, cy: 840, s: 1.9, r: -0.03, fx: 1 }, 0.35],
+    [0.30, { cx: 565, cy: 840, s: 2.6, r: 0.06, fx: 1 }, 0.25],     // tranco
+    [SL1 - 0.05, { cx: 560, cy: 868, s: 2.1, r: -0.06, fx: 1 }, 0.2],   // a mão dela bate no caixote
+    [1.75, { cx: 420, cy: 790, s: 2.0, r: 0.03, fx: 1 }, 0.4],      // o Ego comemora
+    [2.75, { cx: 700, cy: 815, s: 1.0, r: 0, fx: 1 }, 0.45],        // plano aberto: a Motivação chega, a fila atrás
+    [3.75, { cx: 610, cy: 820, s: 2.6, r: -0.05, fx: 1 }, 0.35],    // a Motivação explode
+    [4.75, { cx: 650, cy: 790, s: 1.8, r: 0.04, fx: 1 }, 0.4],      // comemora antes da hora
+    [5.75, { cx: 540, cy: 860, s: 3.1, r: -0.06, fx: 1 }, 0.4],     // as mãos voltando
+    [6.75, { cx: 630, cy: 805, s: 2.6, r: 0.05, fx: 1 }, 0.4],      // ela apaga
+    [7.45, { cx: 680, cy: 850, s: 1.25, r: -0.03, fx: 1 }, 0.25],   // a batida, ela voa
+    [8.45, { cx: 760, cy: 805, s: 1.55, r: 0.02, fx: 1 }, 0.5],     // a Disciplina vem andando
+    [9.5, { cx: 560, cy: 840, s: 2.4, r: -0.04, fx: 1 }, 0.4],
+    [10.6, { cx: 540, cy: 855, s: 3.2, r: 0.05, fx: 1 }, 0.4],      // mãos paradas
+    [11.7, { cx: 470, cy: 810, s: 2.7, r: -0.05, fx: 1 }, 0.4],     // o Ego força
+    [12.8, { cx: 580, cy: 830, s: 2.0, r: 0.03, fx: 1 }, 0.4],      // ela empurra sem pressa
+    [13.8, { cx: 520, cy: 850, s: 2.9, r: -0.07, fx: 1 }, 0.3],     // as duas mãos do Ego
+    [14.75, { cx: 600, cy: 820, s: 1.8, r: 0.04, fx: 1 }, 0.25],    // ela não acredita
+    [15.45, { cx: 720, cy: 810, s: 1.05, r: 0, fx: 1 }, 0.45],      // troca: a Obsessão vem
+    [16.35, { cx: 590, cy: 830, s: 2.6, r: 0.06, fx: 1 }, 0.25],    // o cotovelo dela bate
+    [17.4, { cx: 500, cy: 815, s: 2.8, r: -0.05, fx: 1 }, 0.4],
+    [18.4, { cx: 540, cy: 850, s: 1.9, r: 0.04, fx: 1 }, 0.35],
+    [19.4, { cx: 600, cy: 808, s: 2.7, r: -0.05, fx: 1 }, 0.35],
+    [20.5, { cx: 520, cy: 850, s: 2.9, r: 0.06, fx: 1 }, 0.35],     // as duas mãos de novo
+    [21.55, { cx: 690, cy: 810, s: 1.1, r: 0, fx: 1 }, 0.5],        // túnel: todos no escuro
+    [22.8, { cx: 600, cy: 845, s: 2.4, r: -0.04, fx: 1 }, 0.7],
+    [23.9, { cx: 572, cy: 860, s: 2.9, r: 0.03, fx: 1 }, 0.8],
+    [TUN1, { cx: 560, cy: 830, s: 1.5, r: -0.06, fx: 1 }, 0.2],
+    [25.9, { cx: 608, cy: 808, s: 2.7, r: 0.05, fx: 1 }, 0.35],
+    [26.9, { cx: 505, cy: 860, s: 3.0, r: -0.06, fx: 1 }, 0.35],
+    [27.9, { cx: 472, cy: 812, s: 2.6, r: 0.05, fx: 1 }, 0.35],
+    [28.8, { cx: 530, cy: 840, s: 1.9, r: -0.03, fx: 1 }, 0.3],
     [SLAM, { cx: 500, cy: 885, s: 2.4, r: 0.08, fx: 1 }, 0.2],
-    [30.6, { cx: 515, cy: 900, s: 1.25, r: 0, fx: 1 }, 0.5],
-    [UP0, { cx: 525, cy: FLOOR + 4, s: 1.2, r: 0, fx: 1 }, 0.5],   // durante o teclado: os dois inteiros entre o texto e o teclado
+    [30.1, { cx: 680, cy: 880, s: 1.05, r: 0, fx: 1 }, 0.5],        // a Motivação pula, a Disciplina aplaude
+    [UP0, { cx: 650, cy: FLOOR + 4, s: 1.05, r: 0, fx: 1 }, 0.5],   // durante o teclado: os 4 inteiros entre o texto e o teclado
     [END0, F0, DUR - END0],
   ];
   const lerpCam = (A, B, e) => ({ cx: lerp(A.cx, B.cx, e), cy: lerp(A.cy, B.cy, e), s: Math.exp(lerp(Math.log(A.s), Math.log(B.s), e)), r: lerp(A.r, B.r, e), fx: 1 });
@@ -174,7 +264,7 @@
   const HLL = (() => { const r = mulberry32(77), o = []; for (let i = 0; i <= 20; i++) o.push(30 + 40 * Math.sin((i / 20) * TAU * 2 + 2) + r() * 30); o[20] = o[0]; return o; })();
   const STR = (() => { const r = mulberry32(12), o = []; for (let i = 0; i < 70; i++) o.push([r(), r(), 0.8 + r() * 1.2, r()]); return o; })();
   const moonL = (t) => (t < TUN0 ? 1 : t < TUN0 + 0.4 ? 1 - smooth(seg(t, TUN0, TUN0 + 0.4)) : t < TUN1 ? 0 : smooth(seg(t, TUN1, TUN1 + 0.25)));
-  const lampL = (t) => { if (t < LOFF - 0.4) return 1; if (t < LOFF) return [1, 0.2, 0.9, 0.1, 0.6, 0][Math.floor((t - LOFF + 0.4) / 0.0667)] ?? 0; if (t < 24.62) return 0; return 1 + 0.9 * Math.exp(-(t - 24.62) * 6); };
+  const lampL = (t) => { if (t < LOFF - 0.4) return 1; if (t < LOFF) return [1, 0.2, 0.9, 0.1, 0.6, 0][Math.floor((t - LOFF + 0.4) / 0.0667)] ?? 0; if (t < TUN1) return 0; return 1 + 0.9 * Math.exp(-(t - TUN1) * 6); };
   const strobe = (t) => (t > TUN0 + 0.35 && t < TUN1 ? Math.pow(Math.max(0, Math.cos(TAU * (t - TUN0) / 0.253)), 18) : 0);   // luzes do túnel passando
   const swing = (t) => {   // lampião balançando com o trem e com cada tranco (com o loop: os trancos do fim também contam no começo)
     let a = 0.07 * Math.sin(TAU * t / 2.5);
@@ -240,34 +330,36 @@
   }
   // gotas de suor e poeira nos trancos (determinístico)
   function sweat(c, t, head, k) {
-    for (const [ti, a] of IMPACTS) { const d = t - ti; if (d < 0 || d > 0.6 || a < 0.75) continue; const r = mulberry32(Math.floor(ti * 100) + (k === 'ego' ? 1 : 7));
-      for (let i = 0; i < 5; i++) { const vx = (r() - 0.3) * 260 * (k === 'ego' ? -1 : 1), vy = -160 - r() * 180, x = head[0] + vx * d, y = head[1] + vy * d + 700 * d * d;
+    for (const [ti, a] of IMPACTS) { const d = t - ti; if (d < 0 || d > 0.6 || a < 0.75 || padW(k, ti) < 0.5) continue; const r = mulberry32(Math.floor(ti * 100) + k.charCodeAt(0));
+      for (let i = 0; i < 5; i++) { const vx = -(r() - 0.3) * 260, vy = -160 - r() * 180, x = head[0] + vx * d, y = head[1] + vy * d + 700 * d * d;
         c.fillStyle = `rgba(232,234,240,${(0.85 * (1 - d / 0.6)).toFixed(3)})`; c.beginPath(); c.ellipse(x, y, 3.5, 5, 0, 0, TAU); c.fill(); } }
   }
   function dust(c, t) {
-    for (const [ti, a, px] of [[SLAM, 1.4, CX - 50], [18.62, 0.6, CX + 50]]) { const d = t - ti; if (d < 0 || d > 0.9) continue;
+    for (const [ti, a, px] of [[SL1, 0.7, CX + 50], [SL2, 0.9, CX + 50], [SL3, 0.9, CX + 50], [21.25, 0.6, CX + 50], [SLAM, 1.4, CX - 50]]) { const d = t - ti; if (d < 0 || d > 0.9) continue;
       c.save(); c.globalAlpha = 0.4 * a * (1 - d / 0.9); const g = c.createRadialGradient(px, TY - 5, 0, px, TY - 5, 40 + 160 * d); g.addColorStop(0, 'rgba(210,210,214,0.8)'); g.addColorStop(1, 'rgba(210,210,214,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(px, TY - 5, 40 + 170 * d, 16 + 50 * d, 0, 0, TAU); c.fill(); c.restore();
+      if (a < 1) continue;
       const r = mulberry32(Math.floor(ti * 10)); c.strokeStyle = `rgba(190,190,196,${(1 - d / 0.9).toFixed(3)})`; c.lineWidth = 3; c.lineCap = 'round';
       for (let i = 0; i < 9; i++) { const vx = (r() - 0.5) * 520, vy = -200 - r() * 260, x = px + vx * d, y = TY - 6 + vy * d + 900 * d * d, an = r() * TAU + d * 12; if (y > FLOOR) continue; c.beginPath(); c.moveTo(x - 7 * Math.cos(an), y - 7 * Math.sin(an)); c.lineTo(x + 7 * Math.cos(an), y + 7 * Math.sin(an)); c.stroke(); } }
   }
-  const lightOf = (k, t) => { const dark = 1 - Math.max(moonL(t), Math.min(1, lampL(t))); return clamp(1 - 0.55 * dark + 0.35 * strobe(t) * dark); };
+  const lightOf = (k, t) => { const dark = 1 - Math.max(moonL(t), Math.min(1, lampL(t))); return clamp((1 - 0.55 * dark + 0.35 * strobe(t) * dark) * (0.84 + 0.16 * padW(k, t))); };
   function drawChar(c, k, t, st, R) {
-    c.save(); if (k === 'obs') { c.translate(2 * CX, 0); c.scale(-1, 1); }
-    const o = {}; if (k === HERO) o.red = pain(t);
+    c.save(); if (RIGHT[k]) { c.translate(2 * CX, 0); c.scale(-1, 1); } if (st.face === -1) { c.translate(2 * st.x, 0); c.scale(-1, 1); }
+    const o = {}; if (k === HERO) o.red = pain(t); if (k === 'ego' && cheat(t) > 0.45 && padW('ego', t) > 0.5) o.backTop = true;
     drawSide(c, R, lightOf(k, t), o);
     sweat(c, t, R.head, k);
     c.restore();
   }
-  function worldHead(k, R) { return k === 'obs' ? [2 * CX - R.head[0], R.head[1]] : R.head; }
+  function worldHead(k, st, R) { let x = R.head[0]; if (st.face === -1) x = 2 * st.x - x; if (RIGHT[k]) x = 2 * CX - x; return [x, R.head[1]]; }
   function drawWorld(c, t, C, M) {
     drawCar(c, C, t);
     c.setTransform(M[0], M[1], M[2], M[3], M[4], M[5]);
     const lamp = drawLamp(c, t);
     drawCrate(c, t);
     const S = {}, R = {}; for (const k of KS) { S[k] = stateOf[k](t); R[k] = rigOf(k, t, S[k]); }
-    if (t < LET || t > 33.3) { const hp = Hc(theta(t)); c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], 220); g.addColorStop(0, `rgba(214,80,66,${(0.16 * pain(t)).toFixed(3)})`); g.addColorStop(1, 'rgba(214,80,66,0)'); c.fillStyle = g; c.fillRect(hp[0] - 240, hp[1] - 240, 480, 480); c.restore(); }
-    drawChar(c, 'ego', t, S.ego, R.ego);
-    drawChar(c, 'obs', t, S.obs, R.obs);
+    const obsIn = padW('obs', t);
+    if (obsIn > 0.01) { const hp = Hc(theta(t)); c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], 220); g.addColorStop(0, `rgba(214,80,66,${(0.16 * pain(t) * obsIn).toFixed(3)})`); g.addColorStop(1, 'rgba(214,80,66,0)'); c.fillStyle = g; c.fillRect(hp[0] - 240, hp[1] - 240, 480, 480); c.restore(); }
+    const tab = atTable(t), order = KS.filter((k) => k !== 'ego' && k !== tab).concat(['ego', tab]);
+    for (const k of order) drawChar(c, k, t, S[k], R[k]);
     dust(c, t);
     if (lamp.L > 0.05) {   // luz do lampião (por cima, somando)
       c.save(); c.globalCompositeOperation = 'lighter'; const a = Math.min(1.8, lamp.L), g = c.createRadialGradient(lamp.P[0], lamp.P[1] + 18, 0, lamp.P[0], lamp.P[1] + 18, 520);
@@ -278,10 +370,19 @@
   }
 
   // ---------- nomes ----------
-  function label(c, k, t, M, C, R) {
-    const hd = worldHead(k, R), p = proj(M, [hd[0], hd[1] - 78]), hide = Math.max(kbDark(t), 1 - smooth(seg(p[1], 330, 420))); if (hide > 0.99) return;
-    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = (1 - hide) * (0.35 + 0.65 * lightOf(k, t)); c.font = `700 ${Math.round(clamp(14 * C.s, 20, 36))}px "Space Mono", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,0.85)'; c.strokeText(NAMES[k], p[0], p[1]); c.fillStyle = k === HERO ? '#e0564a' : '#f4f2ee'; c.fillText(NAMES[k], p[0], p[1]); c.restore();
+  function label(c, k, t, C, x, y, font) {
+    const hide = Math.max(kbDark(t), 1 - smooth(seg(y, 330, 420))); if (hide > 0.99 || x < -150 || x > W + 150) return;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = (1 - hide) * (0.35 + 0.65 * lightOf(k, t)); c.font = `700 ${font}px "Space Mono", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,0.85)'; c.strokeText(NAMES[k], x, y); c.fillStyle = k === HERO ? '#e0564a' : '#f4f2ee'; c.fillText(NAMES[k], x, y); c.restore();
+  }
+  function labels(c, t, M, C, S, R) {   // nomes em cima de cada um; se dois se encostam, o de cima sobe uma linha
+    const font = Math.round(clamp(14 * C.s, 20, 36)); c.save(); c.font = `700 ${font}px "Space Mono", monospace`;
+    const L = KS.map((k) => { const hd = worldHead(k, S[k], R[k]), p = proj(M, [hd[0], hd[1] - 78]); return { k, x: p[0], y: p[1], w: c.measureText(NAMES[k]).width + 16 }; });
+    c.restore(); L.sort((a, b) => b.y - a.y);
+    for (let i = 1; i < L.length; i++) for (let pass = 0; pass < 4; pass++) { let hit = false;
+      for (let j = 0; j < i; j++) { const A = L[i], B = L[j]; if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 && Math.abs(A.y - B.y) < font * 1.25) { A.y = B.y - font * 1.3; hit = true; } }
+      if (!hit) break; }
+    for (const o of L) label(c, o.k, t, C, o.x, o.y, font);
   }
   function renderText(t) { kbRender(t); }   // fim com teclado (teclado.js)
 
@@ -291,21 +392,25 @@
     const q = [C.cx, C.cy], d1 = proj(M, q), d0 = proj(MP, q), sp = Math.hypot(d1[0] - d0[0], d1[1] - d0[1]) + 900 * Math.abs(Math.log(C.s / P.s));
     const blur = t < 0.04 ? 0 : clamp((sp - 24) * 0.045, 0, 5);
     lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, W, H);
-    const { R } = drawWorld(lc, t, C, M);
+    const { S, R } = drawWorld(lc, t, C, M);
     const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#060607'; c.fillRect(0, 0, W, H);
     if (blur > 0.6) { c.save(); c.filter = `blur(${blur.toFixed(1)}px)`; c.drawImage(layer, 0, 0); c.restore(); } else c.drawImage(layer, 0, 0);
-    for (const k of KS) label(c, k, t, M, C, R[k]);
+    labels(c, t, M, C, S, R);
     c.setTransform(1, 0, 0, 1, 0, 0);
     const dark = 1 - Math.max(moonL(t), Math.min(1, lampL(t))); if (dark > 0.01) { c.fillStyle = `rgba(0,0,0,${(0.42 * dark * (1 - 0.5 * strobe(t))).toFixed(3)})`; c.fillRect(0, 0, W, H); }
-    let fl = 0; for (const [ti, a] of IMPACTS) if (a >= 1 && t >= ti) fl = Math.max(fl, (ti === 24.62 ? 0.5 : 0.16 * a) * Math.exp(-(t - ti) * 7));
+    let fl = 0; for (const [ti, a] of IMPACTS) if (a >= 1 && t >= ti) fl = Math.max(fl, (ti === TUN1 ? 0.5 : 0.16 * a) * Math.exp(-(t - ti) * 7));
     if (fl > 0.01) { c.fillStyle = `rgba(255,252,240,${fl.toFixed(3)})`; c.fillRect(0, 0, W, H); }
     const vg = c.createRadialGradient(540, 960, 480, 540, 960, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.62)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
     const dk = kbDark(t); if (dk > 0.01) { const g = c.createLinearGradient(0, 120, 0, 760); g.addColorStop(0, `rgba(0,0,0,${(0.6 * dk).toFixed(3)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 760); }
     renderText(t);
   }
 
+
   window.__schedule = { dur: DUR, trans: SH.slice(1).map((s) => [s[0], s[2]]), impacts: IMPACTS, tun0: TUN0, tun1: TUN1, lampOff: LOFF, slam: SLAM, letGo: LET, up0: UP0, grip: GRIP,
-    sag: 18.65, relax: 20.6, moans: [0.5, 5.3, 18.9, 25.1, 29.98], egoGrunts: [2.62, 10.0, 13.62, 30.25, 31.7], ...kbSched() };
+    slams: [SL1, SL2, SL3, SLAM], grips: [M0, D0, O0], cheat: [13.95, 20.55], sag: 21.05, relax: 22.6,
+    steps: [[2.05, 2.75, 0.2], [2.3, 3.4, 0.17], [8.0, 9.2, 0.17], [15.0, 16.15, 0.19], [15.55, 16.6, 0.17]],
+    claps: [SLAM + 0.5, 31.5, 0.8], cheerHop: [SLAM + 0.15, 31.2],
+    moans: [0.5, SL1 + 0.05, 17.25, 21.3, 25.5, 29.45], egoGrunts: [0.3, 7.4, 14.3, 20.1, 29.7, 31.7], ...kbSched() };
   window.__renderAt = renderAt;
   window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
   renderAt(0);

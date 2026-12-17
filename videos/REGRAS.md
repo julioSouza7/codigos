@@ -133,6 +133,7 @@
   - cerca de **35 s**;
   - **mais dinâmico** (planos de 1–2 s, várias viradas);
   - **os 2 primeiros segundos prendem muito** (o 1º quadro é o auge da disputa e tem impacto até 0,3 s);
+  - **Motivação e Disciplina sempre aparecem e ganham atenção nas animações** (17/12): cada uma luta do seu jeito e perde para alguém numa disputa de verdade, nunca "para o nada";
   - **o único texto é o do final** (o pedido de comentário com teclado). Detalhes em `trilha/curto/README.md`, seção "PRÓXIMO VÍDEO".
 
 ## Formato e som
