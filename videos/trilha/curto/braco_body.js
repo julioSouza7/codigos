@@ -122,7 +122,7 @@
     const e = easeInOut(seg(t, t0, t1)), x = lerp(x0, x1, e), ph = TAU * Math.abs(x - x0) / (o.stride || 170), s = Math.sin(ph);
     const hipY = FLOOR - 160 + 6 * Math.abs(s), hip = [x, hipY];
     return { x, hipY, lean: o.lean ?? 0.12, head: o.head ?? -0.05, legs: legsTo(hip, [x + 38 * s, FLOOR - 12 - 16 * Math.max(0, Math.cos(ph))], [x - 38 * s, FLOOR - 12 - 16 * Math.max(0, -Math.cos(ph))]),
-      hands: [[x - 30 * s + 6, hipY + 60], [x + 30 * s + 6, hipY + 60]], prefF: 'down', prefB: 'down', face: x1 >= x0 ? 1 : -1 };
+      ...armSwing(x, hipY, o.lean ?? 0.12, ph), face: x1 >= x0 ? 1 : -1 };   // braços em pêndulo (19/12)
   };
   const armsUp = (x, o = {}) => standSt(x, { lean: -0.04, head: -0.3, dy: o.dy || 0, hands: (y) => [[x + 34, y - 205 + (o.pump || 0)], [x - 6, y - 198]] });
   const holdArm = (x, head) => standSt(x, { lean: 0.2, head, dy: 6, hands: (y) => [[x + 26, y + 66], [x + 24, y - 78]] });

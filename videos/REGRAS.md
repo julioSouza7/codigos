@@ -1,5 +1,8 @@
 # Regras dos vídeos — @stick.obsessao (versão atual)
 
+## ANIMAÇÃO DOS BONECOS (19/12)
+- **Andar: braços em pêndulo, cotovelo sempre para trás, mão ao alcance.** O braço balança a partir do ombro, oposto à perna do mesmo lado. A mão nunca fica longe demais para o braço alcançar, senão o cotovelo inverte a cada passo e o boneco parece desajeitado. No kit curto: `armSwing` em `videos/trilha/curto/pendulo.js` (detalhes no README do kit).
+
 ## FORMATO TREINO (28/11): DISPUTA FINAL EGO x OBSESSÃO
 - Ordem: 1 Motivação, 2 Disciplina, 3 Ego, 4 Obsessão. Zoom na motivação e na disciplina; no fim, o ego e a obsessão lado a lado com o placar dos dois.
 - A obsessão sente dor (braços/pernas ficam vermelhos), **para primeiro**, o ego passa na frente; ela volta **muito mais rápida**, passa o ego; sem plateia, o ego para.

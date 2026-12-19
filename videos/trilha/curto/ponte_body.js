@@ -104,10 +104,12 @@
     const amp = o.amp ?? 1, s = Math.sin(ph), c = Math.cos(ph), lim = o.limp || 0;
     const hipY = FLOOR - 150 + (o.drop || 0) - 9 * Math.abs(c) * amp + 14 * lim * Math.max(0, -s);
     const fF = [x + 62 * s * amp + 10, FLOOR - 12 - 38 * Math.max(0, c) * amp * (1 - 0.6 * lim)], fB = [x - 62 * s * amp + 10, FLOOR - 12 - 38 * Math.max(0, -c) * amp];
-    let hands = [[x + 22 - 50 * s * amp, hipY - 46 - 34 * Math.max(0, -s) * amp], [x + 22 + 50 * s * amp, hipY - 46 - 34 * Math.max(0, s) * amp]];
+    const lean0 = (o.lean ?? 0.32) - 0.5 * (o.up || 0), ru = clamp((amp - 0.45) / 0.55);   // braços em pêndulo (19/12): andando solto, correndo dobrado
+    const sw = armSwing(x, hipY, lean0, ph, { swing: 0.42 + 0.4 * ru, bend: 0.6 + 0.8 * ru, lift: 0.1 + 0.25 * ru });
+    let hands = sw.hands, pf = o.hands || (o.up || 0) > 0.5 ? 'down' : 'back';
     if (o.up) hands = hands.map((h, i) => P2(h, [x + (i ? 20 : 52) , hipY - 205 + (i ? 6 : 0) + 10 * Math.sin(ph * 2)], o.up));
     if (o.hands) hands = o.hands(hipY, hands);
-    return L0(x, { x, hipY, lean: (o.lean ?? 0.32) - 0.5 * (o.up || 0), head: o.head ?? -0.15, legs: legsTo([x, hipY], fF, fB), hands, face: o.face || 1, prefF: 'down', prefB: 'down' });
+    return L0(x, { x, hipY, lean: (o.lean ?? 0.32) - 0.5 * (o.up || 0), head: o.head ?? -0.15, legs: legsTo([x, hipY], fF, fB), hands, face: o.face || 1, prefF: pf, prefB: pf });
   }
   const startSt = (x, t, k) => { const j = 1.3 * jitOf(t, x * 0.01), hip = [x, FLOOR - 108 + j]; return L0(x, { x, hipY: hip[1], lean: 1.22, head: -0.95,
     legs: legsTo(hip, [x + 34, FLOOR - 12], [x - 88, FLOOR - 12]), hands: [[x + 104 + j, FLOOR - 14], [x + 92, FLOOR - 14]] }); };

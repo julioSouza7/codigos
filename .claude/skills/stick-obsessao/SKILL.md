@@ -35,6 +35,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
   - loudnorm -20 LUFS, impactos com ganho 0,6;
   - ambiente do lugar e efeitos da cena;
   - gemidos pequenos só da Obsessão (`trilha/sons/voz_pensa/`), nunca dois sons de voz ao mesmo tempo.
+- **Andar: braços em pêndulo, cotovelo sempre para trás, mão ao alcance** (pedido de 19/12). Na caminhada e na corrida as mãos vêm de `armSwing(...)` (`videos/trilha/curto/pendulo.js`), nunca de um ponto fixo abaixo do quadril; nas fotos de conferência, olhe também uma caminhada (cotovelo não pode inverter entre um quadro e outro).
 - **Legenda** (`LEGENDA.txt`): uma frase forte + uma linha pedindo a palavra nos comentários. **Sem hashtags.**
 
 ## Fluxo de trabalho (sempre nesta ordem)
