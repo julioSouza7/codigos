@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Space+Mono:wght@700&display=block" rel="stylesheet" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Formato CURTO · a origem: flashback da infância da Obsessão (o saco de pancada na árvore, as marcas de altura no tronco) e a luta de agora contra o Ego (35 s) (@stick.obsessao): sem frase no começo; no fim o teclado sobe e digita a palavra para comentar, loop de 35 s. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #060607; }
+      #root { position: relative; width: 100%; height: 100%; background: #060607; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .t { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; color: #f4f2ee; transform-origin: 50% 60%; }
+      #title b, #ctaB b { color: #e0564a; font-weight: 900; }
+      #ctaA { top: 262px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 40px; letter-spacing: 0.14em; padding: 8px 24px 9px 30px; background: #f4f2ee; color: #0b0b0c; border-radius: 999px; opacity: 0; }
+      #ctaB { top: 330px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 168px; line-height: 1; letter-spacing: -0.01em; color: #e0564a;
+        text-shadow: 0 8px 0 #000, 0 0 36px rgba(0,0,0,0.95), 0 0 70px rgba(0,0,0,0.85); opacity: 0; }
+      #ctaC { top: 520px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; color: #f4f2ee; text-shadow: 0 3px 0 #000, 0 0 22px rgba(0,0,0,0.95); opacity: 0; }
+      #wm { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font-family: "Space Mono", monospace; font-weight: 700; font-size: 22px; letter-spacing: 0.1em; color: #f4f2ee; opacity: 0.4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@@DUR@@" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="@@DUR@@" data-track-index="0"></canvas>
+      <div id="ctaA" class="t">COMENTA</div>
+      <div id="ctaB" class="t">"RAIZ"</div>
+      <div id="ctaC" class="t">SE VOCÊ NÃO ESQUECE DE ONDE VEIO</div>
+      <div id="wm">@stick.obsessao</div>
+      <div id="kb" data-word="RAIZ"></div>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="@@DUR@@" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: @@DUR@@ });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <script src="@@SCRIPT@@"></script>
+  </body>
+</html>

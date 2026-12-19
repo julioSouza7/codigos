@@ -36,6 +36,7 @@ git checkout
 | 3 | `videos/novos/curto-ponte-levadica/` (ponte levadiça, desafio contra o tempo, 35 s) | PULO | não postado |
 | 4 | `videos/novos/curto-cinco-da-manha/` (cinco da manhã, conflito interno no quarto, 35 s) | VOU | não postado |
 | 5 | `videos/novos/curto-ladeira/` (a ladeira, histórias em paralelo em tela dividida + corrida, 35 s) | SIGO | não postado |
+| 6 | `videos/novos/curto-a-origem/` (a origem, flashback da infância + passagem do tempo + luta, 35 s) | RAIZ | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
