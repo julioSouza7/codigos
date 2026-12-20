@@ -38,6 +38,7 @@ git checkout
 | 5 | `videos/novos/curto-ladeira/` (a ladeira, histórias em paralelo em tela dividida + corrida, 35 s) | SIGO | não postado |
 | 6 | `videos/novos/curto-a-origem/` (a origem, flashback da infância + passagem do tempo + luta, 35 s) | RAIZ | não postado |
 | 7 | `videos/novos/curto-folego/` (fôlego, quem respira por último no fundo da piscina, prova de paciência lenta e tensa, 35 s) | FOCO | não postado |
+| 8 | `videos/novos/curto-atolado/` (atolado, os 4 tirando um carro da lama com o Ego sabotando, situação do dia a dia cooperativa, 35 s) | BORA | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
