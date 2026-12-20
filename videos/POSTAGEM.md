@@ -39,6 +39,7 @@ git checkout
 | 6 | `videos/novos/curto-a-origem/` (a origem, flashback da infância + passagem do tempo + luta, 35 s) | RAIZ | não postado |
 | 7 | `videos/novos/curto-folego/` (fôlego, quem respira por último no fundo da piscina, prova de paciência lenta e tensa, 35 s) | FOCO | não postado |
 | 8 | `videos/novos/curto-atolado/` (atolado, os 4 tirando um carro da lama com o Ego sabotando, situação do dia a dia cooperativa, 35 s) | BORA | não postado |
+| 9 | `videos/novos/curto-danca-das-cadeiras/` (dança das cadeiras na laje, jogo de festa com eliminação; a Obsessão puxa o tapete, 35 s) | MEU | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
