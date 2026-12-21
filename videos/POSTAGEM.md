@@ -40,6 +40,7 @@ git checkout
 | 7 | `videos/novos/curto-folego/` (fôlego, quem respira por último no fundo da piscina, prova de paciência lenta e tensa, 35 s) | FOCO | não postado |
 | 8 | `videos/novos/curto-atolado/` (atolado, os 4 tirando um carro da lama com o Ego sabotando, situação do dia a dia cooperativa, 35 s) | BORA | não postado |
 | 9 | `videos/novos/curto-danca-das-cadeiras/` (dança das cadeiras na laje, jogo de festa com eliminação; a Obsessão puxa o tapete, 35 s) | MEU | não postado |
+| 10 | `videos/novos/curto-lanterna/` (a lanterna, assalto furtivo num museu à noite contra o guarda; a Obsessão usa a lanterna dele, 35 s) | LUZ | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
