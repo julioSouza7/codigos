@@ -46,6 +46,7 @@
     const t1 = keys[i][0], dur = keys[i][2] || 0.3, ease = keys[i][3] || easeInOut, u = ease(seg(t, t1, t1 + dur));
     return u >= 1 ? cur : mixP(keys[i - 1][1](t1), cur, u);
   }
+  const bump = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));   // usado pelo teclado.js
   const span = (t, a0, a1, b0, b1) => smooth(seg(t, a0, a1)) * (1 - smooth(seg(t, b0, b1)));
   const curve = (K, t) => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
     const [a, va] = K[i], [b, vb, e] = K[i + 1], u = clamp((t - a) / (b - a)), q = e === 'o' ? 1 - Math.pow(1 - u, 3) : e === 'i' ? u * u : e === 'l' ? u : smooth(u);
@@ -384,7 +385,7 @@
     c.fillStyle = OUT; c.fillRect(150, FLOOR - 312, 800, 312);
     c.fillStyle = rgb(mixC([22, 22, 25], [84, 84, 90], L)); c.fillRect(158, FLOOR - 304, 784, 296);
     c.fillStyle = rgb(mixC([30, 30, 34], [118, 118, 124], L)); c.fillRect(158, FLOOR - 304, 784, 18);
-    for (const [x, y, r] of LAMPS) { const on = P > 0.5 && Math.sin(t * (2 + 5 * r) + r * 40) > -0.2; disc(c, [x, y], 6, OUT); disc(c, [x, y], 4, on ? 'rgba(232,232,226,0.9)' : rgb(mixC([30, 30, 34], [70, 70, 76], L))); }
+    for (const [x, y, r] of LAMPS) { const on = P > 0.5 && Math.sin(TAU * Math.round((2 + 5 * r) * DUR / TAU) * t / DUR + r * 40) > -0.2; disc(c, [x, y], 6, OUT); disc(c, [x, y], 4, on ? 'rgba(232,232,226,0.9)' : rgb(mixC([30, 30, 34], [70, 70, 76], L))); }
     c.strokeStyle = rgb(mixC([12, 12, 14], [40, 40, 45], L)); c.lineWidth = 3; for (let x = 200; x < 940; x += 120) c.strokeRect(x, FLOOR - 250, 96, 150);
     // o fio da mesa até a tomada
     const plugIn = t < UNPLUG || t >= 13.32 || t >= RESET;
@@ -445,7 +446,7 @@
     const ln = (pts, w = 3) => strokePts(c, pts, w, 'rgba(236,234,228,0.95)');
     disc(c, [-4, -13], 5, 'rgba(236,234,228,0.95)'); ln([[-4, -8], [-4, 4]]); ln([[-4, 4], [-9, 13]]); ln([[-4, 4], [1, 13]]); ln([[-4, -5], [-12, -18]]); ln([[-4, -5], [5, -18]]);
     c.fillStyle = 'rgba(236,234,228,0.95)'; c.beginPath(); c.moveTo(-1, -27); c.lineTo(13, -27); c.lineTo(10, -19); c.lineTo(2, -19); c.closePath(); c.fill(); c.fillRect(4, -19, 4, 4);
-    if (!held && t < PH0) { c.fillStyle = 'rgba(200,198,190,0.5)'; c.fillRect(-14, -46, 28, 10); }   // a fita
+    if (!held && (t < PH0 || t >= RESET)) { c.fillStyle = 'rgba(200,198,190,0.5)'; c.fillRect(-14, -46, 28, 10); }   // a fita
     c.restore();
   }
   const lightOf = (k, t) => clamp(0.3 + 0.6 * pw(t));
