@@ -42,6 +42,7 @@ git checkout
 | 9 | `videos/novos/curto-danca-das-cadeiras/` (dança das cadeiras na laje, jogo de festa com eliminação; a Obsessão puxa o tapete, 35 s) | MEU | não postado |
 | 10 | `videos/novos/curto-lanterna/` (a lanterna, assalto furtivo num museu à noite contra o guarda; a Obsessão usa a lanterna dele, 35 s) | LUZ | não postado |
 | 11 | `videos/novos/curto-telhados/` (telhados, perseguição pela medalha de telhado em telhado; a Obsessão desce pelo varal num cabide, 35 s) | VOO | não postado |
+| 12 | `videos/novos/curto-sala-de-controle/` (sala de controle, conflito interno dentro da cabeça: os 4 brigam pela alavanca que manda no corpo; a Obsessão acha a foto de criança, 35 s) | SOBE | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
