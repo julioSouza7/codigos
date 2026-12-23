@@ -45,6 +45,7 @@ git checkout
 | 12 | `videos/novos/curto-sala-de-controle/` (sala de controle, conflito interno dentro da cabeça: os 4 brigam pela alavanca que manda no corpo; a Obsessão acha a foto de criança, 35 s) | SOBE | não postado |
 | 13 | `videos/novos/curto-dono-da-barra/` (o dono da barra, um dia inteiro na praça do amanhecer à noite em capítulos; a Obsessão acha o saquinho de magnésio debaixo do poste, 35 s) | MAIS | não postado |
 | 14 | `videos/novos/curto-canoa/` (canoa, dupla contra dupla numa corrida de canoa no rio de madrugada; a Obsessão acha o remo da Disciplina boiando, 35 s) | REMO | não postado |
+| 15 | `videos/novos/curto-teste-de-forca/` (teste de força, as marteladas na feira abandonada pelo sino; a Obsessão acha a marreta velha encostada nos pneus, 35 s) | BATO | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:

@@ -27,7 +27,7 @@ Quando o usuário pedir uma regra nova "para os próximos" vídeos, anote nesses
   - até 0,3 s vem um impacto (flash, tremor, empurrão de câmera);
   - no 1º segundo acontece algo físico forte;
   - as regras de gancho e de virada que vêm dos dados estão em `videos/INSIGHTS.md`.
-- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO, TOPO, PULO, VOU, SIGO, RAIZ, FOCO, BORA, MEU, LUZ, VOO, SOBE, MAIS, REMO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
+- **O único texto é o do final:** "COMENTA" + uma frase curta. Um teclado sobe, digita uma palavra curta (3–4 letras, diferente a cada vídeo, já usadas: EGO, FICO, SUBO, SOU, VIRO, TOPO, PULO, VOU, SIGO, RAIZ, FOCO, BORA, MEU, LUZ, VOO, SOBE, MAIS, REMO, BATO), envia, e a palavra voa grande e vermelha. Isso é feito por `teclado.js`. Fora isso, só os nomes em cima dos bonecos e a marca d'água. Sem números e sem frases no começo ou no meio.
 - **Loop:** o último quadro é igual ao 1º. Movimentos periódicos completam ciclos inteiros em `DUR`.
 - **Histórias que não se repetem:** cada vídeo tem outro formato e outra estrutura (ver "Variedade" acima), outra ação e outro lugar.
 - **Paleta mínima:** branco e cinza; vermelho só na Obsessão.
