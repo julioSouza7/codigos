@@ -44,6 +44,7 @@ git checkout
 | 11 | `videos/novos/curto-telhados/` (telhados, perseguição pela medalha de telhado em telhado; a Obsessão desce pelo varal num cabide, 35 s) | VOO | não postado |
 | 12 | `videos/novos/curto-sala-de-controle/` (sala de controle, conflito interno dentro da cabeça: os 4 brigam pela alavanca que manda no corpo; a Obsessão acha a foto de criança, 35 s) | SOBE | não postado |
 | 13 | `videos/novos/curto-dono-da-barra/` (o dono da barra, um dia inteiro na praça do amanhecer à noite em capítulos; a Obsessão acha o saquinho de magnésio debaixo do poste, 35 s) | MAIS | não postado |
+| 14 | `videos/novos/curto-canoa/` (canoa, dupla contra dupla numa corrida de canoa no rio de madrugada; a Obsessão acha o remo da Disciplina boiando, 35 s) | REMO | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
