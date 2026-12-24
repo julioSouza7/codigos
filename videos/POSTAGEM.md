@@ -46,6 +46,7 @@ git checkout
 | 13 | `videos/novos/curto-dono-da-barra/` (o dono da barra, um dia inteiro na praça do amanhecer à noite em capítulos; a Obsessão acha o saquinho de magnésio debaixo do poste, 35 s) | MAIS | não postado |
 | 14 | `videos/novos/curto-canoa/` (canoa, dupla contra dupla numa corrida de canoa no rio de madrugada; a Obsessão acha o remo da Disciplina boiando, 35 s) | REMO | não postado |
 | 15 | `videos/novos/curto-teste-de-forca/` (teste de força, as marteladas na feira abandonada pelo sino; a Obsessão acha a marreta velha encostada nos pneus, 35 s) | BATO | não postado |
+| 16 | `videos/novos/curto-ultima-cesta/` (a última cesta, basquete de rua mano a mano no estacionamento do mercado à noite; a Obsessão acha o carrinho de compras nos faróis de um carro, 35 s) | ALTO | não postado |
 
 ## Feitos antes de 17/12 (não descem para o PC)
 - Formato novo, sem hashtags e com teclado:
